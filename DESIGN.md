@@ -1,0 +1,188 @@
+---
+name: Yinran Zhu — Portfolio
+description: A personal portfolio that reads like a small research publication, in ink and grey, with colour only in the work.
+colors:
+  paper: "#ffffff"
+  ink: "#101418"
+  body: "#2a2f36"
+  secondary: "#4a525c"
+  muted: "#656e7a"
+  quiet: "#8a9099"
+  rule: "#e3e6ea"
+  control-border: "#d5d9de"
+  hover: "#f3f4f6"
+  dark: "#101418"
+typography:
+  statement:
+    fontFamily: "Geist, system-ui, sans-serif"
+    fontSize: "clamp(34px, 4.7vw, 66px)"
+    fontWeight: 600
+    lineHeight: 1.07
+    letterSpacing: "-0.03em"
+  title:
+    fontFamily: "Geist, system-ui, sans-serif"
+    fontSize: "24px"
+    fontWeight: 600
+    lineHeight: 1.2
+    letterSpacing: "-0.015em"
+  article-body:
+    fontFamily: "Source Serif 4, Georgia, serif"
+    fontSize: "19px"
+    fontWeight: 400
+  label:
+    fontFamily: "Geist Mono, ui-monospace, monospace"
+    fontSize: "12px"
+    fontWeight: 500
+    letterSpacing: "0.08em"
+  wordmark:
+    fontFamily: "Archivo, Geist, sans-serif"
+    fontWeight: 600
+rounded:
+  s: "6px"
+  m: "10px"
+  l: "14px"
+---
+
+# Design
+
+How this site should look and behave, and why. The values above are the
+ones in `css/shell.css`; if the two disagree, the stylesheet is right and
+this file needs updating. `README.md` says how to edit the site; this file
+says what to keep true while editing it.
+
+## Overview
+
+The site is a strong foundation, not a problem to solve. Changes are
+targeted and few. The owner's words for the goal (December 2026): "not to
+redesign it, but to make it more distinctive, personal, and expressive of
+my own design identity", so that it reads as "authored by an individual
+with a distinctive point of view".
+
+The reference is a blend the owner named **Editorial Modernism ×
+Computational Aesthetics × Scientific Editorial**. What is taken from each
+is a principle, never a look:
+
+- **Editorial modernism:** one large statement set against small, precise
+  annotation. Structure is part of the content.
+- **Computational aesthetics:** one computed object carries the identity,
+  and everything around it stays quiet.
+- **Scientific editorial:** the page explains itself the way a paper does,
+  with figures, captions, counts and legends. Colour is a code.
+
+One idea holds the site together: **slash and evidence.** The slash from
+the wordmark separates items everywhere, and every claim about a piece
+ends in a fact the piece itself states.
+
+Home's first screen belongs to the statement and the work. A decorative
+or data figure between them was tried and removed (see Decisions).
+
+## Colors
+
+- The interface is ink and grey on white paper. There is no accent colour.
+- On Home, colour comes only from the four covers. In the pieces it comes
+  only from figures.
+- `quiet` meets 3:1 on white and is for marks and separators, not running
+  text. `muted` and darker meet 4.5:1 and are for text.
+
+## Typography
+
+- Geist for the interface and headings, Geist Mono for labels and counts,
+  Source Serif 4 for the reading text of the pieces, Archivo (expanded)
+  for the wordmark only.
+- The statement is the largest thing on the site and stays in one weight
+  and one face. Its three marked words are underlined because they are
+  controls.
+- Small labels in mono capitals are kept for things that are labels in a
+  paper too: figure numbers, counts, section tags.
+
+## Layout
+
+- Home: the statement, an even two-by-two grid of work, About.
+  The first screen ends inside the work grid so the titles are visible.
+- A piece of work is set like a figure in a paper: title, a slashed line
+  with its kind and date, the cover, one sentence, a line of proof.
+- The pieces follow a paper's layout: numbered contents at the left,
+  metadata at the right, a reading column, captioned figures.
+- Everything is left-aligned to the same two edges.
+
+## Shapes
+
+- Corners are 6px on images and rows, 10px on buttons and boxes, 14px on
+  menus. Covers and figure cards carry a 1px rule, no shadow.
+- The slash is drawn at 42° from vertical. Anything that echoes it (the
+  separators, the zero in "404") uses the same angle.
+
+## Components
+
+- **Statement filter.** Pointing at a marked word previews; pressing keeps;
+  pressing again lets go. New controls on Home follow the same three
+  steps.
+- **Covers.** Each is a diagram of its piece's idea and plays once when
+  pointed at.
+- **Motion.** Three durations and two curves, named in `shell.css`. Things
+  that appear fade in and leave at once; things that travel use the
+  slower curve. All of it stops for people who ask for reduced motion.
+
+## Do's and Don'ts
+
+Do:
+
+- Add one thing at a time, and only if it says something true about the
+  work or the person.
+- Draw figures from real numbers, and write those numbers once.
+- Keep every control reachable by keyboard and at least 44px tall on
+  small screens.
+- Show a plan or a sketch before a large change.
+
+Don't:
+
+- Add an accent colour, gradients, card shadows or decoration for its own
+  sake. The owner's rule: "Avoid introducing novelty without purpose."
+- Copy a reference's marks or layout. Extract the principle.
+- Move toward the signatures of anthropic.com/research (the earlier
+  reference): a pill navigation around a centred wordmark, bead marks, a
+  dark carousel, cream paper.
+- Change content, behaviour or the plain HTML, CSS and JavaScript
+  architecture as a side effect of a visual change.
+
+## Decisions and feedback
+
+A record of what the owner has decided, newest first. Quotes are the
+owner's; anything marked "reading" is the designer's interpretation.
+
+- **10 December 2026, later still.** The statement on Home changed from
+  "I study how people learn with AI, then design and build the products
+  that help them" to "I study what learners do with AI feedback, then
+  design and build what they need next", chosen by the owner from six
+  options. It keeps the three filter words and names the owner's own
+  research instead of a general claim.
+- **10 December 2026, later.** Field was built as "Figure 0": a band of
+  492 strokes between the statement and the work that sorted into the
+  pathway study's three outcome counts. On seeing it, the owner asked to
+  "remove this figure and reference our previous design", and to rework
+  the statement's wording instead. Home went back to the pushed design.
+  No reason was given. Reading: do not put a figure or texture between
+  the statement and the work, and look for distinctiveness in the words
+  first.
+
+- **10 December 2026.** Of three directions (Ruled: a visible column grid
+  with serif italic verbs; Field: a computed figure from the pathway data;
+  Plate: a legend rail, marks and per-piece colours), the owner chose
+  **Field** from sketches. It was also the designer's recommendation. It
+  was removed after it was built (see the entry above).
+  Ruled and Plate were not built; nothing was said against them.
+- **10 December 2026.** The brief for this round: the site is "already
+  well-designed and functionally mature"; preserve "functionality,
+  content, usability, accessibility, and technical architecture";
+  "Extract underlying aesthetic principles rather than directly copying
+  visual elements."
+- **Before that, in the same refinement.** The owner chose the direction
+  "Slash + evidence" for the work that followed (shared shell, slashed
+  context lines, proof lines, article restyle, motion pass).
+- **24 November 2026.** The site should be told apart from Anthropic's
+  and Home made more personal. White paper on Home and the four pieces.
+  Home stays black and white with no accent, because the covers carry
+  the colour (paraphrased from notes, not a quote).
+- **Earlier.** Four pieces sit in an even two-by-two grid, not a
+  staggered canvas. Covers are minimal geometric drawings, approved in
+  Figma before export.
