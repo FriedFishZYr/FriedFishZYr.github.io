@@ -264,7 +264,7 @@
         '<path data-g="drop" stroke="#6b7480" stroke-dasharray="3 4"/>' +
         '<path class="mg-solid" data-g="solid" stroke="#0f766e" stroke-width="6"/>' +
         '<path class="mg-dashed" data-g="dashed" stroke="#d9472f" stroke-width="4" stroke-dasharray="9 6"/>' +
-        '<circle data-g="pt" r="7" fill="#faf9f6" stroke="#101418" stroke-width="2.5"/>' +
+        '<circle data-g="pt" r="7" fill="#fff" stroke="#101418" stroke-width="2.5"/>' +
         '<text class="mg-fn" x="62" y="34">f(x) = x²</text>' +
         '<text class="mg-pt" x="382" y="136" text-anchor="end">(2, 4)</text>' +
         '<text class="mg-pt" data-g="ptlabel"></text>' +

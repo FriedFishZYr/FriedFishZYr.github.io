@@ -1,13 +1,11 @@
 /* ==========================================================================
-   home.js — Home page only, loaded with `defer`. No libraries. Without
-   JavaScript the page still works: the full name stays in the header, the
-   links are plain links, the statement is a plain sentence, and every
-   piece of work is listed with a still cover.
+   home.js — Home page only, loaded with `defer` after js/shell.js (which
+   runs the header and menus). No libraries. Without JavaScript the page
+   still works: the statement is a plain sentence and every piece of work
+   is listed with a still cover.
 
-   1. Header: dark bar + name collapses to "Y/Z" once the page scrolls.
-   2. Dropdowns (Work, Contact) and the mobile menu.
-   3. Statement words and the filter row: study / design / build.
-   4. Covers: drawn inline so their parts can move on hover (css/home.css).
+   1. The statement is the filter: study / design / build.
+   2. Covers: drawn inline so their parts can move on hover (css/home.css).
    ========================================================================== */
 
 (function () {
@@ -17,136 +15,20 @@
     return Array.prototype.slice.call((root || document).querySelectorAll(selector));
   }
 
-  /* ---------- 1. Header ---------- */
-
-  function initHeader() {
-    var hdr = document.querySelector("[data-hdr]");
-    var sentinel = document.querySelector("[data-hdr-sentinel]");
-    if (!hdr) return;
-
-    // Give each collapsing part of the name its own width, so the collapse
-    // animates from the real width rather than a guess.
-    function measure() {
-      var wasScrolled = hdr.classList.contains("is-scrolled");
-      hdr.classList.remove("is-scrolled");
-      all(".brand__c", hdr).forEach(function (el) {
-        el.style.setProperty("--w", "none");
-        el.style.setProperty("--w", el.getBoundingClientRect().width + 1 + "px");
-      });
-      if (wasScrolled) hdr.classList.add("is-scrolled");
-    }
-    measure();
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
-    window.addEventListener("resize", measure);
-
-    if (sentinel && "IntersectionObserver" in window) {
-      new IntersectionObserver(function (entries) {
-        hdr.classList.toggle("is-scrolled", !entries[0].isIntersecting);
-      }).observe(sentinel);
-    }
-  }
-
-  /* ---------- 2. Dropdowns and mobile menu ---------- */
-
-  function initMenus() {
-    var hdr = document.querySelector("[data-hdr]");
-    if (!hdr) return;
-    var open = null; // { button, panel }
-
-    // Each dropdown is a plain link in the HTML (so it works without
-    // JavaScript); here it becomes a button that opens its panel.
-    all("[data-dd]", hdr).forEach(function (link) {
-      var panel = document.getElementById(link.getAttribute("data-dd"));
-      if (!panel) return;
-      var btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = link.className;
-      btn.innerHTML = link.innerHTML;
-      btn.setAttribute("data-dd", link.getAttribute("data-dd"));
-      btn.setAttribute("aria-expanded", "false");
-      btn.setAttribute("aria-controls", panel.id);
-      link.parentNode.replaceChild(btn, link);
-
-      btn.addEventListener("click", function () {
-        if (open && open.button === btn) close(false);
-        else {
-          close(false);
-          panel.hidden = false;
-          btn.setAttribute("aria-expanded", "true");
-          open = { button: btn, panel: panel };
-        }
-      });
-    });
-
-    function close(returnFocus) {
-      if (!open) return;
-      open.panel.hidden = true;
-      open.button.setAttribute("aria-expanded", "false");
-      if (returnFocus) open.button.focus();
-      open = null;
-    }
-
-    // Mobile menu
-    var toggle = hdr.querySelector("[data-hdr-toggle]");
-    if (toggle) toggle.hidden = false;
-
-    function setMenu(isOpen, returnFocus) {
-      hdr.classList.toggle("is-open", isOpen);
-      if (toggle) toggle.setAttribute("aria-expanded", String(isOpen));
-      if (!isOpen && returnFocus && toggle) toggle.focus();
-    }
-
-    if (toggle) {
-      toggle.addEventListener("click", function () {
-        setMenu(!hdr.classList.contains("is-open"), false);
-      });
-    }
-
-    // Following a link closes everything.
-    hdr.addEventListener("click", function (e) {
-      if (e.target.closest("a")) {
-        close(false);
-        setMenu(false, false);
-      }
-    });
-
-    document.addEventListener("click", function (e) {
-      if (!hdr.contains(e.target)) {
-        close(false);
-        setMenu(false, false);
-      }
-    });
-
-    document.addEventListener("keydown", function (e) {
-      if (e.key !== "Escape") return;
-      if (open) close(true);
-      else if (hdr.classList.contains("is-open")) setMenu(false, true);
-    });
-
-    // Close a dropdown when focus leaves it.
-    hdr.addEventListener("focusout", function (e) {
-      if (!open) return;
-      var to = e.relatedTarget;
-      if (to && !open.panel.contains(to) && to !== open.button) close(false);
-    });
-
-    // Returning to a wide screen resets the mobile menu.
-    window.matchMedia("(min-width: 821px)").addEventListener("change", function (m) {
-      if (m.matches) setMenu(false, false);
-    });
-  }
-
-  /* ---------- 3. Statement words and filter row ----------
+  /* ---------- 1. The statement is the filter ----------
      Each piece lists what it shows in data-skills ("study", "design",
-     "build"). The three marked words in the statement and the row above
-     the grid are two sets of buttons for the same filter. Pointing at a
-     word previews it (the other pieces fade); pressing it keeps only the
-     matching pieces; pressing it again shows everything. */
+     "build"). The three marked words in the statement are the buttons.
+     Pointing at a word previews it (the other pieces fade); pressing it
+     keeps only the matching pieces; pressing it again shows everything.
+     The bar above the grid says what is showing ("2 pieces / study") and
+     has a "Show all" button while a word is picked. */
 
   function initSkills() {
     var pieces = all(".piece[data-skills]");
     var statement = document.querySelector("[data-statement]");
-    var bar = document.querySelector("[data-filters]");
+    var showingEl = document.querySelector("[data-work-showing]");
+    var skillEl = document.querySelector("[data-work-skill]");
+    var allBtn = document.querySelector("[data-work-all]");
     var countEl = document.querySelector("[data-work-count]");
     var labelEl = document.querySelector("[data-work-label]");
     if (!pieces.length) return;
@@ -168,8 +50,6 @@
           return btn;
         })
       : [];
-    var buttons = bar ? all("[data-filter]", bar) : [];
-    if (bar) bar.hidden = false;
 
     function shows(piece, skill) {
       return skill === "all" || piece.getAttribute("data-skills").split(/\s+/).indexOf(skill) !== -1;
@@ -184,9 +64,6 @@
         w.setAttribute("aria-pressed", String(skill === current));
         w.classList.toggle("is-lit", skill === hovered);
       });
-      buttons.forEach(function (b) {
-        b.setAttribute("aria-pressed", String(b.getAttribute("data-filter") === current));
-      });
       if (statement) statement.classList.toggle("is-quiet", current !== "all" || !!hovered);
     }
 
@@ -200,6 +77,9 @@
       });
       if (countEl) countEl.textContent = n;
       if (labelEl) labelEl.textContent = n === 1 ? "piece" : "pieces";
+      if (skillEl) skillEl.textContent = skill === "all" ? "" : skill;
+      if (showingEl) showingEl.hidden = skill === "all";
+      if (allBtn) allBtn.hidden = skill === "all";
       paint();
     }
 
@@ -228,14 +108,20 @@
       });
     });
 
-    buttons.forEach(function (b) {
-      b.addEventListener("click", function () {
-        apply(b.getAttribute("data-filter"));
+    // "Show all" disappears once pressed, so focus goes back to the word
+    // that was picked.
+    if (allBtn) {
+      allBtn.addEventListener("click", function () {
+        var picked = words.filter(function (w) {
+          return w.getAttribute("data-skill") === current;
+        })[0];
+        apply("all");
+        if (picked) picked.focus();
       });
-    });
+    }
   }
 
-  /* ---------- 4. Covers ----------
+  /* ---------- 2. Covers ----------
      The covers are SVG files (assets/covers/). To move their parts on
      hover, each <img data-cover="name"> is swapped for the same drawing
      inline. Layer names from Figma arrive as ids; they are copied to
@@ -283,8 +169,6 @@
   }
 
   function init() {
-    initHeader();
-    initMenus();
     initSkills();
     initCovers();
   }

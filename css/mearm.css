@@ -49,7 +49,7 @@
 .ln {
   display: inline-block;
   width: 30px;
-  color: var(--held);
+  color: var(--dg-subtext);
   user-select: none;
 }
 

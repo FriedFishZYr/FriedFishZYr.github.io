@@ -24,36 +24,58 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Archivo:wdth,wght@115,600&display=swap">
   <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/shell.css">
   <link rel="stylesheet" href="/css/article.css">
   <link rel="stylesheet" href="/css/case-study.css">
   <link rel="stylesheet" href="/css/mufin.css">
+  <script>document.documentElement.classList.add("js");</script>
+  <script src="/js/shell.js" defer></script>
   <script src="/js/article.js" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="topbar">
-    <div class="wrap topbar__bar">
-      <a class="topbar__name" href="/">Yinran Zhu</a>
-      <nav aria-label="Main">
-        <ul class="topbar__links" role="list">
-          <li><a class="is-current" href="/#work">Work</a></li>
-          <li><a href="/#about">About</a></li>
-          <li><a href="https://drive.google.com/file/d/1O2rjS-egwkg7gE3feCINcdZuq4Jirjwb/view?usp=sharing">Resume</a></li>
-        </ul>
-      </nav>
+  <!-- ===== Header (the same on every page) =====
+       Name at the left, links at the right. js/shell.js turns Work and
+       Contact into menus, runs the menu button on small screens, and
+       folds the name to the Y/Z mark once you scroll. -->
+  <header class="hdr" data-hdr>
+    <div class="hdr__bar wrap">
+      <a class="brand" href="/" aria-label="Yinran Zhu, home">
+        <span class="brand__word" aria-hidden="true"><span class="brand__k">Y</span><span class="brand__k brand__slash"></span><span class="brand__c">NRAN</span><span class="brand__c brand__gap"> </span><span class="brand__k">Z</span><span class="brand__c">HU</span></span>
+      </a>
+
+      <!-- Menu button (small screens). It comes before the links so that
+           Tab moves from the button into the open menu. -->
+      <button class="hdr__toggle" type="button" aria-expanded="false" aria-controls="hdr-links" data-hdr-toggle hidden>
+        <span class="visually-hidden">Menu</span>
+        <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="ico-open" d="M4 6h12M4 10h12M4 14h8"/><path class="ico-close" d="M5 5l10 10M15 5L5 15"/></svg>
+      </button>
+
+      <div class="hdr__links" id="hdr-links" data-hdr-links>
+        <nav class="hdr__nav" aria-label="Main">
+          <ul role="list">
+            <li class="dd"><a class="nav__link" href="/#work" data-dd="work" aria-current="true">Work</a></li>
+            <li><a class="nav__link" href="/#about">About</a></li>
+            <li class="dd"><a class="nav__link" href="#contact" data-dd="contact">Contact</a></li>
+            <li><a class="nav__link" href="https://drive.google.com/file/d/1O2rjS-egwkg7gE3feCINcdZuq4Jirjwb/view?usp=sharing">Resume</a></li>
+          </ul>
+        </nav>
+      </div>
     </div>
   </header>
 
   <main id="main" class="article">
 
-    <!-- ===== Lead row: the title, then contents rail, Figure 1, metadata rail ===== -->
+    <!-- ===== Lead row: the title, then contents rail, Figure 1, metadata rail =====
+         The summary comes before the metadata here; that is the order narrow
+         screens show them in. Wide screens place them with the grid. -->
     <div class="lead" id="lead">
       <header class="lead__head">
-        <p class="eyebrow pre">MuFIN  ·  Pathway analysis</p>
         <h1 class="h1">What 492 feedback episodes reveal about a learner’s next attempt</h1>
+        <p class="lead__kind slashes"><span>MuFIN</span> <span><span class="sl" aria-hidden="true"></span>Pathway analysis</span></p>
       </header>
 
       <!-- Short labels here; each section keeps its full heading below. -->
@@ -113,15 +135,6 @@
         </figcaption>
       </figure>
 
-      <dl class="meta">
-        <div class="meta__item"><dt>My role</dt><dd>Sole analyst on the pathway analysis</dd></div>
-        <div class="meta__item"><dt>Team</dt><dd>MuFIN research group, Carnegie Mellon</dd></div>
-        <div class="meta__item"><dt>Timeline</dt><dd>August 2026 to present</dd></div>
-        <div class="meta__item meta__item--topics"><dt>Methods</dt><dd><span>Randomized experiment</span> <span>Educational data mining</span> <span>Bayesian multilevel modeling</span> <span>Robustness checks</span> <span>Qualitative case review</span></dd></div>
-        <div class="meta__item meta__item--topics"><dt>Tools</dt><dd><span>Python (PyMC, nutpie, ArviZ)</span> <span>LearnVia</span> <span>Prolific</span></dd></div>
-        <div class="meta__item meta__item--topics"><dt>Related</dt><dd><span><a href="/work/mufin-generation/">Feedback generation →</a></span></dd></div>
-      </dl>
-
       <section class="summary" aria-labelledby="summary-label">
         <h2 class="small-label" id="summary-label">Summary</h2>
         <ul class="bullets bullets--summary" role="list">
@@ -130,6 +143,15 @@
           <li>That signal has blind spots worth designing for. About 1 in 8 full-credit answers still failed. Case review traced several to a concept-versus-calculation gap and inconsistent scoring.</li>
         </ul>
       </section>
+
+      <dl class="meta">
+        <div class="meta__item"><dt>My role</dt><dd>Sole analyst on the pathway analysis</dd></div>
+        <div class="meta__item"><dt>Team</dt><dd>MuFIN research group, Carnegie Mellon</dd></div>
+        <div class="meta__item"><dt>Timeline</dt><dd>August 2026 to present</dd></div>
+        <div class="meta__item meta__item--topics"><dt>Methods</dt><dd><span>Randomized experiment</span> <span>Educational data mining</span> <span>Bayesian multilevel modeling</span> <span>Robustness checks</span> <span>Qualitative case review</span></dd></div>
+        <div class="meta__item meta__item--topics"><dt>Tools</dt><dd><span>Python (PyMC, nutpie, ArviZ)</span> <span>LearnVia</span> <span>Prolific</span></dd></div>
+        <div class="meta__item meta__item--topics"><dt>Related</dt><dd><span><a href="/work/mufin-generation/">Feedback generation →</a></span></dd></div>
+      </dl>
     </div>
 
     <ul class="stats" role="list">
@@ -178,8 +200,8 @@
 
     <!-- ===== 01 Team study ===== -->
     <section class="sec" id="s01" aria-labelledby="s01-title">
-      <p class="kicker"><span class="kicker__num">01</span>The team study</p>
       <h2 class="h2" id="s01-title">Two answers to the assistance dilemma</h2>
+      <p class="sec__tag slashes"><span>01</span> <span><span class="sl" aria-hidden="true"></span>The team study</span></p>
       <p>Too much help too early can cut learning short; too little can leave learners stuck (Koedinger and Aleven, 2007). The team tested two versions of the same feedback that differ only in when the full explanation appears.</p>
 
       <figure class="fig fig--wide" id="fig3">
@@ -265,8 +287,8 @@
 
     <!-- ===== 02 Unit of analysis ===== -->
     <section class="sec" id="s02" aria-labelledby="s02-title">
-      <p class="kicker"><span class="kicker__num">02</span>Pathway analysis: method</p>
       <h2 class="h2" id="s02-title">I changed the unit of analysis from learner to episode</h2>
+      <p class="sec__tag slashes"><span>02</span> <span><span class="sl" aria-hidden="true"></span>Pathway analysis: method</span></p>
       <p>The team study compared people. I zoomed in on moments: every time a learner got a problem wrong, how they answered the feedback question, and what they did next on the same problem. The approach follows educational data mining work on how learners process hints (Goldin, Koedinger and Aleven, 2012).</p>
       <p><strong>Scope:</strong> the layered group, where learners retry before the full explanation appears. Observational, not a second experiment.</p>
 
@@ -328,8 +350,8 @@
 
     <!-- ===== 03 Course corrections ===== -->
     <section class="sec" id="s03" aria-labelledby="s03-title">
-      <p class="kicker"><span class="kicker__num">03</span>Course corrections</p>
       <h2 class="h2" id="s03-title">What I got wrong, and how I fixed it</h2>
+      <p class="sec__tag slashes"><span>03</span> <span><span class="sl" aria-hidden="true"></span>Course corrections</span></p>
       <p>Four checks changed the analysis after the first pass. None of them overturned the main result, but each changed how much weight it can bear.</p>
 
       <ul class="rows" role="list">
@@ -378,8 +400,8 @@
 
     <!-- ===== 04 Findings ===== -->
     <section class="sec" id="s04" aria-labelledby="s04-title">
-      <p class="kicker"><span class="kicker__num">04</span>Pathway analysis: results</p>
       <h2 class="h2" id="s04-title">A full-credit answer is a strong signal</h2>
+      <p class="sec__tag slashes"><span>04</span> <span><span class="sl" aria-hidden="true"></span>Pathway analysis: results</span></p>
       <p>Across 492 episodes, what a learner did inside the feedback predicted what they did next, even after accounting for prior knowledge, learner differences, and problem difficulty.</p>
 
       <h3 class="h3">Where 492 feedback episodes led</h3>
@@ -440,8 +462,8 @@
 
     <!-- ===== 05 Case review ===== -->
     <section class="sec" id="s05" aria-labelledby="s05-title">
-      <p class="kicker"><span class="kicker__num">05</span>Case review</p>
       <h2 class="h2" id="s05-title">Where the signal failed</h2>
+      <p class="sec__tag slashes"><span>05</span> <span><span class="sl" aria-hidden="true"></span>Case review</span></p>
       <p>In 32 of 262 retries after a full-credit embedded answer (12.2%), the next attempt was still wrong. Averages can’t say why, so I read every case against the logged prompt, the learner’s answers, and the LearnVia question bank and its skill map.</p>
 
       <h3 class="h3">Why averages weren’t enough</h3>
@@ -509,8 +531,8 @@
 
     <!-- ===== 06 Design implications ===== -->
     <section class="sec" id="s06" aria-labelledby="s06-title">
-      <p class="kicker"><span class="kicker__num">06</span>Design implications</p>
       <h2 class="h2" id="s06-title">Five changes the evidence supports</h2>
+      <p class="sec__tag slashes"><span>06</span> <span><span class="sl" aria-hidden="true"></span>Design implications</span></p>
       <p>These are proposed, not implemented. Each one is tied to a specific piece of evidence, so the team can weigh it on its own.</p>
 
       <ol class="rows" role="list">
@@ -578,8 +600,8 @@
 
     <!-- ===== 07 Next study ===== -->
     <section class="sec" id="s07" aria-labelledby="s07-title">
-      <p class="kicker"><span class="kicker__num">07</span>Next study</p>
       <h2 class="h2" id="s07-title">Turn the signal into a testable design decision</h2>
+      <p class="sec__tag slashes"><span>07</span> <span><span class="sl" aria-hidden="true"></span>Next study</span></p>
       <p>The evidence suggests a rule: offer a fuller explanation when the embedded answer is weak and the retry fails. That is a hypothesis, not a result. This is the study I would run to test it.</p>
 
       <figure class="fig" id="fig15">
@@ -608,8 +630,8 @@
 
     <!-- ===== 08 Limits and reflection ===== -->
     <section class="sec" id="s08" aria-labelledby="s08-title">
-      <p class="kicker"><span class="kicker__num">08</span>Limits and reflection</p>
       <h2 class="h2" id="s08-title">What the evidence still can’t tell us</h2>
+      <p class="sec__tag slashes"><span>08</span> <span><span class="sl" aria-hidden="true"></span>Limits and reflection</span></p>
       <p>Every finding here is an association inside one remote session. These are the limits worth holding onto before acting on it.</p>
 
       <ul class="topics" role="list">
@@ -662,21 +684,43 @@
         <li>[5] Goldin, I. M., Koedinger, K. R., and Aleven, V. (2012). Learner differences in hint processing. Proceedings of the 5th International Conference on Educational Data Mining, 73–80.</li>
       </ul>
     </aside>
+    <!-- ===== Next piece =====
+         js/shell.js replaces this link with the piece that follows this
+         one in its list of pieces. -->
+    <nav class="next" aria-label="More work" data-next>
+      <a class="text-link text-link--16" href="/#work">All work</a>
+    </nav>
   </main>
 
-  <footer class="footer">
-    <div class="wrap footer__bar">
-      <div class="footer__id">
-        <p class="footer__name">Yinran Zhu</p>
-        <p class="footer__sub">MS in Learning Engineering, Human-Computer Interaction Institute, Carnegie Mellon University</p>
+  <!-- ===== Footer (the same on every page) =====
+       js/shell.js fills the Work list from its list of pieces, and copies
+       the Contact list into the header's Contact menu (all but Resume). -->
+  <footer class="ftr" id="contact">
+    <div class="wrap ftr__grid">
+      <div class="ftr__id">
+        <p class="ftr__name">Yinran Zhu</p>
+        <p class="ftr__sub">MS in Learning Engineering, Human-Computer Interaction Institute, Carnegie Mellon University</p>
       </div>
-      <div class="footer__links">
-        <div class="footer__emails">
-          <p class="footer__email"><span class="footer__label">Jobs</span> <a href="mailto:zhuyinran1231@gmail.com">zhuyinran1231@gmail.com</a></p>
-          <p class="footer__email"><span class="footer__label">School</span> <a href="mailto:yinranz@andrew.cmu.edu">yinranz@andrew.cmu.edu</a></p>
-        </div>
-        <a class="footer__top" href="#top">Back to top</a>
+      <div class="ftr__col">
+        <p class="ftr__head">Work</p>
+        <ul role="list" data-work-links>
+          <li><a href="/#work">All work</a></li>
+        </ul>
       </div>
+      <div class="ftr__col">
+        <p class="ftr__head">Contact</p>
+        <ul role="list" data-contact>
+          <li><span class="ftr__label">Jobs</span> <a href="mailto:zhuyinran1231@gmail.com">zhuyinran1231@gmail.com</a></li>
+          <li><span class="ftr__label">School</span> <a href="mailto:yinranz@andrew.cmu.edu">yinranz@andrew.cmu.edu</a></li>
+          <li><a href="https://www.linkedin.com/in/yinranzhu">LinkedIn</a></li>
+          <li><a href="https://github.com/FriedFishZYr">GitHub</a></li>
+          <li data-footer-only><a href="https://drive.google.com/file/d/1O2rjS-egwkg7gE3feCINcdZuq4Jirjwb/view?usp=sharing">Resume</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap ftr__base">
+      <p>Open to Summer 2027 product internships.</p>
+      <a class="ftr__top" href="#top">Back to top</a>
     </div>
   </footer>
 </body>

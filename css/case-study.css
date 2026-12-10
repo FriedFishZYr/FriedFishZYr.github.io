@@ -3,22 +3,20 @@
    work/keypalette/, work/mearm/). Linked after article.css, which holds the
    page shell, and before each page's own stylesheet.
 
-   What is here: the section kicker and sub-heading, a wider tier for big
-   figures, the cards that hold screenshots and charts, and the text
-   modules a case study leans on (stat row, topic grids, numbered steps,
-   claim-and-evidence rows, callouts, labelled notes).
+   What is here: the line under each section title and the sub-heading, a
+   wider tier for big figures, the cards that hold screenshots and
+   charts, a colour legend for under a picture, and the text modules a case study leans on (stat row, topic
+   grids, numbered steps, claim-and-evidence rows, callouts, labelled
+   notes). The modules share one look: a rule on top, a sans title at
+   18px and sans text at 16px. An ink rule marks a module that states a
+   point (topics, steps, callouts); a grey rule marks supporting detail
+   (stats, rows, notes).
 
    Width tiers inside the article grid:
      content      720px   reading text and text modules (the default)
      .fig--wide   880px   figures built in HTML
      .fig--full  1184px   large screenshots and charts
    ========================================================================== */
-
-:root {
-  /* Screenshots and charts sit on white, so cards are white on these pages. */
-  --card: #fff;
-}
-
 
 /* ---------- Width tiers ---------- */
 
@@ -35,9 +33,9 @@
   margin-inline: auto;
 }
 
-/* ---------- Section kicker and sub-headings ---------- */
+/* ---------- Section tag and sub-headings ---------- */
 
-.kicker,
+.sec__tag,
 .h3,
 .stats,
 .topics,
@@ -48,34 +46,26 @@
   font-family: var(--sans);
 }
 
-/* "01  The team study" above each section title. It carries the section's
-   top spacing, so the title that follows drops its own. */
-.kicker {
-  display: flex;
-  gap: 10px;
-  padding-top: 56px;
-  margin-bottom: -14px;
-  font-family: var(--mono);
-  font-weight: 500;
-  font-size: 12px;
-  line-height: normal;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+/* "01 / The team study" under each section title (a .slashes line,
+   shell.css): the section's number, then its short name from the
+   contents list. Pulled up so it sits close to the title. */
+.sec__tag {
+  margin-top: -14px;
+  font-size: 14px;
+  line-height: 1.5;
   color: var(--muted);
 }
 
-.kicker__num {
-  color: var(--accent);
-}
-
-.kicker + .h2 {
-  padding-top: 0;
+.sec__tag > span:first-child {
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
 }
 
 .h3 {
   padding-top: 14px;
   font-weight: 600;
-  font-size: 23px;
+  font-size: 24px;
   line-height: 1.3;
   letter-spacing: -0.005em;
   color: var(--ink);
@@ -121,13 +111,83 @@
   margin-inline: auto;
 }
 
+/* A colour legend under a picture: one item per zone, a swatch beside the
+   zone's name, its hex value below. Six across, then three, then two as the
+   card narrows: the card's own width decides (class="card plate
+   plate--zones"), because Figure 1 is narrower on a laptop than on a tablet.
+   Give each swatch its colour inline: style="--c: #88c0d0". */
+.plate--zones {
+  container-type: inline-size;
+}
+
+.zones {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 14px 16px;
+  margin: 0;
+  padding: 14px 0 0;
+  border-top: 1px solid var(--rule);
+  list-style: none;
+  font-family: var(--sans);
+}
+
+.zones__item {
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr);
+  column-gap: 8px;
+  align-items: center;
+}
+
+.zones__chip {
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--control-border);
+  border-radius: 3px;
+  background: var(--c);
+}
+
+.zones__name {
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.zones__hex {
+  grid-column: 2;
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+@container (max-width: 760px) {
+  .zones {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@container (max-width: 360px) {
+  .zones {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Screenshots load as the reader scrolls to them. Until one arrives, its
+   space shows a quiet tint, not an empty white card. Only the lazy-loaded
+   screenshots (.webp, no transparency) get it; the charts are see-through
+   SVGs, and Figure 1 loads at once. */
+.plate img[loading="lazy"][src$=".webp"] {
+  background: var(--box);
+}
+
 .card--pad {
   padding: 24px;
 }
 
 .card__title {
   font-weight: 600;
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.35;
   color: var(--ink);
 }
@@ -154,7 +214,7 @@
 
 .stat__num {
   font-weight: 600;
-  font-size: 40px;
+  font-size: 32px;
   line-height: 1;
   letter-spacing: -0.025em;
   color: var(--ink);
@@ -193,13 +253,13 @@
 
 .topic__title {
   font-weight: 600;
-  font-size: 17px;
+  font-size: 18px;
   line-height: 1.35;
   color: var(--ink);
 }
 
 .topic p {
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.55;
   color: var(--secondary);
 }
@@ -220,8 +280,8 @@
   display: grid;
   row-gap: 4px;
   align-content: start;
-  padding-top: 12px;
-  border-top: 3px solid var(--ink);
+  padding-top: 14px;
+  border-top: 2px solid var(--ink);
 }
 
 .step__num {
@@ -234,14 +294,14 @@
 
 .step__title {
   font-weight: 600;
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.35;
   color: var(--ink);
 }
 
 .step__text {
-  font-size: 13px;
-  line-height: 1.45;
+  font-size: 14px;
+  line-height: 1.5;
   color: var(--secondary);
 }
 
@@ -312,7 +372,7 @@
 }
 
 .row p {
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.55;
   color: var(--secondary);
 }
@@ -320,7 +380,7 @@
 .row .row__label {
   font-family: var(--mono);
   font-weight: 500;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 18px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -359,7 +419,7 @@
 .topic .topic__label {
   font-family: var(--mono);
   font-weight: 500;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 18px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -388,17 +448,18 @@
   margin-top: 24px;
 }
 
-/* A labelled note: a tradeoff, a caveat, a question. */
+/* A labelled note: a tradeoff, a caveat, a question. Same shape as a
+   topic, with a grey rule. */
 .aside {
   display: grid;
   row-gap: 6px;
-  padding-left: 18px;
-  border-left: 2px solid var(--ink);
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
   font-family: var(--sans);
 }
 
 .aside p:not(.small-label) {
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.55;
   color: var(--secondary);
 }
@@ -428,16 +489,12 @@
 }
 
 @media (max-width: 640px) {
-  .kicker {
-    padding-top: 40px;
-  }
-
   .h3 {
-    font-size: 21px;
+    font-size: 20px;
   }
 
   .callout__text {
-    font-size: 21px;
+    font-size: 20px;
   }
 
   .plate {
@@ -449,7 +506,7 @@
   }
 
   .stat__num {
-    font-size: 34px;
+    font-size: 24px;
   }
 }
 

@@ -24,36 +24,58 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Archivo:wdth,wght@115,600&display=swap">
   <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/shell.css">
   <link rel="stylesheet" href="/css/article.css">
   <link rel="stylesheet" href="/css/case-study.css">
   <link rel="stylesheet" href="/css/mearm.css">
+  <script>document.documentElement.classList.add("js");</script>
+  <script src="/js/shell.js" defer></script>
   <script src="/js/article.js" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="topbar">
-    <div class="wrap topbar__bar">
-      <a class="topbar__name" href="/">Yinran Zhu</a>
-      <nav aria-label="Main">
-        <ul class="topbar__links" role="list">
-          <li><a class="is-current" href="/#work">Work</a></li>
-          <li><a href="/#about">About</a></li>
-          <li><a href="https://drive.google.com/file/d/1O2rjS-egwkg7gE3feCINcdZuq4Jirjwb/view?usp=sharing">Resume</a></li>
-        </ul>
-      </nav>
+  <!-- ===== Header (the same on every page) =====
+       Name at the left, links at the right. js/shell.js turns Work and
+       Contact into menus, runs the menu button on small screens, and
+       folds the name to the Y/Z mark once you scroll. -->
+  <header class="hdr" data-hdr>
+    <div class="hdr__bar wrap">
+      <a class="brand" href="/" aria-label="Yinran Zhu, home">
+        <span class="brand__word" aria-hidden="true"><span class="brand__k">Y</span><span class="brand__k brand__slash"></span><span class="brand__c">NRAN</span><span class="brand__c brand__gap"> </span><span class="brand__k">Z</span><span class="brand__c">HU</span></span>
+      </a>
+
+      <!-- Menu button (small screens). It comes before the links so that
+           Tab moves from the button into the open menu. -->
+      <button class="hdr__toggle" type="button" aria-expanded="false" aria-controls="hdr-links" data-hdr-toggle hidden>
+        <span class="visually-hidden">Menu</span>
+        <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="ico-open" d="M4 6h12M4 10h12M4 14h8"/><path class="ico-close" d="M5 5l10 10M15 5L5 15"/></svg>
+      </button>
+
+      <div class="hdr__links" id="hdr-links" data-hdr-links>
+        <nav class="hdr__nav" aria-label="Main">
+          <ul role="list">
+            <li class="dd"><a class="nav__link" href="/#work" data-dd="work" aria-current="true">Work</a></li>
+            <li><a class="nav__link" href="/#about">About</a></li>
+            <li class="dd"><a class="nav__link" href="#contact" data-dd="contact">Contact</a></li>
+            <li><a class="nav__link" href="https://drive.google.com/file/d/1O2rjS-egwkg7gE3feCINcdZuq4Jirjwb/view?usp=sharing">Resume</a></li>
+          </ul>
+        </nav>
+      </div>
     </div>
   </header>
 
   <main id="main" class="article">
 
-    <!-- ===== Lead row: the title, then contents rail, Figure 1, metadata rail ===== -->
+    <!-- ===== Lead row: the title, then contents rail, Figure 1, metadata rail =====
+         The summary comes before the metadata here; that is the order narrow
+         screens show them in. Wide screens place them with the grid. -->
     <div class="lead" id="lead">
       <header class="lead__head">
-        <p class="eyebrow pre">MeArm  ·  Learning product</p>
         <h1 class="h1">Making robot code visible to beginners</h1>
+        <p class="lead__kind slashes"><span>MeArm</span> <span><span class="sl" aria-hidden="true"></span>Learning product</span></p>
       </header>
 
       <!-- Short labels here; each section keeps its full heading below. -->
@@ -104,15 +126,6 @@
         </figcaption>
       </figure>
 
-      <dl class="meta">
-        <div class="meta__item"><dt>Role</dt><dd>Product author, with the RASTIC instructor team</dd></div>
-        <div class="meta__item"><dt>Context</dt><dd>High-school robotics program at Boston University RASTIC</dd></div>
-        <div class="meta__item"><dt>Build</dt><dd>July 10–21, 2026</dd></div>
-        <div class="meta__item"><dt>Status</dt><dd>v0.9.0 release candidate</dd></div>
-        <div class="meta__item meta__item--topics"><dt>Stack</dt><dd><span>TypeScript</span> <span>Three.js</span> <span>Vite</span> <span>Vitest</span></dd></div>
-        <div class="meta__item meta__item--topics"><dt>Related</dt><dd><span><a href="https://github.com/FriedFishZYr/mearm">Source on GitHub →</a></span> <span><a href="https://github.com/FriedFishZYr/mearm/blob/main/docs/VALIDATION_REPORT.md">Validation report →</a></span></dd></div>
-      </dl>
-
       <section class="summary" aria-labelledby="summary-label">
         <h2 class="small-label" id="summary-label">Summary</h2>
         <ul class="bullets bullets--summary" role="list">
@@ -121,12 +134,21 @@
           <li>Six learners used the preview, and one instructor-reported episode shows it used as a planning reference. Learning outcomes remain unmeasured.</li>
         </ul>
       </section>
+
+      <dl class="meta">
+        <div class="meta__item"><dt>Role</dt><dd>Product author, with the RASTIC instructor team</dd></div>
+        <div class="meta__item"><dt>Context</dt><dd>High-school robotics program at Boston University RASTIC</dd></div>
+        <div class="meta__item"><dt>Build</dt><dd>July 10–21, 2026</dd></div>
+        <div class="meta__item"><dt>Status</dt><dd>v0.9.0 release candidate</dd></div>
+        <div class="meta__item meta__item--topics"><dt>Stack</dt><dd><span>TypeScript</span> <span>Three.js</span> <span>Vite</span> <span>Vitest</span></dd></div>
+        <div class="meta__item meta__item--topics"><dt>Related</dt><dd><span><a href="https://github.com/FriedFishZYr/mearm">Source on GitHub →</a></span> <span><a href="https://github.com/FriedFishZYr/mearm/blob/main/docs/VALIDATION_REPORT.md">Validation report →</a></span></dd></div>
+      </dl>
     </div>
 
     <!-- ===== 01 Problem ===== -->
     <section class="sec" id="s01" aria-labelledby="s01-title">
-      <p class="kicker"><span class="kicker__num">01</span>Classroom problem</p>
       <h2 class="h2" id="s01-title">A code change had no visible payoff</h2>
+      <p class="sec__tag slashes"><span>01</span> <span><span class="sl" aria-hidden="true"></span>Classroom problem</span></p>
       <p>Students could move the arm by hand, but struggled to see why writing code mattered. Small coordinate changes were hard to observe, and the coordinate system was unfamiliar. The team’s first simulator attempt could not compile the MeArm library.</p>
 
       <div class="callout">
@@ -143,8 +165,8 @@
 
     <!-- ===== 02 My role ===== -->
     <section class="sec" id="s02" aria-labelledby="s02-title">
-      <p class="kicker"><span class="kicker__num">02</span>My contribution</p>
       <h2 class="h2" id="s02-title">From learner needs to a working tool</h2>
+      <p class="sec__tag slashes"><span>02</span> <span><span class="sl" aria-hidden="true"></span>My contribution</span></p>
 
       <ul class="topics" role="list">
         <li class="topic"><h3 class="topic__title">Specified</h3><p>Learner and instructor workflows, supported syntax, diagnostics, and acceptance criteria.</p></li>
@@ -155,8 +177,8 @@
 
     <!-- ===== 03 Scope decision ===== -->
     <section class="sec" id="s03" aria-labelledby="s03-title">
-      <p class="kicker"><span class="kicker__num">03</span>Decision 1 · Scope as a scaffold</p>
       <h2 class="h2" id="s03-title">Support the first coding lesson only</h2>
+      <p class="sec__tag slashes"><span>03</span> <span><span class="sl" aria-hidden="true"></span>Decision 1</span> <span><span class="sl" aria-hidden="true"></span>Scope as a scaffold</span></p>
       <p>I scoped the two-week build to the lesson’s sequential motion, claw, and delay calls. Pasted code is parsed, never executed.</p>
 
       <div class="topics topics--2">
@@ -211,8 +233,8 @@
 
     <!-- ===== 04 The workspace ===== -->
     <section class="sec" id="s04" aria-labelledby="s04-title">
-      <p class="kicker"><span class="kicker__num">04</span>The product · v0.9.0</p>
       <h2 class="h2" id="s04-title">A workspace to predict, explain, and revise</h2>
+      <p class="sec__tag slashes"><span>04</span> <span><span class="sl" aria-hidden="true"></span>The product</span> <span><span class="sl" aria-hidden="true"></span>v0.9.0</span></p>
 
       <ol class="steps" role="list">
         <li class="step"><p class="step__num">1</p><p class="step__title">Predict</p></li>
@@ -249,8 +271,8 @@
 
     <!-- ===== 05 Diagnostics ===== -->
     <section class="sec" id="s05" aria-labelledby="s05-title">
-      <p class="kicker"><span class="kicker__num">05</span>Decision 2 · Make uncertainty visible</p>
       <h2 class="h2" id="s05-title">Show what the model can and cannot check</h2>
+      <p class="sec__tag slashes"><span>05</span> <span><span class="sl" aria-hidden="true"></span>Decision 2</span> <span><span class="sl" aria-hidden="true"></span>Make uncertainty visible</span></p>
       <p>Source-linked diagnostics expose reachability and servo-limit failures on the line that caused them. A failed parse disables playback, so a stale preview can never run.</p>
 
       <figure class="fig fig--full" id="fig4">
@@ -311,8 +333,8 @@
 
     <!-- ===== 06 Iterating on the arm model ===== -->
     <section class="sec" id="s06" aria-labelledby="s06-title">
-      <p class="kicker"><span class="kicker__num">06</span>Decision 3 · Iterate on the arm model</p>
       <h2 class="h2" id="s06-title">The arm model took two builds to get right</h2>
+      <p class="sec__tag slashes"><span>06</span> <span><span class="sl" aria-hidden="true"></span>Decision 3</span> <span><span class="sl" aria-hidden="true"></span>Iterate on the arm model</span></p>
       <p>The 3D arm is what students compare their predictions against, so it has to look like the kit on their desks.</p>
       <p>The first build ignored the documented part dimensions and assembly order. I scrapped it and rebuilt the model from the MeArm reference geometry, then locked it in with eleven arm-model tests that check transforms and part ordering, so later changes can’t quietly break it.</p>
 
@@ -349,8 +371,8 @@
 
     <!-- ===== 07 In the classroom ===== -->
     <section class="sec" id="s07" aria-labelledby="s07-title">
-      <p class="kicker"><span class="kicker__num">07</span>In the classroom · one instructor-reported episode</p>
       <h2 class="h2" id="s07-title">From a stalled rescue task to a completed pickup</h2>
+      <p class="sec__tag slashes"><span>07</span> <span><span class="sl" aria-hidden="true"></span>In the classroom</span> <span><span class="sl" aria-hidden="true"></span>one instructor-reported episode</span></p>
 
       <ol class="steps steps--3" role="list">
         <li class="step"><p class="step__num">1</p><p class="step__title">Difficulty</p><p class="step__text">A group’s rescue sequence stalled on hardware. 10 mm steps were too small to observe clearly.</p></li>
@@ -366,8 +388,8 @@
 
     <!-- ===== 08 Evidence and limits ===== -->
     <section class="sec" id="s08" aria-labelledby="s08-title">
-      <p class="kicker"><span class="kicker__num">08</span>Evidence and limits</p>
       <h2 class="h2" id="s08-title">What this does and does not prove</h2>
+      <p class="sec__tag slashes"><span>08</span> <span><span class="sl" aria-hidden="true"></span>Evidence and limits</span></p>
 
       <ul class="topics" role="list">
         <li class="topic"><p class="topic__label">Software evidence</p><h3 class="topic__title">A working release candidate</h3><p>57 automated tests pass, alongside strict type checking, a production build and an offline-asset check. Final browser and hardware gates remain open.</p></li>
@@ -380,8 +402,8 @@
 
     <!-- ===== 09 Next ===== -->
     <section class="sec" id="s09" aria-labelledby="s09-title">
-      <p class="kicker"><span class="kicker__num">09</span>Next iteration · proposed, not implemented</p>
       <h2 class="h2" id="s09-title">Clearer errors, then a learner evaluation</h2>
+      <p class="sec__tag slashes"><span>09</span> <span><span class="sl" aria-hidden="true"></span>Next iteration</span> <span><span class="sl" aria-hidden="true"></span>proposed, not implemented</span></p>
 
       <ol class="topics topics--2" role="list">
         <li class="topic"><p class="topic__label">01</p><h3 class="topic__title">Give beginners an actionable message</h3><p>The loop example reports “Unsupported character '&lt;'.” It should explain that loops are unsupported and suggest a sequence of explicit commands.</p></li>
@@ -397,21 +419,43 @@
         <li>Validation report: <a class="inline-link" href="https://github.com/FriedFishZYr/mearm/blob/main/docs/VALIDATION_REPORT.md">docs/VALIDATION_REPORT.md</a></li>
       </ul>
     </aside>
+    <!-- ===== Next piece =====
+         js/shell.js replaces this link with the piece that follows this
+         one in its list of pieces. -->
+    <nav class="next" aria-label="More work" data-next>
+      <a class="text-link text-link--16" href="/#work">All work</a>
+    </nav>
   </main>
 
-  <footer class="footer">
-    <div class="wrap footer__bar">
-      <div class="footer__id">
-        <p class="footer__name">Yinran Zhu</p>
-        <p class="footer__sub">MS in Learning Engineering, Human-Computer Interaction Institute, Carnegie Mellon University</p>
+  <!-- ===== Footer (the same on every page) =====
+       js/shell.js fills the Work list from its list of pieces, and copies
+       the Contact list into the header's Contact menu (all but Resume). -->
+  <footer class="ftr" id="contact">
+    <div class="wrap ftr__grid">
+      <div class="ftr__id">
+        <p class="ftr__name">Yinran Zhu</p>
+        <p class="ftr__sub">MS in Learning Engineering, Human-Computer Interaction Institute, Carnegie Mellon University</p>
       </div>
-      <div class="footer__links">
-        <div class="footer__emails">
-          <p class="footer__email"><span class="footer__label">Jobs</span> <a href="mailto:zhuyinran1231@gmail.com">zhuyinran1231@gmail.com</a></p>
-          <p class="footer__email"><span class="footer__label">School</span> <a href="mailto:yinranz@andrew.cmu.edu">yinranz@andrew.cmu.edu</a></p>
-        </div>
-        <a class="footer__top" href="#top">Back to top</a>
+      <div class="ftr__col">
+        <p class="ftr__head">Work</p>
+        <ul role="list" data-work-links>
+          <li><a href="/#work">All work</a></li>
+        </ul>
       </div>
+      <div class="ftr__col">
+        <p class="ftr__head">Contact</p>
+        <ul role="list" data-contact>
+          <li><span class="ftr__label">Jobs</span> <a href="mailto:zhuyinran1231@gmail.com">zhuyinran1231@gmail.com</a></li>
+          <li><span class="ftr__label">School</span> <a href="mailto:yinranz@andrew.cmu.edu">yinranz@andrew.cmu.edu</a></li>
+          <li><a href="https://www.linkedin.com/in/yinranzhu">LinkedIn</a></li>
+          <li><a href="https://github.com/FriedFishZYr">GitHub</a></li>
+          <li data-footer-only><a href="https://drive.google.com/file/d/1O2rjS-egwkg7gE3feCINcdZuq4Jirjwb/view?usp=sharing">Resume</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap ftr__base">
+      <p>Open to Summer 2027 product internships.</p>
+      <a class="ftr__top" href="#top">Back to top</a>
     </div>
   </footer>
 </body>

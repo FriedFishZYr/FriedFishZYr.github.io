@@ -1,15 +1,18 @@
 /* ==========================================================================
-   article.js — the contents bar shared by every piece under work/,
-   loaded with `defer`.
+   article.js — shared by every piece under work/, loaded with `defer`.
    No libraries, no network requests.
+   1. The contents bar (most of this file).
+   2. Sideways-scrolling figure boxes: a keyboard stop only when they
+      actually scroll, and a faded edge on each side that has more to
+      show (initScrollBoxes, at the end).
 
    The contents rail at the left of the lead row turns into a one-row bar
-   under the top bar. On wide screens the bar slides down from behind the
-   top bar once the rail has scrolled out of sight, and slides back up when
+   under the header. On wide screens the bar slides down from behind the
+   header once the rail has scrolled out of sight, and slides back up when
    the rail returns. On screens too narrow for the rail it is always there.
    The bar shows the current section; clicking it opens the contents.
 
-   It is built from the rail in the page, so it needs: a `.topbar`, a
+   It is built from the rail in the page, so it needs: the header (`.hdr`), a
    `.toc .toc__list`, and `.sec[id]` sections that each contain an h2.
 
    Without JavaScript the bar never appears: wide screens keep the rail and
@@ -20,7 +23,7 @@
   "use strict";
 
   function initSectionBar() {
-    var topbar = document.querySelector(".topbar");
+    var topbar = document.querySelector(".hdr");
     var rail = document.querySelector(".toc");
     var railList = rail && rail.querySelector(".toc__list");
     if (!topbar || !railList || !("IntersectionObserver" in window)) return;
@@ -56,7 +59,7 @@
     menu.appendChild(list);
     var links = Array.prototype.slice.call(list.querySelectorAll("a"));
 
-    // Right after the top bar, so it follows it in reading and tab order.
+    // Right after the header, so it follows it in reading and tab order.
     topbar.parentNode.insertBefore(bar, topbar.nextSibling);
     document.documentElement.classList.add("has-secbar");
 
@@ -112,7 +115,7 @@
     });
 
     // Show the bar when the rail is not on screen: scrolled up behind the
-    // top bar, or hidden altogether on narrow screens (its box is then
+    // header, or hidden altogether on narrow screens (its box is then
     // empty, which counts as gone too).
     var topH = topbar.offsetHeight;
     new IntersectionObserver(
@@ -153,9 +156,80 @@
     update();
   }
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initSectionBar);
-  } else {
+  /* Wide figures sit in boxes that scroll sideways on small screens
+     (class="scroll-x"). In the HTML every such box is a keyboard stop and a
+     named region, so it can be scrolled without a mouse. On a screen wide
+     enough to show the whole figure there is nothing to scroll, so the stop
+     and the region are taken away, and put back if the window narrows. */
+  function initScrollBoxes() {
+    var boxes = Array.prototype.slice.call(
+      document.querySelectorAll(".scroll-x[tabindex]")
+    );
+    if (!boxes.length) return;
+
+    var saved = boxes.map(function (box) {
+      return { role: box.getAttribute("role"), label: box.getAttribute("aria-label") };
+    });
+
+    // Which sides still have something to scroll to. article.css fades
+    // those sides out, which is the cue that the box scrolls.
+    function mark(box) {
+      var max = box.scrollWidth - box.clientWidth;
+      if (max <= 1) {
+        box.removeAttribute("data-more");
+        return;
+      }
+      var atStart = box.scrollLeft <= 1;
+      var atEnd = box.scrollLeft >= max - 1;
+      if (atStart && atEnd) box.removeAttribute("data-more");
+      else box.setAttribute("data-more", atStart ? "end" : atEnd ? "start" : "both");
+    }
+
+    function check() {
+      boxes.forEach(function (box, i) {
+        var scrolls = box.scrollWidth > box.clientWidth + 1;
+        if (scrolls) {
+          box.setAttribute("tabindex", "0");
+          if (saved[i].role) box.setAttribute("role", saved[i].role);
+          if (saved[i].label) box.setAttribute("aria-label", saved[i].label);
+        } else {
+          box.removeAttribute("tabindex");
+          box.removeAttribute("role");
+          box.removeAttribute("aria-label");
+        }
+        mark(box);
+      });
+    }
+
+    boxes.forEach(function (box) {
+      box.addEventListener(
+        "scroll",
+        function () {
+          mark(box);
+        },
+        { passive: true }
+      );
+    });
+
+    check();
+    if ("ResizeObserver" in window) {
+      var observer = new ResizeObserver(check);
+      boxes.forEach(function (box) {
+        observer.observe(box);
+      });
+    } else {
+      window.addEventListener("resize", check);
+    }
+  }
+
+  function init() {
     initSectionBar();
+    initScrollBoxes();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
   }
 })();

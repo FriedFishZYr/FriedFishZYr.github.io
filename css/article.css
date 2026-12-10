@@ -1,25 +1,28 @@
 /* ==========================================================================
    article.css — the article shell shared by every piece under work/.
-   Linked after base.css and before each page's own stylesheet.
+   Linked after base.css and shell.css (colours, fonts, header, footer)
+   and before each page's own stylesheet.
 
    Research-article look: Geist for UI and headings, Source Serif 4 for
-   reading text, Geist Mono for labels. Warm figure mats and cards.
-   Holds the top bar, the lead row (title, contents rail, metadata rail,
-   summary), the reading column, figures and captions, sources, the footer
-   and the section bar (js/article.js).
+   reading text, Geist Mono for small labels. Figures sit straight on the
+   white page in hairline-bordered cards.
+   Holds the lead row (title, contents rail, metadata rail, summary), the
+   reading column, figures and captions, sources, the link to the next
+   piece and the contents bar (js/article.js).
 
    The interface is ink and grey: --accent is ink and --accent-text (its
    hover) is grey. Colour is kept for the figures, where it means
-   something (--teal and --red below), and for the cover art.
+   something (--teal and --red below), and for the cover art. The greys
+   inside diagrams (--box and the tokens after it) are the same cool
+   greys as the rest of the site.
+
+   Type sizes in this file and case-study.css: sans 12, 14, 16, 18, 24,
+   32 and the title; serif 17 and 19 (18 on phones).
    Figma: YinranZhu_Portfolios › Portfolio › frame 144:652.
    ========================================================================== */
 
 :root {
-  --ink: #101418;
-  --body: #2a2f36;
-  --secondary: #4a525c;
-  --muted: #6b7480;
-  --rule: #e3e6ea;
+  /* Ink, greys, rule and fonts come from shell.css. */
   --teal: #0f766e;
   --teal-text: #0b5e58;
   --accent: var(--ink);
@@ -27,26 +30,21 @@
   --teal-tint: #e3f1ee;
   --teal-tint-2: #eef6f4;
   --red: #d9472f;
-  --mat: #eceae3;
-  --card: #faf9f6;
-  --box: #f2f1ec;
-  --box-stroke: #b9b6ae;
-  --group-stroke: #d3d0c8;
-  --dg-text: #3d3d3a;
-  --dg-subtext: #6b6a65;
-  --held: #a7a49c;
-  --connector: #8c8a84;
-  --footer-bg: #101418;
-  --footer-muted: #aeb5c0;
-  --focus-ring: #101418;
+  --card: #fff;
+  --box: #f3f4f6;
+  --box-stroke: #b9bec6;
+  --group-stroke: #d5d9de;
+  --dg-text: #2a2f36;
+  --dg-subtext: #656e7a;
+  --held: #9aa2ad;
+  --connector: #8a9099;
 
-  --sans: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
   --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
 
   --gutter: 24px;
-  /* Height of the fixed section bar, so anchor jumps land below it. */
-  --top-h: 65px;
+  /* Heights of the header and of the contents bar under it, so anchor
+     jumps land below both. --top-h must match --hdr-h further down. */
+  --top-h: 64px;
   --bar-h: 48px;
 }
 
@@ -71,21 +69,11 @@ strong {
 
 /* ---------- Shared text styles ---------- */
 
-.eyebrow {
-  font-family: var(--mono);
-  font-weight: 500;
-  font-size: 12px;
-  line-height: normal;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
 .h1 {
   font-weight: 600;
-  font-size: 44px;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
+  font-size: clamp(32px, 3.6vw, 52px);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
   color: var(--ink);
   text-wrap: balance;
 }
@@ -104,7 +92,7 @@ strong {
 .small-label {
   font-family: var(--mono);
   font-weight: 500;
-  font-size: 11px;
+  font-size: 12px;
   line-height: normal;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -128,54 +116,13 @@ strong {
   color: var(--accent-text);
 }
 
-/* ---------- Top bar ---------- */
+/* ---------- Header ----------
+   The shared header (shell.css) with a slimmer bar that keeps one height,
+   because the contents bar (further down this file) sits right under it. */
 
-/* Pinned to the top of the window. The contents bar (further down this
-   file) slides out from underneath it. --top-h is its height. */
-.topbar {
-  position: sticky;
-  top: 0;
-  z-index: 60;
-  background: #fff;
-  border-bottom: 1px solid var(--rule);
-}
-
-.topbar__bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  min-height: 64px;
-  padding-block: 22px;
-}
-
-.topbar__name {
-  font-weight: 600;
-  font-size: 15px;
-  color: var(--ink);
-}
-
-.topbar__links {
-  display: flex;
-  gap: 28px;
-  font-size: 14px;
-}
-
-.topbar__links a {
-  color: var(--secondary);
-}
-
-.topbar__links a.is-current {
-  font-weight: 500;
-  color: var(--ink);
-}
-
-.topbar__links a:hover {
-  color: var(--ink);
-}
-
-.topbar__name:hover {
-  color: var(--secondary);
+.hdr {
+  --hdr-h: 64px;
+  --hdr-h-on: 64px;
 }
 
 /* ---------- Article grid ----------
@@ -291,10 +238,13 @@ strong {
 }
 
 /* ---------- Lead row ----------
-   The title sits alone, centred. Under it, three columns whose tops line
-   up: the contents rail, Figure 1, and the metadata rail. The rails sit at
-   the edges of the row and run on beside the summary, so a long rail
-   never leaves a gap under the figure. */
+   The title sits at the left edge, in line with the name in the header,
+   with the piece's project and kind on a slashed line under it. Below,
+   three columns whose tops line up: the contents rail, Figure 1, and the
+   metadata rail. The rails sit at the edges of the row and run on beside
+   the summary, so a long rail never leaves a gap under the figure.
+   In the HTML the summary comes before the metadata, which is the order
+   narrow screens show them in. */
 
 .lead {
   --rail: 200px;
@@ -317,16 +267,18 @@ strong {
   grid-area: head;
   display: grid;
   row-gap: 18px;
-  justify-items: center;
+  max-width: 1040px;
   margin-bottom: 56px;
-  text-align: center;
 }
 
-.lead__head .h1 {
-  max-width: 880px;
+/* Project and kind (a .slashes line, shell.css). */
+.lead__kind {
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--secondary);
 }
 
-/* Figure 1. No top padding, so its mat lines up with the rails. */
+/* Figure 1. No top padding, so it lines up with the rails. */
 .fig.lead__fig {
   grid-area: fig;
   padding-top: 0;
@@ -343,7 +295,7 @@ strong {
   gap: 10px;
   padding-block: 9px;
   border-top: 1px solid var(--rule);
-  font-size: 13px;
+  font-size: 14px;
   line-height: 18px;
   color: var(--ink);
 }
@@ -355,7 +307,7 @@ strong {
 .toc__num {
   flex: none;
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 18px;
   color: var(--muted);
 }
@@ -384,15 +336,15 @@ strong {
 }
 
 .meta dt {
-  font-size: 13px;
+  font-size: 14px;
   line-height: 18px;
   color: var(--ink);
 }
 
 .meta dd {
   margin: 0;
-  font-size: 13px;
-  line-height: 1.55;
+  font-size: 14px;
+  line-height: 1.5;
   color: var(--secondary);
 }
 
@@ -442,16 +394,8 @@ strong {
   font-family: var(--sans);
 }
 
-.mat {
-  padding: 16px;
-  border-radius: 16px;
-  background: var(--mat);
-}
-
-.mat--tight {
-  padding: 12px;
-}
-
+/* .mat is the body of a figure: whatever sits above its caption. It has
+   no surface of its own; the cards inside it carry the frame. */
 .mat--stack {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -463,6 +407,7 @@ strong {
 }
 
 .card {
+  border: 1px solid var(--rule);
   border-radius: 12px;
   background: var(--card);
 }
@@ -475,10 +420,10 @@ strong {
 
 .caption__label {
   flex: none;
-  width: 72px;
+  width: 80px;
   font-family: var(--mono);
   font-weight: 500;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 21px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -496,6 +441,8 @@ strong {
 .scroll-x {
   position: relative;
   overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--control-border) transparent;
 }
 
 .scroll-x > * {
@@ -504,6 +451,27 @@ strong {
 
 .scroll-x:focus-visible {
   outline-offset: 2px;
+}
+
+/* The cue that a box scrolls: it fades out on each side that has more to
+   show. js/article.js sets data-more to "end", "start" or "both" while
+   the box overflows. The fade is dropped while the box has keyboard
+   focus, so its focus ring is drawn whole. */
+.scroll-x[data-more]:not(:focus-visible) {
+  --fade-start: #000;
+  --fade-end: #000;
+  -webkit-mask-image: linear-gradient(to right, var(--fade-start), #000 32px, #000 calc(100% - 32px), var(--fade-end));
+  mask-image: linear-gradient(to right, var(--fade-start), #000 32px, #000 calc(100% - 32px), var(--fade-end));
+}
+
+.scroll-x[data-more="end"],
+.scroll-x[data-more="both"] {
+  --fade-end: transparent;
+}
+
+.scroll-x[data-more="start"],
+.scroll-x[data-more="both"] {
+  --fade-start: transparent;
 }
 
 /* ---------- Sources ---------- */
@@ -521,81 +489,98 @@ strong {
   line-height: 1.5;
 }
 
-/* ---------- Footer ---------- */
+/* ---------- Next piece (filled in by js/shell.js) ----------
+   The last thing in a piece: a link to the one after it, built like a
+   card on Home (a line with the slash, the title, the cover). */
 
-.footer {
-  background: var(--footer-bg);
-  color: #fff;
+.next {
+  grid-column: wide;
+  margin-top: 40px;
+  padding-top: 32px;
+  border-top: 1px solid var(--rule);
 }
 
-.footer__bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px 40px;
-  min-height: 280px;
-  padding-block: 44px;
-}
-
-.footer__id {
+.next__piece {
+  position: relative;
   display: grid;
-  row-gap: 6px;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    "meta  img"
+    "title img";
+  column-gap: 48px;
+  row-gap: 10px;
 }
 
-.footer__name {
+.next__meta {
+  grid-area: meta;
+  display: flex;
+  align-items: baseline;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.next__meta span:first-child {
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.next__title {
+  grid-area: title;
   font-weight: 600;
-  font-size: 16px;
+  font-size: 24px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  text-wrap: balance;
 }
 
-.footer__sub {
-  font-size: 13px;
-  color: var(--footer-muted);
+/* The whole block is one link target. */
+.next__title a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
 }
 
-.footer__links {
-  display: flex;
-  align-items: center;
-  gap: 12px 28px;
+.next__title a:focus-visible {
+  outline: none;
 }
 
-.footer__emails {
-  display: grid;
-  grid-template-columns: auto auto;
-  gap: 6px 10px;
+.next__title a:focus-visible::after {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 8px;
+  border-radius: var(--r-s);
 }
 
-.footer__email {
-  display: contents;
-  font-size: 14px;
-}
-
-.footer__label {
-  font-size: 13px;
-  line-height: 20px;
-  color: var(--footer-muted);
-}
-
-.footer__email a {
-  font-size: 14px;
-  line-height: 20px;
-}
-
-.footer__top {
-  font-size: 13px;
-  color: var(--footer-muted);
-}
-
-.footer a:hover {
+.next__piece:hover .next__title a {
   text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
 }
 
-.footer :focus-visible {
-  --focus-ring: #fff;
+.next__img {
+  grid-area: img;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  border-radius: var(--r-s);
+  transition: border-color var(--t-ui) ease;
+}
+
+.next__img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.next__piece:hover .next__img {
+  border-color: #b9bec6;
 }
 
 /* ---------- Contents bar (added by js/article.js) ----------
-   The contents rail, folded into one row under the top bar. On wide
-   screens it slides down from behind the top bar once the rail has
+   The contents rail, folded into one row under the header. On wide
+   screens it slides down from behind the header once the rail has
    scrolled out of sight, and slides back when the rail returns. On
    screens too narrow for the rail it is there from the start. */
 
@@ -604,7 +589,7 @@ strong {
   inset: var(--top-h) 0 auto;
   z-index: 50;
   height: var(--bar-h);
-  border-bottom: 1px solid var(--rule);
+  border-block: 1px solid var(--rule);
   background: #fff;
   transform: translateY(-100%);
   visibility: hidden;
@@ -617,10 +602,10 @@ strong {
 
 @media (prefers-reduced-motion: no-preference) {
   .secbar {
-    transition: transform 0.3s ease-out, visibility 0s linear 0.3s;
+    transition: transform var(--t-shell) var(--ease-out), visibility 0s linear var(--t-shell);
   }
   .secbar.is-visible {
-    transition: transform 0.3s ease-out, visibility 0s;
+    transition: transform var(--t-shell) var(--ease-out), visibility 0s;
   }
 }
 
@@ -645,7 +630,7 @@ strong {
   background: none;
   color: var(--ink);
   font-family: var(--sans);
-  font-size: 13px;
+  font-size: 14px;
   line-height: 18px;
   text-align: left;
   cursor: pointer;
@@ -661,7 +646,7 @@ strong {
 .secbar__num {
   flex: none;
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: 12px;
   color: var(--muted);
 }
 
@@ -680,15 +665,22 @@ strong {
   width: 10px;
   height: 10px;
   color: var(--muted);
+  transition: transform var(--t-ui) var(--ease-out);
 }
 
 .secbar__toggle[aria-expanded="true"] .secbar__chev {
   transform: rotate(180deg);
 }
 
-.secbar__toggle:hover .secbar__title {
-  text-decoration: underline;
-  text-underline-position: from-font;
+.secbar__toggle:active .secbar__label {
+  opacity: 0.6;
+}
+
+@media (hover: hover) {
+  .secbar__toggle:hover .secbar__title {
+    text-decoration: underline;
+    text-underline-position: from-font;
+  }
 }
 
 .secbar__menu {
@@ -704,6 +696,15 @@ strong {
   border-radius: 0 0 10px 10px;
   background: #fff;
   box-shadow: 0 12px 24px rgba(16, 20, 24, 0.08);
+  transition: opacity var(--t-ui) var(--ease-out), transform var(--t-ui) var(--ease-out);
+}
+
+/* The list drops 4px out of the bar as it fades in; it closes at once. */
+@starting-style {
+  .secbar__menu {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
 }
 
 .secbar__menu .toc__list li:first-child a {
@@ -728,9 +729,10 @@ strong {
   }
 }
 
-/* No room for rails: one column. The contents live in the contents bar,
-   which is now always there, and the metadata becomes rows under
-   Figure 1 with the label on the left and the value on the right. */
+/* No room for rails: one column, in reading order: title, Figure 1, the
+   summary, then the metadata as rows with the label on the left and the
+   value on the right. The contents live in the contents bar, which is
+   now always there. */
 @media (max-width: 1039px) {
   .lead {
     grid-template-columns: minmax(0, 880px);
@@ -738,19 +740,23 @@ strong {
       "head"
       "toc"
       "fig"
-      "meta"
-      "summary";
+      "summary"
+      "meta";
     grid-template-rows: none;
     justify-content: center;
     row-gap: 24px;
   }
 
   .lead__head {
+    row-gap: 14px;
     margin-bottom: 16px;
   }
 
+  /* The metadata rows that follow start with a rule of their own. */
   .summary {
     margin-top: 0;
+    padding-bottom: 0;
+    border-bottom: 0;
   }
 
   /* The contents bar covers the top of the page from the start. */
@@ -780,7 +786,7 @@ strong {
     justify-content: space-between;
     padding-block: 12px;
     font-weight: 600;
-    font-size: 13px;
+    font-size: 14px;
     color: var(--ink);
     cursor: pointer;
     list-style: none;
@@ -815,7 +821,6 @@ strong {
 
   .meta dt,
   .meta dd {
-    font-size: 14px;
     line-height: 1.5;
   }
 }
@@ -856,13 +861,13 @@ strong {
     padding-top: calc(40px + var(--bar-h));
   }
 
-  .h1 {
-    font-size: 34px;
-  }
-
   .h2 {
     padding-top: 40px;
-    font-size: 26px;
+    font-size: 24px;
+  }
+
+  .lead__kind {
+    font-size: 14px;
   }
 
   .prose,
@@ -875,26 +880,23 @@ strong {
     padding-left: 28px;
   }
 
-  .mat {
-    padding: 12px;
+  /* Contents rows become 44px-tall targets. */
+  .secbar__menu .toc__list a {
+    padding-block: 13px;
   }
 
-  .topbar__links {
-    gap: 18px;
+  /* Next piece: one column, in a Home card's order. */
+  .next__piece {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-template-areas:
+      "meta"
+      "img"
+      "title";
+    row-gap: 12px;
   }
 
-  .footer__bar {
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: center;
-  }
-
-  .footer__links {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .footer__id {
-    max-width: 100%;
+  .next__title {
+    font-size: 20px;
   }
 }

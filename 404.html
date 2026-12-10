@@ -11,22 +11,81 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Archivo:wdth,wght@115,600&display=swap">
   <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/shell.css">
   <link rel="stylesheet" href="/css/home.css">
+  <script>document.documentElement.classList.add("js");</script>
+  <script src="/js/shell.js" defer></script>
 </head>
-<body>
-  <header class="hdr">
-    <div class="hdr__bar">
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ===== Header (the same on every page) =====
+       Name at the left, links at the right. js/shell.js turns Work and
+       Contact into menus, runs the menu button on small screens, and
+       folds the name to the Y/Z mark once you scroll. -->
+  <header class="hdr" data-hdr>
+    <div class="hdr__bar wrap">
       <a class="brand" href="/" aria-label="Yinran Zhu, home">
-        <span class="brand__word" aria-hidden="true">Y<span class="brand__slash"></span>NRAN ZHU</span>
+        <span class="brand__word" aria-hidden="true"><span class="brand__k">Y</span><span class="brand__k brand__slash"></span><span class="brand__c">NRAN</span><span class="brand__c brand__gap"> </span><span class="brand__k">Z</span><span class="brand__c">HU</span></span>
       </a>
+
+      <!-- Menu button (small screens). It comes before the links so that
+           Tab moves from the button into the open menu. -->
+      <button class="hdr__toggle" type="button" aria-expanded="false" aria-controls="hdr-links" data-hdr-toggle hidden>
+        <span class="visually-hidden">Menu</span>
+        <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="ico-open" d="M4 6h12M4 10h12M4 14h8"/><path class="ico-close" d="M5 5l10 10M15 5L5 15"/></svg>
+      </button>
+
+      <div class="hdr__links" id="hdr-links" data-hdr-links>
+        <nav class="hdr__nav" aria-label="Main">
+          <ul role="list">
+            <li class="dd"><a class="nav__link" href="/#work" data-dd="work">Work</a></li>
+            <li><a class="nav__link" href="/#about">About</a></li>
+            <li class="dd"><a class="nav__link" href="#contact" data-dd="contact">Contact</a></li>
+            <li><a class="nav__link" href="https://drive.google.com/file/d/1O2rjS-egwkg7gE3feCINcdZuq4Jirjwb/view?usp=sharing">Resume</a></li>
+          </ul>
+        </nav>
+      </div>
     </div>
   </header>
 
-  <main class="notfound wrap">
+  <main id="main" class="notfound wrap">
     <p class="notfound__mark" role="img" aria-label="404"><span aria-hidden="true">4</span><span class="brand__slash" aria-hidden="true"></span><span aria-hidden="true">4</span></p>
     <h1 class="notfound__title">This page doesn’t exist.</h1>
     <p class="notfound__text">It may have moved, or the link has a typo.</p>
     <a class="notfound__back" href="/">← All work</a>
   </main>
+
+  <!-- ===== Footer (the same on every page) =====
+       js/shell.js fills the Work list from its list of pieces, and copies
+       the Contact list into the header's Contact menu (all but Resume). -->
+  <footer class="ftr" id="contact">
+    <div class="wrap ftr__grid">
+      <div class="ftr__id">
+        <p class="ftr__name">Yinran Zhu</p>
+        <p class="ftr__sub">MS in Learning Engineering, Human-Computer Interaction Institute, Carnegie Mellon University</p>
+      </div>
+      <div class="ftr__col">
+        <p class="ftr__head">Work</p>
+        <ul role="list" data-work-links>
+          <li><a href="/#work">All work</a></li>
+        </ul>
+      </div>
+      <div class="ftr__col">
+        <p class="ftr__head">Contact</p>
+        <ul role="list" data-contact>
+          <li><span class="ftr__label">Jobs</span> <a href="mailto:zhuyinran1231@gmail.com">zhuyinran1231@gmail.com</a></li>
+          <li><span class="ftr__label">School</span> <a href="mailto:yinranz@andrew.cmu.edu">yinranz@andrew.cmu.edu</a></li>
+          <li><a href="https://www.linkedin.com/in/yinranzhu">LinkedIn</a></li>
+          <li><a href="https://github.com/FriedFishZYr">GitHub</a></li>
+          <li data-footer-only><a href="https://drive.google.com/file/d/1O2rjS-egwkg7gE3feCINcdZuq4Jirjwb/view?usp=sharing">Resume</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap ftr__base">
+      <p>Open to Summer 2027 product internships.</p>
+      <a class="ftr__top" href="#top">Back to top</a>
+    </div>
+  </footer>
 </body>
 </html>

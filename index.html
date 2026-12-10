@@ -4,19 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Yinran Zhu — Portfolio</title>
-  <meta name="description" content="I study how people use products, then design and build better ones. Learning-science research and AI feedback with Carnegie Mellon’s MuFIN group, a classroom robotics tool, and a design tool I shipped on my own.">
+  <meta name="description" content="I study how people learn with AI, then design and build the products that help them. Learning-science research and AI feedback with Carnegie Mellon’s MuFIN group, a classroom robotics tool, and a design tool I shipped on my own.">
   <link rel="canonical" href="https://friedfishzyr.github.io/">
 
   <!-- Link previews (Slack, LinkedIn, iMessage…) -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Yinran Zhu">
   <meta property="og:title" content="Yinran Zhu — Portfolio">
-  <meta property="og:description" content="I study how people use products, then design and build better ones.">
+  <meta property="og:description" content="I study how people learn with AI, then design and build the products that help them.">
   <meta property="og:url" content="https://friedfishzyr.github.io/">
   <meta property="og:image" content="https://friedfishzyr.github.io/assets/og/home.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Yinran Zhu: I study how people use products, then design and build better ones. Projects: MuFIN (2 pieces), KeyPalette (1 piece) and MeArm (1 piece).">
+  <meta property="og:image:alt" content="Yinran Zhu: I study how people learn with AI, then design and build the products that help them. Projects: MuFIN (2 pieces), KeyPalette (1 piece) and MeArm (1 piece).">
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -27,59 +27,42 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Archivo:wdth,wght@115,600&display=swap">
   <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/shell.css">
   <link rel="stylesheet" href="/css/home.css">
   <script>document.documentElement.classList.add("js");</script>
+  <script src="/js/shell.js" defer></script>
   <script src="/js/home.js" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- ===== Header =====
-       Name on the left, links on the right. Once you scroll, the bar turns
-       dark and the name collapses to the Y/Z mark (js/home.js). -->
-  <span class="hdr-sentinel" aria-hidden="true" data-hdr-sentinel></span>
+  <!-- ===== Header (the same on every page) =====
+       Name at the left, links at the right. js/shell.js turns Work and
+       Contact into menus, runs the menu button on small screens, and
+       folds the name to the Y/Z mark once you scroll. -->
   <header class="hdr" data-hdr>
-    <div class="hdr__bar">
+    <div class="hdr__bar wrap">
       <a class="brand" href="/" aria-label="Yinran Zhu, home">
         <span class="brand__word" aria-hidden="true"><span class="brand__k">Y</span><span class="brand__k brand__slash"></span><span class="brand__c">NRAN</span><span class="brand__c brand__gap"> </span><span class="brand__k">Z</span><span class="brand__c">HU</span></span>
       </a>
 
+      <!-- Menu button (small screens). It comes before the links so that
+           Tab moves from the button into the open menu. -->
+      <button class="hdr__toggle" type="button" aria-expanded="false" aria-controls="hdr-links" data-hdr-toggle hidden>
+        <span class="visually-hidden">Menu</span>
+        <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="ico-open" d="M4 6h12M4 10h12M4 14h8"/><path class="ico-close" d="M5 5l10 10M15 5L5 15"/></svg>
+      </button>
+
       <div class="hdr__links" id="hdr-links" data-hdr-links>
         <nav class="hdr__nav" aria-label="Main">
           <ul role="list">
-            <li class="dd">
-              <a class="nav__link" href="#work" data-dd="dd-work">Work<svg class="nav__chev" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M2 3.75L5 6.75l3-3"/></svg></a>
-              <div class="dd__panel" id="dd-work" hidden>
-                <ul role="list">
-                  <li><a href="/work/mufin-generation/"><span class="dd__k">MuFIN</span>How AI feedback helps a calculus learner revisit a mistake</a></li>
-                  <li><a href="/work/mufin/"><span class="dd__k">MuFIN</span>What 492 feedback episodes reveal about a learner’s next attempt</a></li>
-                  <li><a href="/work/keypalette/"><span class="dd__k">KeyPalette</span>Design a keycap colorway before you buy it</a></li>
-                  <li><a href="/work/mearm/"><span class="dd__k">MeArm</span>Making robot code visible to beginners</a></li>
-                  <li class="dd__all"><a href="#work">All work</a></li>
-                </ul>
-              </div>
-            </li>
-            <li><a class="nav__link" href="#about">About</a></li>
-            <li class="dd">
-              <a class="nav__link" href="#contact" data-dd="dd-contact">Contact<svg class="nav__chev" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M2 3.75L5 6.75l3-3"/></svg></a>
-              <div class="dd__panel dd__panel--narrow" id="dd-contact" hidden>
-                <ul role="list">
-                  <li><a href="mailto:zhuyinran1231@gmail.com"><span class="dd__k">Jobs</span>zhuyinran1231@gmail.com</a></li>
-                  <li><a href="mailto:yinranz@andrew.cmu.edu"><span class="dd__k">School</span>yinranz@andrew.cmu.edu</a></li>
-                  <li><a href="https://www.linkedin.com/in/yinranzhu">LinkedIn</a></li>
-                  <li><a href="https://github.com/FriedFishZYr">GitHub</a></li>
-                </ul>
-              </div>
-            </li>
+            <li class="dd"><a class="nav__link" href="/#work" data-dd="work">Work</a></li>
+            <li><a class="nav__link" href="/#about">About</a></li>
+            <li class="dd"><a class="nav__link" href="#contact" data-dd="contact">Contact</a></li>
             <li><a class="nav__link" href="https://drive.google.com/file/d/1O2rjS-egwkg7gE3feCINcdZuq4Jirjwb/view?usp=sharing">Resume</a></li>
           </ul>
         </nav>
       </div>
-
-      <button class="hdr__toggle" type="button" aria-expanded="false" aria-controls="hdr-links" data-hdr-toggle hidden>
-        <span class="visually-hidden">Menu</span>
-        <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 6h12M4 10h12M4 14h8"/></svg>
-      </button>
     </div>
   </header>
 
@@ -89,66 +72,69 @@
          The three marked words are the page's filter: js/home.js turns each
          into a button that shows the pieces tagged with that word (see
          data-skills on the cards below). Without JavaScript it is a plain
-         sentence. -->
+         sentence. Each statement__line is one line of the sentence on wide
+         screens. -->
     <section class="hero wrap" aria-labelledby="statement-title">
-      <h1 class="statement" id="statement-title" data-statement>I <span data-skill="study">study</span> how people use products, then <span data-skill="design">design</span> and <span data-skill="build">build</span> better ones.</h1>
-      <p class="hero__by"><span>MS Learning Engineering</span><span class="sl" aria-hidden="true"></span><span>Carnegie Mellon HCII</span><span class="sl" aria-hidden="true"></span><span>Open to Summer 2027 internships</span></p>
+      <h1 class="statement" id="statement-title" data-statement><span class="statement__line">I <span data-skill="study">study</span> how people learn with AI,</span> <span class="statement__line">then <span data-skill="design">design</span> and <span data-skill="build">build</span></span> <span class="statement__line">the products that help them.</span></h1>
+      <p class="hero__by slashes"><span>AI products for learning</span> <span><span class="sl" aria-hidden="true"></span>MS Learning Engineering, Carnegie Mellon HCII</span> <span><span class="sl" aria-hidden="true"></span>Open to Summer 2027 product internships</span></p>
     </section>
 
     <!-- ===== Work ===== -->
     <section class="work wrap" id="work" aria-labelledby="work-title">
       <h2 class="visually-hidden" id="work-title">Work</h2>
+      <!-- Count at the left. While a word in the statement is picked, the
+           bar also names it and offers a way back to everything. -->
       <div class="work__bar">
-        <p class="work__count" aria-live="polite"><span data-work-count>4</span> <span class="work__count-label" data-work-label>pieces</span></p>
-        <div class="filters" role="group" aria-label="Filter by what I did" data-filters hidden>
-          <button class="filter" type="button" aria-pressed="true" data-filter="all">All</button><span class="sl" aria-hidden="true"></span><button class="filter" type="button" aria-pressed="false" data-filter="study">Study</button><span class="sl" aria-hidden="true"></span><button class="filter" type="button" aria-pressed="false" data-filter="design">Design</button><span class="sl" aria-hidden="true"></span><button class="filter" type="button" aria-pressed="false" data-filter="build">Build</button>
-        </div>
+        <p class="work__count" aria-live="polite"><span data-work-count>4</span> <span class="work__count-label" data-work-label>pieces</span><span class="work__showing" data-work-showing hidden><span class="visually-hidden">, showing </span><span class="sl" aria-hidden="true"></span><span data-work-skill></span></span></p>
+        <button class="work__all" type="button" data-work-all hidden>Show all</button>
       </div>
 
-      <!-- Work grid: two equal columns, most recent first. Each piece is led
-           by its cover, then title, one short sentence and skill chips.
+      <!-- Work grid: two equal columns, most recent first. Each piece reads
+           like a figure in a paper: title, a line with its kind and date,
+           the cover, one sentence, then a line of proof (numbers the piece
+           itself states).
            data-skills lists which of study / design / build the piece shows.
            data-cover names the cover so its parts can move on hover. -->
       <ul class="canvas" id="work-grid" role="list" data-canvas>
         <li class="piece" data-skills="study build">
-          <p class="piece__meta"><span>Feedback generation</span><span class="sl" aria-hidden="true"></span><span>November 2026</span></p>
+          <h3 class="piece__title"><a href="/work/mufin-generation/">How AI feedback helps a calculus learner revisit a mistake</a></h3>
+          <p class="piece__meta slashes"><span>Feedback generation</span> <span><span class="sl" aria-hidden="true"></span>November 2026</span></p>
           <div class="piece__img">
             <img src="/assets/covers/mufin-generation.svg" width="1600" height="900" decoding="async" data-cover="mufin-generation"
                  alt="Cover art: a teal curve on a sand background, with a solid coral point on one arm and a dashed coral ring mirrored on the other.">
           </div>
-          <h3 class="piece__title"><a href="/work/mufin-generation/">How AI feedback helps a calculus learner revisit a mistake</a></h3>
           <p class="piece__desc">The system generates narrated, interactive feedback before the lesson.</p>
-          <ul class="tags" role="list" aria-label="Topics"><li>LLM generation</li><li>Multimodal feedback</li><li>Learning engineering</li><li>Evaluation</li></ul>
+          <p class="piece__proof slashes"><span>GPT-5.5 pipeline</span> <span><span class="sl" aria-hidden="true"></span>138 learners</span> <span><span class="sl" aria-hidden="true"></span>randomized study</span></p>
         </li>
         <li class="piece" data-skills="study">
-          <p class="piece__meta"><span>Data mining and learning science research</span><span class="sl" aria-hidden="true"></span><span>August 2026 to present</span></p>
+          <h3 class="piece__title"><a href="/work/mufin/">What 492 feedback episodes reveal about a learner’s next attempt</a></h3>
+          <p class="piece__meta slashes"><span>Data mining and learning science research</span> <span><span class="sl" aria-hidden="true"></span>August 2026 to present</span></p>
           <div class="piece__img">
             <img src="/assets/covers/mufin-pathway.svg" width="1600" height="900" decoding="async" data-cover="mufin-pathway"
                  alt="Cover art: a dark band on pale blue that forks in two, with a thin red strand peeling away below.">
           </div>
-          <h3 class="piece__title"><a href="/work/mufin/">What 492 feedback episodes reveal about a learner’s next attempt</a></h3>
           <p class="piece__desc">I rebuilt 492 feedback episodes from raw interaction logs and modeled what each learner did next.</p>
-          <ul class="tags" role="list" aria-label="Skills"><li>Educational data mining</li><li>Learning science research</li><li>Experiment design</li><li>Bayesian modeling (Python)</li><li>Insights to design recommendations</li></ul>
+          <p class="piece__proof slashes"><span>63 learners</span> <span><span class="sl" aria-hidden="true"></span>Bayesian multilevel model</span> <span><span class="sl" aria-hidden="true"></span>32 cases read one by one</span></p>
         </li>
         <li class="piece" data-skills="design build">
-          <p class="piece__meta"><span>Product design + engineering</span><span class="sl" aria-hidden="true"></span><span>April to October 2026</span></p>
+          <h3 class="piece__title"><a href="/work/keypalette/">Design a keycap colorway before you buy it</a></h3>
+          <p class="piece__meta slashes"><span>Product design + engineering</span> <span><span class="sl" aria-hidden="true"></span>April to October 2026</span></p>
           <div class="piece__img">
             <img src="/assets/covers/keypalette.svg" width="1600" height="900" loading="lazy" decoding="async" data-cover="keypalette"
                  alt="Cover art: three keycaps in blue, cream and coral, fanned out like paint swatches on a lavender background.">
           </div>
-          <h3 class="piece__title"><a href="/work/keypalette/">Design a keycap colorway before you buy it</a></h3>
           <p class="piece__desc">KeyPalette is a free, browser-only planner for mechanical keyboard enthusiasts.</p>
-          <ul class="tags" role="list" aria-label="Skills"><li>Product design</li><li>Front-end engineering (React)</li><li>Interaction design</li><li>Accessibility</li><li>Release planning</li></ul>
+          <p class="piece__proof slashes"><span>React app</span> <span><span class="sl" aria-hidden="true"></span>13 layouts</span> <span><span class="sl" aria-hidden="true"></span>46 tests</span> <span><span class="sl" aria-hidden="true"></span>live since October 2026</span></p>
         </li>
         <li class="piece" data-skills="design build">
-          <p class="piece__meta"><span>Learning product</span><span class="sl" aria-hidden="true"></span><span>July 2026</span></p>
+          <h3 class="piece__title"><a href="/work/mearm/">Making robot code visible to beginners</a></h3>
+          <p class="piece__meta slashes"><span>Learning product</span> <span><span class="sl" aria-hidden="true"></span>July 2026</span></p>
           <div class="piece__img">
             <img src="/assets/covers/mearm.svg" width="1600" height="900" loading="lazy" decoding="async" data-cover="mearm"
                  alt="Cover art: a dark robot arm with a coral joint beside an ochre wedge showing its sweep, on a pale green background.">
           </div>
-          <h3 class="piece__title"><a href="/work/mearm/">Making robot code visible to beginners</a></h3>
           <p class="piece__desc">MeArm Classroom Motion Lab links beginner Arduino commands to a 3D motion preview.</p>
-          <ul class="tags" role="list" aria-label="Skills"><li>Product specification</li><li>Scope and tradeoffs</li><li>Learning experience design</li><li>Classroom validation</li></ul>
+          <p class="piece__proof slashes"><span>TypeScript prototype</span> <span><span class="sl" aria-hidden="true"></span>57 automated tests</span> <span><span class="sl" aria-hidden="true"></span>6 learners in one cohort</span></p>
         </li>
       </ul>
     </section>
@@ -157,13 +143,16 @@
     <section class="about wrap" id="about" aria-labelledby="about-title">
       <h2 class="about__title" id="about-title">About</h2>
       <div class="about__body">
-        <p>I’m a master’s student in Learning Engineering at Carnegie Mellon’s Human-Computer Interaction Institute. I came to it from education: a B.S. in Education &amp; Human Development at Boston University, plus hands-on time in RASTIC, BU’s robotics and autonomous systems teaching lab.</p>
-        <p class="about__open">Open to Summer 2027 Internships.</p>
+        <p>I’m a master’s student in Learning Engineering at Carnegie Mellon’s Human-Computer Interaction Institute, working on AI products for learning. With the MuFIN group I co-developed an LLM pipeline that generates narrated, interactive feedback for calculus problems, then analyzed what 138 students did with it in a randomized study.</p>
+        <p>I came to this from education: a B.S. in Education &amp; Human Development at Boston University with a minor in data science, and a summer co-teaching high-school robotics at BU’s RASTIC lab. On my own I designed and shipped KeyPalette, a React app for planning keycap colorways.</p>
+        <p class="about__open">I’m looking for a product internship from May to August 2027 and I’m open to relocating.</p>
       </div>
     </section>
   </main>
 
-  <!-- ===== Footer ===== -->
+  <!-- ===== Footer (the same on every page) =====
+       js/shell.js fills the Work list from its list of pieces, and copies
+       the Contact list into the header's Contact menu (all but Resume). -->
   <footer class="ftr" id="contact">
     <div class="wrap ftr__grid">
       <div class="ftr__id">
@@ -172,26 +161,23 @@
       </div>
       <div class="ftr__col">
         <p class="ftr__head">Work</p>
-        <ul role="list">
-          <li><a href="/work/mufin-generation/">MuFIN: feedback generation</a></li>
-          <li><a href="/work/mufin/">MuFIN: pathway analysis</a></li>
-          <li><a href="/work/keypalette/">KeyPalette</a></li>
-          <li><a href="/work/mearm/">MeArm</a></li>
+        <ul role="list" data-work-links>
+          <li><a href="/#work">All work</a></li>
         </ul>
       </div>
       <div class="ftr__col">
         <p class="ftr__head">Contact</p>
-        <ul role="list">
+        <ul role="list" data-contact>
           <li><span class="ftr__label">Jobs</span> <a href="mailto:zhuyinran1231@gmail.com">zhuyinran1231@gmail.com</a></li>
           <li><span class="ftr__label">School</span> <a href="mailto:yinranz@andrew.cmu.edu">yinranz@andrew.cmu.edu</a></li>
           <li><a href="https://www.linkedin.com/in/yinranzhu">LinkedIn</a></li>
           <li><a href="https://github.com/FriedFishZYr">GitHub</a></li>
-          <li><a href="https://drive.google.com/file/d/1O2rjS-egwkg7gE3feCINcdZuq4Jirjwb/view?usp=sharing">Resume</a></li>
+          <li data-footer-only><a href="https://drive.google.com/file/d/1O2rjS-egwkg7gE3feCINcdZuq4Jirjwb/view?usp=sharing">Resume</a></li>
         </ul>
       </div>
     </div>
     <div class="wrap ftr__base">
-      <p>Open to Summer 2027 Internships.</p>
+      <p>Open to Summer 2027 product internships.</p>
       <a class="ftr__top" href="#top">Back to top</a>
     </div>
   </footer>

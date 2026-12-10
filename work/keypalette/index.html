@@ -24,35 +24,57 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Archivo:wdth,wght@115,600&display=swap">
   <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/shell.css">
   <link rel="stylesheet" href="/css/article.css">
   <link rel="stylesheet" href="/css/case-study.css">
+  <script>document.documentElement.classList.add("js");</script>
+  <script src="/js/shell.js" defer></script>
   <script src="/js/article.js" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="topbar">
-    <div class="wrap topbar__bar">
-      <a class="topbar__name" href="/">Yinran Zhu</a>
-      <nav aria-label="Main">
-        <ul class="topbar__links" role="list">
-          <li><a class="is-current" href="/#work">Work</a></li>
-          <li><a href="/#about">About</a></li>
-          <li><a href="https://drive.google.com/file/d/1O2rjS-egwkg7gE3feCINcdZuq4Jirjwb/view?usp=sharing">Resume</a></li>
-        </ul>
-      </nav>
+  <!-- ===== Header (the same on every page) =====
+       Name at the left, links at the right. js/shell.js turns Work and
+       Contact into menus, runs the menu button on small screens, and
+       folds the name to the Y/Z mark once you scroll. -->
+  <header class="hdr" data-hdr>
+    <div class="hdr__bar wrap">
+      <a class="brand" href="/" aria-label="Yinran Zhu, home">
+        <span class="brand__word" aria-hidden="true"><span class="brand__k">Y</span><span class="brand__k brand__slash"></span><span class="brand__c">NRAN</span><span class="brand__c brand__gap"> </span><span class="brand__k">Z</span><span class="brand__c">HU</span></span>
+      </a>
+
+      <!-- Menu button (small screens). It comes before the links so that
+           Tab moves from the button into the open menu. -->
+      <button class="hdr__toggle" type="button" aria-expanded="false" aria-controls="hdr-links" data-hdr-toggle hidden>
+        <span class="visually-hidden">Menu</span>
+        <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="ico-open" d="M4 6h12M4 10h12M4 14h8"/><path class="ico-close" d="M5 5l10 10M15 5L5 15"/></svg>
+      </button>
+
+      <div class="hdr__links" id="hdr-links" data-hdr-links>
+        <nav class="hdr__nav" aria-label="Main">
+          <ul role="list">
+            <li class="dd"><a class="nav__link" href="/#work" data-dd="work" aria-current="true">Work</a></li>
+            <li><a class="nav__link" href="/#about">About</a></li>
+            <li class="dd"><a class="nav__link" href="#contact" data-dd="contact">Contact</a></li>
+            <li><a class="nav__link" href="https://drive.google.com/file/d/1O2rjS-egwkg7gE3feCINcdZuq4Jirjwb/view?usp=sharing">Resume</a></li>
+          </ul>
+        </nav>
+      </div>
     </div>
   </header>
 
   <main id="main" class="article">
 
-    <!-- ===== Lead row: the title, then contents rail, Figure 1, metadata rail ===== -->
+    <!-- ===== Lead row: the title, then contents rail, Figure 1, metadata rail =====
+         The summary comes before the metadata here; that is the order narrow
+         screens show them in. Wide screens place them with the grid. -->
     <div class="lead" id="lead">
       <header class="lead__head">
-        <p class="eyebrow pre">KeyPalette  ·  Product design + engineering</p>
         <h1 class="h1">Design a keycap colorway before you buy it</h1>
+        <p class="lead__kind slashes"><span>KeyPalette</span> <span><span class="sl" aria-hidden="true"></span>Product design + engineering</span></p>
       </header>
 
       <!-- Short labels here; each section keeps its full heading below. -->
@@ -87,27 +109,27 @@
 
       <figure class="fig lead__fig" id="fig1">
         <div class="mat">
-          <div class="card plate">
-            <img src="/assets/keypalette/hero-export-example-1248.webp"
-                 srcset="/assets/keypalette/hero-export-example-1248.webp 1248w, /assets/keypalette/hero-export-example-2126.webp 2126w"
-                 sizes="(max-width: 960px) calc(100vw - 80px), 816px"
-                 width="1248" height="1072" fetchpriority="high"
-                 alt="KeyPalette PNG export: a tenkeyless keyboard with pale grey alphas and blue-grey modifiers, above a legend listing each zone and its hex color.">
+          <div class="card plate plate--zones">
+            <img src="/assets/keypalette/hero-board-nord-1200.webp"
+                 srcset="/assets/keypalette/hero-board-nord-1200.webp 1200w, /assets/keypalette/hero-board-nord-2044.webp 2044w"
+                 sizes="(max-width: 1039px) calc(100vw - 66px), (max-width: 1360px) calc(100vw - 506px), 846px"
+                 width="1200" height="440" fetchpriority="high"
+                 alt="KeyPalette PNG export, cropped to the board: a tenkeyless keyboard with pale grey alphas and blue-grey modifiers.">
+            <ul class="zones" aria-label="Color legend from the export">
+              <li class="zones__item"><span class="zones__chip" style="--c: #eceff4"></span><span class="zones__name">Typing keys</span><span class="zones__hex">#ECEFF4</span></li>
+              <li class="zones__item"><span class="zones__chip" style="--c: #eceff4"></span><span class="zones__name">Numbers</span><span class="zones__hex">#ECEFF4</span></li>
+              <li class="zones__item"><span class="zones__chip" style="--c: #88c0d0"></span><span class="zones__name">Modifiers</span><span class="zones__hex">#88C0D0</span></li>
+              <li class="zones__item"><span class="zones__chip" style="--c: #88c0d0"></span><span class="zones__name">Function row</span><span class="zones__hex">#88C0D0</span></li>
+              <li class="zones__item"><span class="zones__chip" style="--c: #88c0d0"></span><span class="zones__name">Arrows</span><span class="zones__hex">#88C0D0</span></li>
+              <li class="zones__item"><span class="zones__chip" style="--c: #88c0d0"></span><span class="zones__name">Navigation</span><span class="zones__hex">#88C0D0</span></li>
+            </ul>
           </div>
         </div>
         <figcaption class="caption">
           <span class="caption__label">Figure 1</span>
-          <span class="caption__text">A TKL in the Nord preset, exported straight from the app with its color legend. PNG at 2×, with the legend painted on canvas.</span>
+          <span class="caption__text">A TKL in the Nord preset, from the app’s 2× PNG export. The export paints this legend under the board; it is set as text here to save space.</span>
         </figcaption>
       </figure>
-
-      <dl class="meta">
-        <div class="meta__item"><dt>Role</dt><dd>Solo: design, engineering, copy</dd></div>
-        <div class="meta__item"><dt>Timeline</dt><dd>April to October 2026, three releases</dd></div>
-        <div class="meta__item meta__item--topics"><dt>Stack</dt><dd><span>React 19</span> <span>Vite</span> <span>Inline SVG</span> <span>No backend</span></dd></div>
-        <div class="meta__item"><dt>Status</dt><dd>Live since 24 October 2026</dd></div>
-        <div class="meta__item meta__item--topics"><dt>Related</dt><dd><span><a href="https://friedfishzyr.github.io/KeyPalette/">Open KeyPalette →</a></span> <span><a href="https://github.com/FriedFishZYr/KeyPalette">Source on GitHub →</a></span></dd></div>
-      </dl>
 
       <section class="summary" aria-labelledby="summary-label">
         <h2 class="small-label" id="summary-label">Summary</h2>
@@ -117,12 +139,20 @@
           <li>I designed and built it solo in three releases, each one shippable on its own. Everything lives in the browser; the share link is the whole design.</li>
         </ul>
       </section>
+
+      <dl class="meta">
+        <div class="meta__item"><dt>Role</dt><dd>Solo: design, engineering, copy</dd></div>
+        <div class="meta__item"><dt>Timeline</dt><dd>April to October 2026, three releases</dd></div>
+        <div class="meta__item meta__item--topics"><dt>Stack</dt><dd><span>React 19</span> <span>Vite</span> <span>Inline SVG</span> <span>No backend</span></dd></div>
+        <div class="meta__item"><dt>Status</dt><dd>Live since 24 October 2026</dd></div>
+        <div class="meta__item meta__item--topics"><dt>Related</dt><dd><span><a href="https://friedfishzyr.github.io/KeyPalette/">Open KeyPalette →</a></span> <span><a href="https://github.com/FriedFishZYr/KeyPalette">Source on GitHub →</a></span></dd></div>
+      </dl>
     </div>
 
     <!-- ===== 01 Overview ===== -->
     <section class="sec" id="s01" aria-labelledby="s01-title">
-      <p class="kicker"><span class="kicker__num">01</span>Overview</p>
       <h2 class="h2" id="s01-title">One job, and no account standing between you and it</h2>
+      <p class="sec__tag slashes"><span>01</span> <span><span class="sl" aria-hidden="true"></span>Overview</span></p>
 
       <h3 class="h3">The brief</h3>
       <p>Keycap sets are bought months before they ship, from renders. Enthusiasts plan colorways in spreadsheets, Reddit threads and vendor-locked 3D configurators. There was no simple, layout-agnostic canvas where you could try a palette on your own board in thirty seconds.</p>
@@ -140,8 +170,8 @@
 
     <!-- ===== 02 The problem ===== -->
     <section class="sec" id="s02" aria-labelledby="s02-title">
-      <p class="kicker"><span class="kicker__num">02</span>The problem</p>
       <h2 class="h2" id="s02-title">Existing tools were built for vendors, not for the person holding a photo</h2>
+      <p class="sec__tag slashes"><span>02</span> <span><span class="sl" aria-hidden="true"></span>The problem</span></p>
       <p>Keyboard enthusiasts plan colorways from renders, months before a set ships. The planning itself happened in spreadsheets, Reddit threads and whatever the vendor offered.</p>
 
       <ul class="topics" role="list">
@@ -160,8 +190,8 @@
 
     <!-- ===== 03 Principles ===== -->
     <section class="sec" id="s03" aria-labelledby="s03-title">
-      <p class="kicker"><span class="kicker__num">03</span>Principles</p>
       <h2 class="h2" id="s03-title">Four rules that settled most of the arguments</h2>
+      <p class="sec__tag slashes"><span>03</span> <span><span class="sl" aria-hidden="true"></span>Principles</span></p>
 
       <ol class="topics topics--2" role="list">
         <li class="topic"><p class="topic__label">01</p><h3 class="topic__title">The keyboard is the canvas.</h3><p>Every control steps back. The board stays centered and scales to fit the viewport; the toolbar scrolls on its own so the thing you are designing never leaves the screen.</p></li>
@@ -173,8 +203,8 @@
 
     <!-- ===== 04 Process ===== -->
     <section class="sec" id="s04" aria-labelledby="s04-title">
-      <p class="kicker"><span class="kicker__num">04</span>Process</p>
       <h2 class="h2" id="s04-title">Three releases, each one shippable on its own</h2>
+      <p class="sec__tag slashes"><span>04</span> <span><span class="sl" aria-hidden="true"></span>Process</span></p>
       <p>Scope was cut by tier, not by feature list. V1 had to be a complete product; V2 and V3 layered depth on top without rewriting the state shape.</p>
 
       <ol class="rows" role="list">
@@ -201,8 +231,8 @@
 
     <!-- ===== 05 Interface ===== -->
     <section class="sec" id="s05" aria-labelledby="s05-title">
-      <p class="kicker"><span class="kicker__num">05</span>Interface</p>
       <h2 class="h2" id="s05-title">The board in the middle, everything else in the margins</h2>
+      <p class="sec__tag slashes"><span>05</span> <span><span class="sl" aria-hidden="true"></span>Interface</span></p>
       <p>A fixed-height shell. The toolbar scrolls on its own; the keyboard stays centered and shrinks to fit, never enlarged past 1×. On narrow screens the editor becomes a sheet under the board.</p>
 
       <figure class="fig fig--full" id="fig2">
@@ -340,8 +370,8 @@
 
     <!-- ===== 06 Decisions ===== -->
     <section class="sec" id="s06" aria-labelledby="s06-title">
-      <p class="kicker"><span class="kicker__num">06</span>Decisions</p>
       <h2 class="h2" id="s06-title">Six calls worth explaining</h2>
+      <p class="sec__tag slashes"><span>06</span> <span><span class="sl" aria-hidden="true"></span>Decisions</span></p>
       <p>Most of these reversed something the original spec asked for. Each one is logged in the changelog with the reason.</p>
 
       <ol class="rows" role="list">
@@ -398,8 +428,8 @@
 
     <!-- ===== 07 Craft ===== -->
     <section class="sec" id="s07" aria-labelledby="s07-title">
-      <p class="kicker"><span class="kicker__num">07</span>Craft</p>
       <h2 class="h2" id="s07-title">Details that took longer than the features</h2>
+      <p class="sec__tag slashes"><span>07</span> <span><span class="sl" aria-hidden="true"></span>Craft</span></p>
 
       <ul class="topics topics--2" role="list">
         <li class="topic"><h3 class="topic__title">Keycap rendering</h3><p>Walls are always darker than the top. The front face is lit separately, the top is lifted slightly so black caps still show depth, sculpted profiles show more front face toward the back rows, each cap has a contact shadow, and a darker plate shows between keys.</p></li>
@@ -424,8 +454,8 @@
 
     <!-- ===== 08 Outcomes ===== -->
     <section class="sec" id="s08" aria-labelledby="s08-title">
-      <p class="kicker"><span class="kicker__num">08</span>Outcomes</p>
       <h2 class="h2" id="s08-title">Live, tested, and still a side project</h2>
+      <p class="sec__tag slashes"><span>08</span> <span><span class="sl" aria-hidden="true"></span>Outcomes</span></p>
 
       <h3 class="h3">Where it stands</h3>
       <ul class="bullets" role="list">
@@ -457,21 +487,43 @@
         <li>The code: <a class="inline-link" href="https://github.com/FriedFishZYr/KeyPalette">github.com/FriedFishZYr/KeyPalette</a></li>
       </ul>
     </aside>
+    <!-- ===== Next piece =====
+         js/shell.js replaces this link with the piece that follows this
+         one in its list of pieces. -->
+    <nav class="next" aria-label="More work" data-next>
+      <a class="text-link text-link--16" href="/#work">All work</a>
+    </nav>
   </main>
 
-  <footer class="footer">
-    <div class="wrap footer__bar">
-      <div class="footer__id">
-        <p class="footer__name">Yinran Zhu</p>
-        <p class="footer__sub">MS in Learning Engineering, Human-Computer Interaction Institute, Carnegie Mellon University</p>
+  <!-- ===== Footer (the same on every page) =====
+       js/shell.js fills the Work list from its list of pieces, and copies
+       the Contact list into the header's Contact menu (all but Resume). -->
+  <footer class="ftr" id="contact">
+    <div class="wrap ftr__grid">
+      <div class="ftr__id">
+        <p class="ftr__name">Yinran Zhu</p>
+        <p class="ftr__sub">MS in Learning Engineering, Human-Computer Interaction Institute, Carnegie Mellon University</p>
       </div>
-      <div class="footer__links">
-        <div class="footer__emails">
-          <p class="footer__email"><span class="footer__label">Jobs</span> <a href="mailto:zhuyinran1231@gmail.com">zhuyinran1231@gmail.com</a></p>
-          <p class="footer__email"><span class="footer__label">School</span> <a href="mailto:yinranz@andrew.cmu.edu">yinranz@andrew.cmu.edu</a></p>
-        </div>
-        <a class="footer__top" href="#top">Back to top</a>
+      <div class="ftr__col">
+        <p class="ftr__head">Work</p>
+        <ul role="list" data-work-links>
+          <li><a href="/#work">All work</a></li>
+        </ul>
       </div>
+      <div class="ftr__col">
+        <p class="ftr__head">Contact</p>
+        <ul role="list" data-contact>
+          <li><span class="ftr__label">Jobs</span> <a href="mailto:zhuyinran1231@gmail.com">zhuyinran1231@gmail.com</a></li>
+          <li><span class="ftr__label">School</span> <a href="mailto:yinranz@andrew.cmu.edu">yinranz@andrew.cmu.edu</a></li>
+          <li><a href="https://www.linkedin.com/in/yinranzhu">LinkedIn</a></li>
+          <li><a href="https://github.com/FriedFishZYr">GitHub</a></li>
+          <li data-footer-only><a href="https://drive.google.com/file/d/1O2rjS-egwkg7gE3feCINcdZuq4Jirjwb/view?usp=sharing">Resume</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap ftr__base">
+      <p>Open to Summer 2027 product internships.</p>
+      <a class="ftr__top" href="#top">Back to top</a>
     </div>
   </footer>
 </body>

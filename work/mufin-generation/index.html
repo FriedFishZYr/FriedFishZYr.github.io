@@ -24,10 +24,13 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Archivo:wdth,wght@115,600&display=swap">
   <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/shell.css">
   <link rel="stylesheet" href="/css/article.css">
   <link rel="stylesheet" href="/css/mufin-generation.css">
+  <script>document.documentElement.classList.add("js");</script>
+  <script src="/js/shell.js" defer></script>
   <script src="/js/article.js" defer></script>
   <script src="/js/mufin-generation.js" defer></script>
 </head>
@@ -40,8 +43,8 @@
   <svg class="mg-defs" width="0" height="0" aria-hidden="true" focusable="false">
     <defs>
       <g id="mg-base">
-        <rect width="544" height="350" fill="#faf9f6"/>
-        <rect y="350" width="544" height="56" fill="#f2f1ec"/>
+        <rect width="544" height="350" fill="#fff"/>
+        <rect y="350" width="544" height="56" fill="#f3f4f6"/>
         <path d="M18 226H530" stroke="#101418" stroke-width="1.2"/>
         <path d="M255.2 14V336" stroke="#101418" stroke-width="1.2" opacity=".3"/>
         <path d="M36 21.2Q258.625 437.2 481.25 8.2" fill="none" stroke="#101418" stroke-width="2.2"/>
@@ -51,32 +54,51 @@
         <circle cx="118.2" cy="226" r="4" fill="#d9472f"/>
         <circle cx="392.2" cy="226" r="4" fill="#0f766e"/>
         <circle cx="392.2" cy="146" r="5.5" fill="#101418"/>
-        <rect x="137" y="376" width="280" height="4" rx="2" fill="#c9c6be"/>
+        <rect x="137" y="376" width="280" height="4" rx="2" fill="#c5cad1"/>
         <rect x="206" y="372" width="2" height="12" fill="#0f766e"/>
       </g>
     </defs>
   </svg>
 
-  <header class="topbar">
-    <div class="wrap topbar__bar">
-      <a class="topbar__name" href="/">Yinran Zhu</a>
-      <nav aria-label="Main">
-        <ul class="topbar__links" role="list">
-          <li><a class="is-current" href="/#work">Work</a></li>
-          <li><a href="/#about">About</a></li>
-          <li><a href="https://drive.google.com/file/d/1O2rjS-egwkg7gE3feCINcdZuq4Jirjwb/view?usp=sharing">Resume</a></li>
-        </ul>
-      </nav>
+  <!-- ===== Header (the same on every page) =====
+       Name at the left, links at the right. js/shell.js turns Work and
+       Contact into menus, runs the menu button on small screens, and
+       folds the name to the Y/Z mark once you scroll. -->
+  <header class="hdr" data-hdr>
+    <div class="hdr__bar wrap">
+      <a class="brand" href="/" aria-label="Yinran Zhu, home">
+        <span class="brand__word" aria-hidden="true"><span class="brand__k">Y</span><span class="brand__k brand__slash"></span><span class="brand__c">NRAN</span><span class="brand__c brand__gap"> </span><span class="brand__k">Z</span><span class="brand__c">HU</span></span>
+      </a>
+
+      <!-- Menu button (small screens). It comes before the links so that
+           Tab moves from the button into the open menu. -->
+      <button class="hdr__toggle" type="button" aria-expanded="false" aria-controls="hdr-links" data-hdr-toggle hidden>
+        <span class="visually-hidden">Menu</span>
+        <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="ico-open" d="M4 6h12M4 10h12M4 14h8"/><path class="ico-close" d="M5 5l10 10M15 5L5 15"/></svg>
+      </button>
+
+      <div class="hdr__links" id="hdr-links" data-hdr-links>
+        <nav class="hdr__nav" aria-label="Main">
+          <ul role="list">
+            <li class="dd"><a class="nav__link" href="/#work" data-dd="work" aria-current="true">Work</a></li>
+            <li><a class="nav__link" href="/#about">About</a></li>
+            <li class="dd"><a class="nav__link" href="#contact" data-dd="contact">Contact</a></li>
+            <li><a class="nav__link" href="https://drive.google.com/file/d/1O2rjS-egwkg7gE3feCINcdZuq4Jirjwb/view?usp=sharing">Resume</a></li>
+          </ul>
+        </nav>
+      </div>
     </div>
   </header>
 
   <main id="main" class="article">
 
-    <!-- ===== Lead row: the title, then contents rail, Figure 1, metadata rail ===== -->
+    <!-- ===== Lead row: the title, then contents rail, Figure 1, metadata rail =====
+         The summary comes before the metadata here; that is the order narrow
+         screens show them in. Wide screens place them with the grid. -->
     <div class="lead" id="lead">
       <header class="lead__head">
-        <p class="eyebrow pre">MuFIN  ·  Feedback generation</p>
         <h1 class="h1">How AI feedback helps a calculus learner revisit a mistake</h1>
+        <p class="lead__kind slashes"><span>MuFIN</span> <span><span class="sl" aria-hidden="true"></span>Feedback generation</span></p>
       </header>
 
       <!-- Short labels here; each section keeps its full heading below. -->
@@ -138,7 +160,7 @@
                 <path d="M460.7 46V308" stroke="#6b7480" stroke-dasharray="3 4"/>
                 <path d="M392.2 268H460.7" stroke="#0f766e" stroke-width="6"/>
                 <path d="M118.2 308H460.7" stroke="#d9472f" stroke-width="4" stroke-dasharray="9 6"/>
-                <circle cx="460.7" cy="46" r="7" fill="#faf9f6" stroke="#101418" stroke-width="2.5"/>
+                <circle cx="460.7" cy="46" r="7" fill="#fff" stroke="#101418" stroke-width="2.5"/>
                 <text class="mg-fn" x="62" y="34">f(x) = x²</text>
                 <text class="mg-pt" x="382" y="136" text-anchor="end">(2, 4)</text>
                 <text class="mg-pt" x="472.7" y="36">(3, 9)</text>
@@ -160,14 +182,6 @@
         </figcaption>
       </figure>
 
-      <dl class="meta">
-        <div class="meta__item"><dt>Published</dt><dd>November 2026</dd></div>
-        <div class="meta__item"><dt>Project</dt><dd>MuFIN × LearnVia</dd></div>
-        <div class="meta__item"><dt>Status</dt><dd>Study manuscript, 2026</dd></div>
-        <div class="meta__item meta__item--topics"><dt>Topics</dt><dd><span>LLM generation</span> <span>Multimodal feedback</span> <span>Learning engineering</span> <span>Evaluation</span></dd></div>
-        <div class="meta__item meta__item--topics"><dt>Related</dt><dd><span><a href="#demo">Walkthrough →</a></span> <span><a href="/work/mufin/">Pathway analysis →</a></span></dd></div>
-      </dl>
-
       <section class="summary" aria-labelledby="summary-label">
         <h2 class="small-label" id="summary-label">Summary</h2>
         <ul class="bullets bullets--summary" role="list">
@@ -176,6 +190,15 @@
           <li>In a follow-up analysis of the layered condition, a fully correct embedded answer went with fixing the original problem: the adjusted probability of a correct next attempt was 85.2%, against 54.7% after an incorrect one. This is an association, not a causal effect.</li>
         </ul>
       </section>
+
+      <dl class="meta">
+        <div class="meta__item"><dt>My role</dt><dd>Co-developed the generation pipeline with the MuFIN group; sole analyst on the follow-up analysis</dd></div>
+        <div class="meta__item"><dt>Published</dt><dd>November 2026</dd></div>
+        <div class="meta__item"><dt>Project</dt><dd>MuFIN × LearnVia</dd></div>
+        <div class="meta__item"><dt>Status</dt><dd>Study manuscript, 2026</dd></div>
+        <div class="meta__item meta__item--topics"><dt>Topics</dt><dd><span>LLM generation</span> <span>Multimodal feedback</span> <span>Learning engineering</span> <span>Evaluation</span></dd></div>
+        <div class="meta__item meta__item--topics"><dt>Related</dt><dd><span><a href="#demo">Walkthrough →</a></span> <span><a href="/work/mufin/">Pathway analysis →</a></span></dd></div>
+      </dl>
     </div>
 
     <!-- ===== Intro ===== -->
@@ -197,7 +220,7 @@
           <div class="scroll-x" style="--min: 848px" tabindex="0" role="region" aria-label="Figure 2 diagram, scrolls sideways on small screens">
             <div class="dg" style="--h: 445px">
               <svg class="dg__lines" viewBox="0 0 848 445" aria-hidden="true" focusable="false">
-                <g stroke="#8c8a84" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <g stroke="#8a9099" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M264 127H300M295 121L301 127L295 133"/>
                   <path d="M527 127H563M558 121L564 127L558 133"/>
                   <path d="M213 349H235M230 343L236 349L230 355"/>
@@ -303,7 +326,7 @@
                   <path d="M460.7 46V308" stroke="#6b7480" stroke-dasharray="3 4"/>
                   <path d="M392.2 268H460.7" stroke="#0f766e" stroke-width="6"/>
                   <path d="M118.2 308H460.7" stroke="#d9472f" stroke-width="4" stroke-dasharray="9 6"/>
-                  <circle cx="460.7" cy="46" r="7" fill="#faf9f6" stroke="#101418" stroke-width="2.5"/>
+                  <circle cx="460.7" cy="46" r="7" fill="#fff" stroke="#101418" stroke-width="2.5"/>
                   <text class="mg-fn" x="62" y="34">f(x) = x²</text>
                   <text class="mg-pt" x="382" y="136" text-anchor="end">(2, 4)</text>
                   <text class="mg-pt" x="472.7" y="36">(3, 9)</text>
@@ -328,7 +351,7 @@
                   <path d="M405.9 129.2V308" stroke="#6b7480" stroke-dasharray="3 4"/>
                   <path d="M392.2 268H405.9" stroke="#0f766e" stroke-width="6"/>
                   <path d="M118.2 308H405.9" stroke="#d9472f" stroke-width="4" stroke-dasharray="9 6"/>
-                  <circle cx="405.9" cy="129.2" r="7" fill="#faf9f6" stroke="#101418" stroke-width="2.5"/>
+                  <circle cx="405.9" cy="129.2" r="7" fill="#fff" stroke="#101418" stroke-width="2.5"/>
                   <text class="mg-fn" x="62" y="34">f(x) = x²</text>
                   <text class="mg-pt" x="382" y="136" text-anchor="end">(2, 4)</text>
                   <text class="mg-pt" x="417.9" y="119.2">(2.2, 4.84)</text>
@@ -351,8 +374,7 @@
         </figcaption>
       </figure>
 
-      <p>Submitting an answer, not getting it right, unlocks the next step. The walkthrough lets you click through both conditions with a scripted example.</p>
-      <p class="link-line"><a class="text-link text-link--16" href="#demo">Open the walkthrough →</a></p>
+      <p>Submitting an answer, not getting it right, unlocks the next step.</p>
     </section>
 
     <!-- ===== 05 ===== -->
@@ -365,7 +387,7 @@
           <div class="scroll-x" style="--min: 848px" tabindex="0" role="region" aria-label="Figure 5 diagram, scrolls sideways on small screens">
             <div class="dg dg--compact" style="--h: 308px">
               <svg class="dg__lines" viewBox="0 0 848 308" aria-hidden="true" focusable="false">
-                <g stroke="#8c8a84" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <g stroke="#8a9099" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M260 81H277M272 75L278 81L272 87"/>
                   <path d="M402 81H419M414 75L420 81L414 87"/>
                   <path d="M544 81H561M556 75L562 81L556 87"/>
@@ -398,6 +420,47 @@
       </figure>
 
       <p>On a layered multiple-choice item, a wrong retry repeats the diagnosis-plus-question cycle until the learner chooses correctly. On short- and open-response items, full four-section feedback opens from the third original attempt if the answer is still wrong; the featured example is multiple choice, so it never reaches that rule. In both conditions, correct answers get a brief confirmation.</p>
+      <p>The walkthrough below lets you click through both conditions with the scripted x + 2 example. Every screen is an illustrative reconstruction with no participant data.</p>
+
+      <!-- The walkthrough. Without JavaScript this shows step 1, inert, plus a
+           note; js/mufin-generation.js (initMufinDemo) replaces it with the
+           live, scripted walkthrough. -->
+      <div class="demo" id="demo" role="group" aria-label="Walkthrough of the scripted example" data-demo>
+        <div class="demo__card">
+          <div class="demo__head" data-demo-head>
+            <p class="demo__flow-label">WALKTHROUGH · LAYERED</p>
+            <ol class="demo-steps" role="list">
+              <li aria-current="step"><span class="pre">1  Choose</span></li>
+              <li><span class="pre">2  Inspect</span></li>
+              <li><span class="pre">3  Answer</span></li>
+              <li><span class="pre">4  Revisit</span></li>
+            </ol>
+            <span class="demo__head-end"></span>
+          </div>
+          <p class="demo__nojs" data-demo-nojs>The interactive walkthrough needs JavaScript. Figure 4 shows two of its states.</p>
+          <div class="demo__body is-inert" data-demo-body inert>
+            <div class="demo-main">
+              <p class="demo-label">PRACTICE · DERIVATIVE AT A POINT</p>
+              <h3 class="demo-q">Which difference quotient gives the slope of f(x) = x² at a = 2?</h3>
+              <div class="opts">
+                <p class="opt is-checked"><span class="opt__radio" aria-hidden="true"></span><span class="opt__letter">A</span><span class="opt__expr">lim x→2  (x² − 4) / (x + 2)</span></p>
+                <p class="opt"><span class="opt__radio" aria-hidden="true"></span><span class="opt__letter">B</span><span class="opt__expr">lim x→2  (x² − 2) / (x − 2)</span></p>
+                <p class="opt"><span class="opt__radio" aria-hidden="true"></span><span class="opt__letter">C</span><span class="opt__expr">lim x→2  (x² − 4) / (x − 2)</span></p>
+                <p class="opt"><span class="opt__radio" aria-hidden="true"></span><span class="opt__letter">D</span><span class="opt__expr">lim x→2  (x − 2) / (x² − 4)</span></p>
+              </div>
+            </div>
+            <div class="demo-side">
+              <div class="demo-card">
+                <p class="demo-label demo-label--teal">SCRIPTED STEP</p>
+                <p class="demo-card__title">Choose option A</p>
+                <p class="demo-card__text">It uses x + 2 as the bottom. Checking it opens the feedback for the layered condition.</p>
+              </div>
+            </div>
+          </div>
+          <p class="demo__foot">Illustrative reconstruction of the study interaction · scripted example · portfolio illustration, not the study build</p>
+        </div>
+        <p class="visually-hidden" aria-live="polite" data-demo-live></p>
+      </div>
     </section>
 
     <!-- ===== 06 ===== -->
@@ -410,7 +473,7 @@
           <div class="scroll-x" style="--min: 848px" tabindex="0" role="region" aria-label="Figure 6 diagram, scrolls sideways on small screens">
             <div class="dg dg--small" style="--h: 145px">
               <svg class="dg__lines" viewBox="0 0 848 145" aria-hidden="true" focusable="false">
-                <g stroke="#8c8a84" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <g stroke="#8a9099" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M142 72.5H154M148.6 66.5L154.6 72.5L148.6 78.5"/>
                   <path d="M279.4 72.5H291.5M286 66.5L292 72.5L286 78.5"/>
                   <path d="M416.8 72.5H429M423.5 66.5L429.5 72.5L423.5 78.5"/>
@@ -451,7 +514,7 @@
                 <rect x="100" y="36" width="255" height="22" fill="#0f766e"/>
                 <text class="ch-val" x="363" y="52">17</text>
                 <text class="ch-row" x="0" y="82">Non-layered</text>
-                <rect x="100" y="66" width="180" height="22" fill="#b9b6ae"/>
+                <rect x="100" y="66" width="180" height="22" fill="#b9bec6"/>
                 <text class="ch-val" x="288" y="82">12</text>
                 <text class="ch-note" x="100" y="108">p &lt; .001</text>
                 <text class="ch-head" x="0" y="136">Fully correct share of embedded answers</text>
@@ -459,7 +522,7 @@
                 <rect x="100" y="148" width="123" height="22" fill="#0f766e"/>
                 <text class="ch-val" x="231" y="164">41%</text>
                 <text class="ch-row" x="0" y="194">Non-layered</text>
-                <rect x="100" y="178" width="150" height="22" fill="#b9b6ae"/>
+                <rect x="100" y="178" width="150" height="22" fill="#b9bec6"/>
                 <text class="ch-val" x="258" y="194">50%</text>
                 <text class="ch-note" x="100" y="220">p = .035</text>
               </svg>
@@ -532,7 +595,7 @@
           <div class="scroll-x" style="--min: 848px" tabindex="0" role="region" aria-label="Figure 8 diagram, scrolls sideways on small screens">
             <div class="dg" style="--h: 137px">
               <svg class="dg__lines" viewBox="0 0 848 137" aria-hidden="true" focusable="false">
-                <g stroke="#8c8a84" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <g stroke="#8a9099" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M260 68.5H300M295 62.5L301 68.5L295 74.5"/>
                   <path d="M544 68.5H584M579 62.5L585 68.5L579 74.5"/>
                 </g>
@@ -552,7 +615,7 @@
                   <text class="ch-legend" x="18" y="13">Next attempt correct</text>
                   <rect x="150" y="2" width="12" height="12" rx="2" fill="#9aa2ad"/>
                   <text class="ch-legend" x="168" y="13">Next attempt incorrect</text>
-                  <rect x="0.6" y="23.6" width="10.8" height="10.8" rx="2" fill="#faf9f6" stroke="#101418" stroke-width="1.2" stroke-dasharray="3 2"/>
+                  <rect x="0.6" y="23.6" width="10.8" height="10.8" rx="2" fill="#fff" stroke="#101418" stroke-width="1.2" stroke-dasharray="3 2"/>
                   <text class="ch-legend" x="18" y="34">No observed retry</text>
 
                   <text class="ch-row" x="0" y="75">Fully correct (2)</text>
@@ -561,7 +624,7 @@
                   <text class="ch-seg ch-seg--light" x="120" y="81">230</text>
                   <rect x="295.9" y="60" width="24.1" height="32" fill="#9aa2ad"/>
                   <text class="ch-seg" x="300" y="81">32</text>
-                  <rect x="322.1" y="60.6" width="53.3" height="30.8" fill="#faf9f6" stroke="#101418" stroke-width="1.2" stroke-dasharray="4 3"/>
+                  <rect x="322.1" y="60.6" width="53.3" height="30.8" fill="#fff" stroke="#101418" stroke-width="1.2" stroke-dasharray="4 3"/>
                   <text class="ch-seg" x="329.5" y="81">70</text>
 
                   <text class="ch-row" x="0" y="137">Partial (1)</text>
@@ -570,7 +633,7 @@
                   <text class="ch-seg ch-seg--light" x="120" y="143">16</text>
                   <rect x="244.7" y="122" width="48.3" height="32" fill="#9aa2ad"/>
                   <text class="ch-seg" x="252.7" y="143">6</text>
-                  <rect x="295.1" y="122.6" width="80.3" height="30.8" fill="#faf9f6" stroke="#101418" stroke-width="1.2" stroke-dasharray="4 3"/>
+                  <rect x="295.1" y="122.6" width="80.3" height="30.8" fill="#fff" stroke="#101418" stroke-width="1.2" stroke-dasharray="4 3"/>
                   <text class="ch-seg" x="302.5" y="143">10</text>
 
                   <text class="ch-row" x="0" y="199">Incorrect (0)</text>
@@ -579,7 +642,7 @@
                   <text class="ch-seg ch-seg--light" x="120" y="205">32</text>
                   <rect x="178.4" y="184" width="91.8" height="32" fill="#9aa2ad"/>
                   <text class="ch-seg" x="186.4" y="205">45</text>
-                  <rect x="272.3" y="184.6" width="103.1" height="30.8" fill="#faf9f6" stroke="#101418" stroke-width="1.2" stroke-dasharray="4 3"/>
+                  <rect x="272.3" y="184.6" width="103.1" height="30.8" fill="#fff" stroke="#101418" stroke-width="1.2" stroke-dasharray="4 3"/>
                   <text class="ch-seg" x="279.7" y="205">51</text>
                 </svg>
               </div>
@@ -679,75 +742,48 @@
       <p>The next step is to verify which prompt and score version each embedded answer belongs to, then read a small set of cases where a fully correct embedded answer was followed by an incorrect retry. That would show whether the original error persisted or a different mistake appeared.</p>
     </section>
 
-    <!-- ===== Explore: header of the demo section ===== -->
-    <section class="demo-sec" id="demo" aria-labelledby="demo-title">
-      <div class="explore">
-        <h2 class="explore__title" id="demo-title">Explore the example</h2>
-        <p class="explore__text">Click through both feedback conditions with the scripted x + 2 example. Every screen is an illustrative reconstruction with no participant data.</p>
-        <p class="explore__links"><a class="text-link text-link--16" href="/work/mufin/">Read the pathway analysis →</a></p>
-      </div>
-
-      <!-- The walkthrough. Without JavaScript this shows step 1, inert, plus a
-           note; js/mufin-generation.js (initMufinDemo) replaces it with the
-           live, scripted walkthrough. -->
-      <div class="demo" data-demo>
-        <div class="demo__card">
-          <div class="demo__head" data-demo-head>
-            <p class="demo__flow-label">WALKTHROUGH · LAYERED</p>
-            <ol class="demo-steps" role="list">
-              <li aria-current="step"><span class="pre">1  Choose</span></li>
-              <li><span class="pre">2  Inspect</span></li>
-              <li><span class="pre">3  Answer</span></li>
-              <li><span class="pre">4  Revisit</span></li>
-            </ol>
-            <span class="demo__head-end"></span>
-          </div>
-          <p class="demo__nojs" data-demo-nojs>The interactive walkthrough needs JavaScript. Figure 4 shows two of its states.</p>
-          <div class="demo__body is-inert" data-demo-body inert>
-            <div class="demo-main">
-              <p class="demo-label">PRACTICE · DERIVATIVE AT A POINT</p>
-              <h3 class="demo-q">Which difference quotient gives the slope of f(x) = x² at a = 2?</h3>
-              <div class="opts">
-                <p class="opt is-checked"><span class="opt__radio" aria-hidden="true"></span><span class="opt__letter">A</span><span class="opt__expr">lim x→2  (x² − 4) / (x + 2)</span></p>
-                <p class="opt"><span class="opt__radio" aria-hidden="true"></span><span class="opt__letter">B</span><span class="opt__expr">lim x→2  (x² − 2) / (x − 2)</span></p>
-                <p class="opt"><span class="opt__radio" aria-hidden="true"></span><span class="opt__letter">C</span><span class="opt__expr">lim x→2  (x² − 4) / (x − 2)</span></p>
-                <p class="opt"><span class="opt__radio" aria-hidden="true"></span><span class="opt__letter">D</span><span class="opt__expr">lim x→2  (x − 2) / (x² − 4)</span></p>
-              </div>
-            </div>
-            <div class="demo-side">
-              <div class="demo-card">
-                <p class="demo-label demo-label--teal">SCRIPTED STEP</p>
-                <p class="demo-card__title">Choose option A</p>
-                <p class="demo-card__text">It uses x + 2 as the bottom. Checking it opens the feedback for the layered condition.</p>
-              </div>
-            </div>
-          </div>
-          <p class="demo__foot">Illustrative reconstruction of the study interaction · scripted example · portfolio illustration, not the study build</p>
-        </div>
-        <p class="visually-hidden" aria-live="polite" data-demo-live></p>
-      </div>
-    </section>
-
     <!-- ===== Sources ===== -->
     <aside class="sources" aria-labelledby="sources-label">
       <h2 class="small-label" id="sources-label">Sources</h2>
       <p>Study design, model settings and outcomes come from the project manuscript (2026). The next-attempt figures come from the follow-up pathway analysis of the layered condition.</p>
     </aside>
+    <!-- ===== Next piece =====
+         js/shell.js replaces this link with the piece that follows this
+         one in its list of pieces. -->
+    <nav class="next" aria-label="More work" data-next>
+      <a class="text-link text-link--16" href="/#work">All work</a>
+    </nav>
   </main>
 
-  <footer class="footer">
-    <div class="wrap footer__bar">
-      <div class="footer__id">
-        <p class="footer__name">Yinran Zhu</p>
-        <p class="footer__sub">MS in Learning Engineering, Human-Computer Interaction Institute, Carnegie Mellon University</p>
+  <!-- ===== Footer (the same on every page) =====
+       js/shell.js fills the Work list from its list of pieces, and copies
+       the Contact list into the header's Contact menu (all but Resume). -->
+  <footer class="ftr" id="contact">
+    <div class="wrap ftr__grid">
+      <div class="ftr__id">
+        <p class="ftr__name">Yinran Zhu</p>
+        <p class="ftr__sub">MS in Learning Engineering, Human-Computer Interaction Institute, Carnegie Mellon University</p>
       </div>
-      <div class="footer__links">
-        <div class="footer__emails">
-          <p class="footer__email"><span class="footer__label">Jobs</span> <a href="mailto:zhuyinran1231@gmail.com">zhuyinran1231@gmail.com</a></p>
-          <p class="footer__email"><span class="footer__label">School</span> <a href="mailto:yinranz@andrew.cmu.edu">yinranz@andrew.cmu.edu</a></p>
-        </div>
-        <a class="footer__top" href="#top">Back to top</a>
+      <div class="ftr__col">
+        <p class="ftr__head">Work</p>
+        <ul role="list" data-work-links>
+          <li><a href="/#work">All work</a></li>
+        </ul>
       </div>
+      <div class="ftr__col">
+        <p class="ftr__head">Contact</p>
+        <ul role="list" data-contact>
+          <li><span class="ftr__label">Jobs</span> <a href="mailto:zhuyinran1231@gmail.com">zhuyinran1231@gmail.com</a></li>
+          <li><span class="ftr__label">School</span> <a href="mailto:yinranz@andrew.cmu.edu">yinranz@andrew.cmu.edu</a></li>
+          <li><a href="https://www.linkedin.com/in/yinranzhu">LinkedIn</a></li>
+          <li><a href="https://github.com/FriedFishZYr">GitHub</a></li>
+          <li data-footer-only><a href="https://drive.google.com/file/d/1O2rjS-egwkg7gE3feCINcdZuq4Jirjwb/view?usp=sharing">Resume</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap ftr__base">
+      <p>Open to Summer 2027 product internships.</p>
+      <a class="ftr__top" href="#top">Back to top</a>
     </div>
   </footer>
 </body>

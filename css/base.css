@@ -104,14 +104,15 @@ button {
 
 /* ---------- Interaction ---------- */
 
-/* Hover color changes ease in instead of snapping (zeroed below for
+/* Hover color changes ease in instead of snapping. The timings (--t-fast
+   and the rest) are set in shell.css. (Zeroed below for
    reduced motion). */
 a {
   transition:
-    color 0.15s ease,
-    background-color 0.15s ease,
-    border-color 0.15s ease,
-    text-decoration-color 0.15s ease;
+    color var(--t-fast) ease,
+    background-color var(--t-fast) ease,
+    border-color var(--t-fast) ease,
+    text-decoration-color var(--t-fast) ease;
 }
 
 @media (prefers-reduced-motion: no-preference) {
