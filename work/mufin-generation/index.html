@@ -3,19 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>MuFIN Generation — Yinran Zhu</title>
-  <meta name="description" content="The system generates narrated, interactive feedback before the lesson. A reasoning model writes a structured spec for each anticipated wrong answer, one template renders it, and only small model calls run while a learner waits.">
+  <title>How we built and tested AI feedback for calculus learners — MuFIN · Yinran Zhu</title>
+  <meta name="description" content="We built a system that generates narrated, interactive feedback for common calculus errors and evaluated two ways of delivering it in a randomized study with 138 learners.">
   <link rel="canonical" href="https://friedfishzyr.github.io/work/mufin-generation/">
 
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Yinran Zhu">
-  <meta property="og:title" content="How AI feedback helps a calculus learner revisit a mistake — MuFIN Generation">
-  <meta property="og:description" content="The system generates narrated, interactive feedback before the lesson. A reasoning model writes a structured spec for each anticipated wrong answer, one template renders it, and only small model calls run while a learner waits.">
+  <meta property="og:title" content="How we built and tested AI feedback for calculus learners — MuFIN Feedback Generation">
+  <meta property="og:description" content="We built a system that generates narrated, interactive feedback for common calculus errors and evaluated two ways of delivering it in a randomized study with 138 learners.">
   <meta property="og:url" content="https://friedfishzyr.github.io/work/mufin-generation/">
   <meta property="og:image" content="https://friedfishzyr.github.io/assets/og/mufin-generation.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Article title beside a graph of f(x) = x², with a solid teal bar measuring distance from 2 and a dashed red bar measuring distance from −2.">
+  <meta property="og:image:alt" content="How we built and tested AI feedback for calculus learners, by Yinran Zhu. A coral point and a dashed ring mark two places on a curve.">
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -27,8 +27,8 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
   <link rel="stylesheet" href="/css/base.css">
   <link rel="stylesheet" href="/css/shell.css">
-  <link rel="stylesheet" href="/css/article.css">
-  <link rel="stylesheet" href="/css/mufin-generation.css">
+  <link rel="stylesheet" href="/css/article.css?v=20261211-4">
+  <link rel="stylesheet" href="/css/mufin-generation.css?v=20261211-4">
   <script>
     document.documentElement.classList.add("js");
     // Once a visit, the YZ mark in the header draws itself (css/shell.css, .plot).
@@ -40,7 +40,7 @@
     } catch (e) {}
   </script>
   <script src="/js/shell.js" defer></script>
-  <script src="/js/article.js" defer></script>
+  <script src="/js/article.js?v=20261211-4" defer></script>
   <script src="/js/mufin-generation.js" defer></script>
 </head>
 <body id="top">
@@ -102,46 +102,96 @@
 
   <main id="main" class="article">
 
-    <!-- ===== Lead row: the title, then contents rail, Figure 1, metadata rail =====
-         The summary comes before the metadata here; that is the order narrow
-         screens show them in. Wide screens place them with the grid. -->
-    <div class="lead" id="lead">
+    <!-- One overview, followed by optional navigation and project context. -->
+    <div class="lead lead--research" id="lead">
       <header class="lead__head">
-        <h1 class="h1">How AI feedback helps a calculus learner revisit a mistake</h1>
-        <p class="lead__kind slashes"><span>MuFIN</span> <span><span class="sl" aria-hidden="true"></span>Feedback generation</span></p>
+        <h1 class="h1">How we built and tested <span class="phrase">AI feedback</span> for calculus learners</h1>
+        <p class="lead__kind slashes"><span>MuFIN</span> <span><span class="sl" aria-hidden="true"></span>Feedback generation</span> <span><span class="sl" aria-hidden="true"></span>GPT-5.5 pipeline</span> <span><span class="sl" aria-hidden="true"></span>138 learners</span> <span><span class="sl" aria-hidden="true"></span>randomized study</span></p>
+        <p class="lead__deck">Letting learners retry before the full explanation led to more practice. Test scores did not differ significantly between groups.</p>
+        <p class="lead__role"><strong>My role</strong> I helped build the pipeline, design feedback, evaluate models and analyze the data.</p>
+        <p class="lead__links">
+          <a class="text-link" href="#demo">Try the walkthrough</a>
+          <a class="text-link" href="#s06">See study results</a>
+        </p>
       </header>
 
-      <!-- Short labels here; each section keeps its full heading below. -->
-      <nav class="toc" aria-label="Contents">
-        <ol class="toc__list" role="list">
-          <li><a href="#s01"><span class="toc__num">01</span><span class="toc__title">Before the lesson</span></a></li>
-          <li><a href="#s02"><span class="toc__num">02</span><span class="toc__title">The spec</span></a></li>
-          <li><a href="#s03"><span class="toc__num">03</span><span class="toc__title">Five decisions</span></a></li>
-          <li><a href="#s04"><span class="toc__num">04</span><span class="toc__title">What the learner sees</span></a></li>
-          <li><a href="#s05"><span class="toc__num">05</span><span class="toc__title">Layering</span></a></li>
-          <li><a href="#s06"><span class="toc__num">06</span><span class="toc__title">Study results</span></a></li>
-          <li><a href="#s07"><span class="toc__num">07</span><span class="toc__title">The next attempt</span></a></li>
-          <li><a href="#s08"><span class="toc__num">08</span><span class="toc__title">Limitations</span></a></li>
-          <li><a href="#s09"><span class="toc__num">09</span><span class="toc__title">Conclusion</span></a></li>
-        </ol>
-      </nav>
+      <section class="summary summary--visual" aria-labelledby="summary-label">
+        <h2 class="visually-hidden" id="summary-label">How feedback reaches the learner</h2>
+        <div class="feedback-timing">
+          <div class="feedback-timing__stage">
+            <svg class="feedback-timing__art" viewBox="0 0 264 122" aria-hidden="true" focusable="false">
+              <defs>
+                <pattern id="timing-grid" width="8" height="8" patternUnits="userSpaceOnUse">
+                  <path d="M8 0H0V8" stroke="#0f766e" stroke-opacity=".23" fill="none"/>
+                </pattern>
+                <g id="prepared-feedback">
+                  <rect x="1" y="1" width="124" height="82" rx="6" fill="#fff" stroke="#46515c" stroke-width="1.5"/>
+                  <rect x="11" y="10" width="104" height="44" fill="#eef6f4"/>
+                  <rect x="11" y="10" width="104" height="44" fill="url(#timing-grid)"/>
+                  <path d="M18 14Q63 84 108 14" fill="none" stroke="#0f766e" stroke-width="2.5"/>
+                  <circle cx="90" cy="36.4" r="4.5" fill="#d9472f"/>
+                  <path d="M14 66v4m5-7v10m5-12v14m5-11v8m5-6v4m5-8v12m5-14v16m5-12v8m5-7v6m5-8v10m5-7v4m5-6v8m5-12v16m5-13v10m5-7v4m5-6v8m5-10v12m5-13v14m5-10v6m5-5v4" stroke="#46515c" stroke-width="2" stroke-linecap="round"/>
+                </g>
+              </defs>
+              <use href="#prepared-feedback" x="38" y="4"/>
+              <use href="#prepared-feedback" x="67" y="19"/>
+              <use href="#prepared-feedback" x="96" y="34"/>
+            </svg>
+            <h3>Before class</h3>
+            <p>We generate feedback for each likely mistake.</p>
+          </div>
+          <div class="feedback-timing__stage">
+            <svg class="feedback-timing__art" viewBox="0 0 264 122" aria-hidden="true" focusable="false">
+              <g stroke-width="1.5">
+                <rect x="8" y="12" width="64" height="24" rx="12" stroke="#b9bec6" fill="none"/>
+                <rect x="8" y="49" width="64" height="24" rx="12" stroke="#d9472f" fill="#fff"/>
+                <rect x="8" y="86" width="64" height="24" rx="12" stroke="#b9bec6" fill="none"/>
+                <path d="M32 24h28M32 98h28" stroke="#b9bec6"/>
+                <path d="M32 61h28" stroke="#46515c"/>
+                <circle cx="21" cy="24" r="5" stroke="#b9bec6" fill="none"/>
+                <circle cx="21" cy="61" r="5" fill="#d9472f"/>
+                <circle cx="21" cy="98" r="5" stroke="#b9bec6" fill="none"/>
+                <path d="M72 61h50m-7-6 7 6-7 6" fill="none" stroke="#d9472f"/>
+              </g>
+              <use href="#prepared-feedback" x="131" y="19"/>
+            </svg>
+            <h3>During practice</h3>
+            <p>A wrong choice opens a narrated diagram and a question.</p>
+          </div>
+        </div>
+      </section>
 
-      <!-- Narrow screens: the same contents list behind a disclosure.
-           Only one of the two lists is displayed at any width. -->
-      <details class="toc-mini">
-        <summary>Contents</summary>
-        <ol class="toc__list" role="list">
-          <li><a href="#s01"><span class="toc__num">01</span><span class="toc__title">Before the lesson</span></a></li>
-          <li><a href="#s02"><span class="toc__num">02</span><span class="toc__title">The spec</span></a></li>
-          <li><a href="#s03"><span class="toc__num">03</span><span class="toc__title">Five decisions</span></a></li>
-          <li><a href="#s04"><span class="toc__num">04</span><span class="toc__title">What the learner sees</span></a></li>
-          <li><a href="#s05"><span class="toc__num">05</span><span class="toc__title">Layering</span></a></li>
-          <li><a href="#s06"><span class="toc__num">06</span><span class="toc__title">Study results</span></a></li>
-          <li><a href="#s07"><span class="toc__num">07</span><span class="toc__title">The next attempt</span></a></li>
-          <li><a href="#s08"><span class="toc__num">08</span><span class="toc__title">Limitations</span></a></li>
-          <li><a href="#s09"><span class="toc__num">09</span><span class="toc__title">Conclusion</span></a></li>
-        </ol>
-      </details>
+      <div class="lead__guide">
+        <details class="toc toc-mini" name="guide">
+          <summary>Contents</summary>
+          <nav aria-label="Contents">
+            <ol class="toc__list" role="list">
+              <li><a href="#s01"><span class="toc__num">01</span><span class="toc__title">Before the lesson</span></a></li>
+              <li><a href="#s02"><span class="toc__num">02</span><span class="toc__title">The spec</span></a></li>
+              <li><a href="#s03"><span class="toc__num">03</span><span class="toc__title">Five decisions</span></a></li>
+              <li><a href="#s04"><span class="toc__num">04</span><span class="toc__title">What the learner sees</span></a></li>
+              <li><a href="#s05"><span class="toc__num">05</span><span class="toc__title">Layering</span></a></li>
+              <li><a href="#s06"><span class="toc__num">06</span><span class="toc__title">Study results</span></a></li>
+              <li><a href="#s07"><span class="toc__num">07</span><span class="toc__title">The next attempt</span></a></li>
+              <li><a href="#s08"><span class="toc__num">08</span><span class="toc__title">Limitations</span></a></li>
+              <li><a href="#s09"><span class="toc__num">09</span><span class="toc__title">Conclusion</span></a></li>
+            </ol>
+          </nav>
+        </details>
+        <details class="facts" name="guide">
+          <summary>Study details</summary>
+          <dl class="meta">
+            <div class="meta__item"><dt>Research question</dt><dd>How can AI help a learner understand a mistake while it is still fresh?</dd></div>
+            <div class="meta__item"><dt>My contribution</dt><dd>I worked on parts of the generation pipeline, instructional feedback design, model evaluation and data analysis.</dd></div>
+            <div class="meta__item"><dt>Practice during feedback</dt><dd>Learners who could retry before seeing the full explanation submitted a median of <strong>17 answers</strong> during feedback, compared with <strong>12</strong> in the other group.</dd></div>
+            <div class="meta__item"><dt>Published</dt><dd>November 2026</dd></div>
+            <div class="meta__item"><dt>Project</dt><dd>MuFIN × LearnVia</dd></div>
+            <div class="meta__item"><dt>Status</dt><dd>Study manuscript, 2026</dd></div>
+            <div class="meta__item meta__item--topics"><dt>Topics</dt><dd><span>LLM generation</span> <span>Multimodal feedback</span> <span>Learning engineering</span> <span>Evaluation</span></dd></div>
+            <div class="meta__item meta__item--topics"><dt>Related</dt><dd><span><a href="/work/mufin/">Pathway analysis →</a></span></dd></div>
+          </dl>
+        </details>
+      </div>
 
       <figure class="fig lead__fig" id="fig1">
         <div class="mat fig1">
@@ -188,32 +238,14 @@
         </div>
         <figcaption class="caption">
           <span class="caption__label">Figure 1</span>
-          <span class="caption__text">The featured error. Solid bar: distance from 2, the step the numerator measures. Dashed bar: distance from −2, the step the learner’s denominator measures. Illustrative reconstruction of the study interaction.</span>
+          <span class="caption__text">The learner measured the change in height from x = 2 but the horizontal distance from x = −2. In this reconstruction, the feedback draws both starting points so the learner can compare the correct distance (solid) with their own (dashed).</span>
         </figcaption>
       </figure>
-
-      <section class="summary" aria-labelledby="summary-label">
-        <h2 class="small-label" id="summary-label">Summary</h2>
-        <ul class="bullets bullets--summary" role="list">
-          <li>The system generates narrated, interactive feedback before the lesson. A reasoning model writes a structured spec for each anticipated wrong answer, one template renders it, and only small model calls run while a learner waits.</li>
-          <li>In a randomized study with 138 learners, layering the feedback produced more practice inside it (a median of 17 embedded submissions vs. 12) but no significant difference in post-test or transfer scores.</li>
-          <li>In a follow-up analysis of the layered condition, a fully correct embedded answer went with fixing the original problem: the adjusted probability of a correct next attempt was 85.2%, against 54.7% after an incorrect one. This is an association, not a causal effect.</li>
-        </ul>
-      </section>
-
-      <dl class="meta">
-        <div class="meta__item"><dt>My role</dt><dd>Co-developed the generation pipeline with the MuFIN group; sole analyst on the follow-up analysis</dd></div>
-        <div class="meta__item"><dt>Published</dt><dd>November 2026</dd></div>
-        <div class="meta__item"><dt>Project</dt><dd>MuFIN × LearnVia</dd></div>
-        <div class="meta__item"><dt>Status</dt><dd>Study manuscript, 2026</dd></div>
-        <div class="meta__item meta__item--topics"><dt>Topics</dt><dd><span>LLM generation</span> <span>Multimodal feedback</span> <span>Learning engineering</span> <span>Evaluation</span></dd></div>
-        <div class="meta__item meta__item--topics"><dt>Related</dt><dd><span><a href="#demo">Walkthrough →</a></span> <span><a href="/work/mufin/">Pathway analysis →</a></span></dd></div>
-      </dl>
     </div>
 
     <!-- ===== Intro ===== -->
     <div class="prose">
-      <p>We built a system that turns a wrong answer into narrated, interactive feedback, then tested it with 138 learners in a randomized study. This piece follows one error through that system, from the model’s input to the learner’s next attempt.</p>
+      <p>Let’s follow one error through the system, from the model’s input to the learner’s next attempt.</p>
       <p>The error is small. A learner estimating the slope of f(x) = x² at x = 2 picks the difference quotient (x² − 4) / (x + 2). The numerator is right: it measures how far the height has moved from the point at x = 2. The denominator measures horizontal distance from −2 instead.</p>
       <p class="strong">So where should the horizontal distance start?</p>
     </div>
@@ -480,7 +512,7 @@
 
       <figure class="fig fig--wide" id="fig6">
         <div class="mat">
-          <div class="scroll-x" style="--min: 848px" tabindex="0" role="region" aria-label="Figure 6 diagram, scrolls sideways on small screens">
+          <div class="procedure">
             <div class="dg dg--small" style="--h: 145px">
               <svg class="dg__lines" viewBox="0 0 848 145" aria-hidden="true" focusable="false">
                 <g stroke="#8a9099" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
@@ -727,7 +759,7 @@
         </figcaption>
       </figure>
 
-      <p>We estimated the difference with a Bayesian logistic regression that includes crossed learner and problem intercepts and adjusts for pre-test. Among observed retries, the adjusted probability of correcting the original problem rose from 54.7% after an incorrect embedded answer to 85.2% after a fully correct one: a difference of 30.5 percentage points (95% Bayesian credible interval, 18.7–43.0). This is an association. It does not show that the embedded question caused the correction.</p>
+      <p>I estimated the difference with a Bayesian logistic regression that includes crossed learner and problem intercepts and adjusts for pre-test. Among observed retries, the adjusted probability of correcting the original problem was 54.7% after an incorrect embedded answer and 85.2% after a fully correct one. The difference was 30.5 percentage points (95% Bayesian credible interval, 18.7–43.0). This is an association. It does not show that the embedded question caused the correction.</p>
       <p class="link-line"><a class="text-link text-link--16" href="/work/mufin/">Read the full pathway analysis →</a></p>
     </section>
 
@@ -749,7 +781,7 @@
       <h2 class="h2" id="s09-title">Conclusion</h2>
       <p>The central design choice was to put generation where nobody is waiting. A reasoning model writes structured specs ahead of time, one template turns them into narrated, interactive feedback, and only small, fast calls run during the lesson. Each learner met one error through a graph, a voice and a question, all aimed at the same repair.</p>
       <p>The results are more modest than the system. Layering produced more practice inside the feedback but not better test scores. Answering the embedded question correctly went with fixing the original problem, which makes the embedded score a candidate signal for deciding when to offer more support.</p>
-      <p>The next step is to verify which prompt and score version each embedded answer belongs to, then read a small set of cases where a fully correct embedded answer was followed by an incorrect retry. That would show whether the original error persisted or a different mistake appeared.</p>
+      <p>In the <a class="text-link text-link--16" href="/work/mufin/#s05">pathway analysis</a>, I reviewed all 32 cases where a full-credit answer was followed by an incorrect retry. In 24 of them, the learner chose a different wrong option. We still need to verify which prompt and scoring version each answer belongs to.</p>
     </section>
 
     <!-- ===== Sources ===== -->

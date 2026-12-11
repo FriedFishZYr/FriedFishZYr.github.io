@@ -26,6 +26,77 @@
   color: var(--accent);
 }
 
+.note {
+  max-width: 78ch;
+}
+
+/* The branch from the cover, sized to the observed counts. The labels
+   stay HTML so that the drawing can scale without shrinking its text. */
+.retry-split {
+  display: grid;
+  grid-template-columns: 142px minmax(0, 1fr) 106px;
+  grid-template-rows: 1fr 1fr;
+  align-items: center;
+  column-gap: 22px;
+  font-size: 15px;
+  line-height: 1.35;
+  color: var(--secondary);
+}
+
+.retry-split__source,
+.retry-split svg {
+  grid-row: 1 / 3;
+}
+
+.retry-split svg {
+  width: 100%;
+  height: 158px;
+}
+
+.retry-split strong {
+  display: block;
+  font-size: 28px;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.retry-split__incorrect {
+  align-self: end;
+}
+
+.retry-split__incorrect strong {
+  color: var(--hi);
+}
+
+@container (max-width: 520px) {
+  .retry-split {
+    grid-template-columns: minmax(0, 1fr) 90px;
+    grid-template-rows: auto 1fr 1fr;
+    gap: 10px 16px;
+    font-size: 14px;
+  }
+
+  .retry-split__source {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  .retry-split svg {
+    grid-row: 2 / 4;
+    height: 118px;
+  }
+
+  .retry-split strong {
+    font-size: 24px;
+  }
+
+  .retry-split__source strong {
+    display: inline;
+    font-size: inherit;
+  }
+}
+
 /* ---------- Figure 1: the feedback and the headline numbers ---------- */
 
 .lede-fig {
@@ -51,8 +122,7 @@
 
 .pull__numbers {
   display: flex;
-  align-items: flex-start;
-  gap: 10px;
+  gap: 16px;
 }
 
 .pull__col {
@@ -62,28 +132,29 @@
   row-gap: 8px;
 }
 
-/* Before in grey, after in ink. */
+/* Two answer groups, with equal emphasis. */
+.pull__col + .pull__col {
+  border-left: 1px solid var(--rule);
+  padding-left: 16px;
+}
+
 .pull__num {
   font-weight: 600;
   font-size: 46px;
   line-height: 1;
   letter-spacing: -0.03em;
-  color: var(--muted);
-}
-
-.pull__num--accent {
   color: var(--ink);
+  font-variant-numeric: tabular-nums;
 }
 
-.pull__arrow {
-  flex: none;
-  font-size: 24px;
-  line-height: 46px;
-  color: var(--box-stroke);
+.pull__note {
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--secondary);
 }
 
 .pull__sub {
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.4;
   color: var(--muted);
 }

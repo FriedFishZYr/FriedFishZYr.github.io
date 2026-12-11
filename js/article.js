@@ -6,27 +6,41 @@
       actually scroll, and a faded edge on each side that has more to
       show (initScrollBoxes, at the end).
 
-   The contents rail at the left of the lead row turns into a one-row bar
-   under the header. On wide screens the bar slides down from behind the
-   header once the rail has scrolled out of sight, and slides back up when
-   the rail returns. On screens too narrow for the rail it is always there.
-   The bar shows the current section; clicking it opens the contents.
-
-   It is built from the rail in the page, so it needs: the header (`.hdr`), a
-   `.toc .toc__list`, and `.sec[id]` sections that each contain an h2.
-
-   Without JavaScript the bar never appears: wide screens keep the rail and
-   narrow screens show the same list behind a disclosure (`.toc-mini`).
+   The overview ends with native Contents and Details disclosures. Both
+   work on their own. Once the reader scrolls past Contents, the same list
+   is available in the bar under the header, with the current section marked.
    ========================================================================== */
 
 (function () {
   "use strict";
 
+  function initGuide() {
+    var guide = document.querySelector(".lead__guide");
+    if (!guide) return;
+
+    guide.querySelectorAll("details").forEach(function (panel) {
+      panel.addEventListener("toggle", function () {
+        // The controls often sit near the fold. Bring newly opened text
+        // into view if it would otherwise be below the reader's screen.
+        if (!panel.open) return;
+        var box = guide.getBoundingClientRect();
+        if (box.bottom > window.innerHeight && box.top > window.innerHeight / 3) {
+          guide.scrollIntoView({ block: "start" });
+        }
+      });
+      panel.addEventListener("keydown", function (event) {
+        if (event.key !== "Escape" || !panel.open) return;
+        panel.open = false;
+        panel.querySelector("summary").focus();
+      });
+    });
+  }
+
   function initSectionBar() {
     var topbar = document.querySelector(".hdr");
-    var rail = document.querySelector(".toc");
-    var railList = rail && rail.querySelector(".toc__list");
-    if (!topbar || !railList || !("IntersectionObserver" in window)) return;
+    var contents = document.querySelector(".toc");
+    var source = contents && contents.querySelector(".toc__list");
+    if (!topbar || !source || !("IntersectionObserver" in window)) return;
 
     var sections = Array.prototype.slice.call(
       document.querySelectorAll(".sec[id]")
@@ -36,7 +50,7 @@
     });
     if (!sections.length) return;
 
-    // Build the bar from the rail so the two lists never drift apart.
+    // The labels and destinations are authored only once.
     var bar = document.createElement("div");
     bar.className = "secbar";
     bar.innerHTML =
@@ -55,13 +69,12 @@
     var numEl = bar.querySelector(".secbar__num");
     var titleEl = bar.querySelector(".secbar__title");
     var menu = bar.querySelector(".secbar__menu");
-    var list = railList.cloneNode(true);
+    var list = source.cloneNode(true);
     menu.appendChild(list);
     var links = Array.prototype.slice.call(list.querySelectorAll("a"));
 
     // Right after the header, so it follows it in reading and tab order.
     topbar.parentNode.insertBefore(bar, topbar.nextSibling);
-    document.documentElement.classList.add("has-secbar");
 
     var current = -1;
 
@@ -114,23 +127,22 @@
       if (e.relatedTarget && !bar.contains(e.relatedTarget)) closeMenu(false);
     });
 
-    // Show the bar when the rail is not on screen: scrolled up behind the
-    // header, or hidden altogether on narrow screens (its box is then
-    // empty, which counts as gone too).
+    // Keep the opening free of a duplicate navigation bar.
     var topH = topbar.offsetHeight;
-    new IntersectionObserver(
-      function (entries) {
-        var e = entries[entries.length - 1];
-        var gone = !e.isIntersecting && e.boundingClientRect.bottom <= topH + 1;
-        bar.classList.toggle("is-visible", gone);
-        if (!gone) closeMenu(false);
-      },
-      { rootMargin: "-" + topH + "px 0px 0px 0px" }
-    ).observe(rail);
+    function updateBar() {
+      var gone = contents.getBoundingClientRect().bottom <= topH;
+      bar.classList.toggle("is-visible", gone);
+      if (!gone) closeMenu(false);
+    }
+    new IntersectionObserver(updateBar, {
+      rootMargin: "-" + topH + "px 0px 0px 0px",
+    }).observe(contents);
 
     // Current section: the last heading above the line 45% of the way down
     // the viewport. Before 01 the bar just says "Contents".
     function update() {
+      // A shortcut can jump over Contents without it ever entering the viewport.
+      updateBar();
       var line = window.innerHeight * 0.45;
       var found = -1;
       for (var i = 0; i < headings.length; i++) {
@@ -148,7 +160,7 @@
       rootMargin: "-45% 0px -45% 0px",
     });
     Array.prototype.forEach.call(
-      document.querySelectorAll(".article > *, .sec > *"),
+      document.querySelectorAll(".article > *, .lead > *, .sec > *"),
       function (el) {
         bandObserver.observe(el);
       }
@@ -223,6 +235,7 @@
   }
 
   function init() {
+    initGuide();
     initSectionBar();
     initScrollBoxes();
   }

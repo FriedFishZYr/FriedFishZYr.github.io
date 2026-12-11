@@ -69,6 +69,7 @@
 
     function apply(skill) {
       current = skill;
+      hovered = null;
       var n = 0;
       pieces.forEach(function (p) {
         var show = shows(p, skill);
@@ -84,6 +85,7 @@
     }
 
     function preview(skill) {
+      if (current !== "all") return;
       hovered = skill;
       paint();
     }
@@ -91,7 +93,6 @@
     words.forEach(function (w) {
       var skill = w.getAttribute("data-skill");
       w.addEventListener("click", function () {
-        hovered = null;
         apply(current === skill ? "all" : skill);
       });
       w.addEventListener("mouseenter", function () {
@@ -115,10 +116,17 @@
         var picked = words.filter(function (w) {
           return w.getAttribute("data-skill") === current;
         })[0];
-        apply("all");
         if (picked) picked.focus();
+        apply("all");
       });
     }
+
+    // The menu link also works when its destination is the current hash.
+    all('a[href="/#work"]').forEach(function (link) {
+      link.addEventListener("click", function (event) {
+        if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) apply("all");
+      });
+    });
   }
 
   /* ---------- 2. Covers ----------
@@ -128,6 +136,40 @@
      data-part (which the CSS uses) and the ids are prefixed with the cover
      name, so two covers on one page never share an id. If a file fails to
      load or a layer is renamed, the cover simply stays still. */
+
+  // Add just the references needed to read the motion. The original
+  // exported drawings remain the complete still images.
+  function prepareCover(svg, name) {
+    if (name === "mufin-pathway") {
+      var band = svg.querySelector('[data-part="the-32"]');
+      if (!band) return;
+
+      // The centreline follows the two edges of the red branch. Each of
+      // its 32 equal intervals gets one round mark, halfway along it.
+      var cases = svg.ownerDocument.createElementNS(svg.namespaceURI, "path");
+      cases.setAttribute("data-part", "cases");
+      cases.setAttribute("d", "M130 503H600C880 503 980 697 1240 697H1470");
+      cases.setAttribute("pathLength", "32");
+      cases.setAttribute("stroke-dasharray", "0 1");
+      cases.setAttribute("stroke-dashoffset", "0.5");
+      cases.setAttribute("stroke-linecap", "round");
+      band.appendChild(cases);
+    } else if (name === "keypalette") {
+      var key = svg.querySelector('[data-part="cream-key-body"] > path');
+      if (key) key.setAttribute("pathLength", "1");
+    } else if (name === "mearm") {
+      // Retain the original pose behind the moving arm for comparison.
+      var arm = svg.querySelector('[data-part="arm"]');
+      var shape = arm && arm.querySelector(":scope > path");
+      if (!shape) return;
+      var start = shape.cloneNode(false);
+      start.removeAttribute("id");
+      start.setAttribute("data-part", "start-pose");
+      start.setAttribute("transform", arm.getAttribute("transform"));
+      start.setAttribute("fill", "none");
+      arm.parentNode.insertBefore(start, arm);
+    }
+  }
 
   function initCovers() {
     if (!window.fetch || !window.DOMParser) return;
@@ -155,6 +197,7 @@
             el.setAttribute("clip-path", el.getAttribute("clip-path").replace(/url\(#([^)]+)\)/, "url(#" + name + "-$1)"));
           });
 
+          prepareCover(svg, name);
           svg.removeAttribute("width");
           svg.removeAttribute("height");
           svg.setAttribute("class", "cover cover--" + name);

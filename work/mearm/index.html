@@ -27,7 +27,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
   <link rel="stylesheet" href="/css/base.css">
   <link rel="stylesheet" href="/css/shell.css">
-  <link rel="stylesheet" href="/css/article.css">
+  <link rel="stylesheet" href="/css/article.css?v=20261211-4">
   <link rel="stylesheet" href="/css/case-study.css">
   <link rel="stylesheet" href="/css/mearm.css">
   <script>
@@ -41,7 +41,7 @@
     } catch (e) {}
   </script>
   <script src="/js/shell.js" defer></script>
-  <script src="/js/article.js" defer></script>
+  <script src="/js/article.js?v=20261211-4" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -79,46 +79,18 @@
 
   <main id="main" class="article">
 
-    <!-- ===== Lead row: the title, then contents rail, Figure 1, metadata rail =====
-         The summary comes before the metadata here; that is the order narrow
-         screens show them in. Wide screens place them with the grid. -->
+    <!-- One overview, followed by optional navigation and project context. -->
     <div class="lead" id="lead">
       <header class="lead__head">
         <h1 class="h1">Making robot code visible to beginners</h1>
-        <p class="lead__kind slashes"><span>MeArm</span> <span><span class="sl" aria-hidden="true"></span>Learning product</span></p>
+        <p class="lead__kind slashes"><span>MeArm</span> <span><span class="sl" aria-hidden="true"></span>Learning product</span> <span><span class="sl" aria-hidden="true"></span>TypeScript prototype</span> <span><span class="sl" aria-hidden="true"></span>57 automated tests</span> <span><span class="sl" aria-hidden="true"></span>6 learners in one cohort</span></p>
+        <p class="lead__deck">A 10 mm move was hard to see on the robot. My students could preview each Arduino command in 3D.</p>
+        <p class="lead__role"><strong>My role</strong> I defined the classroom workflows and directed the two-week build.</p>
+        <p class="lead__links">
+          <a class="text-link" href="#s04">See the 3D preview</a>
+          <a class="text-link" href="#s07">In the classroom</a>
+        </p>
       </header>
-
-      <!-- Short labels here; each section keeps its full heading below. -->
-      <nav class="toc" aria-label="Contents">
-        <ol class="toc__list" role="list">
-          <li><a href="#s01"><span class="toc__num">01</span><span class="toc__title">Classroom problem</span></a></li>
-          <li><a href="#s02"><span class="toc__num">02</span><span class="toc__title">My contribution</span></a></li>
-          <li><a href="#s03"><span class="toc__num">03</span><span class="toc__title">Scope</span></a></li>
-          <li><a href="#s04"><span class="toc__num">04</span><span class="toc__title">The product</span></a></li>
-          <li><a href="#s05"><span class="toc__num">05</span><span class="toc__title">Diagnostics</span></a></li>
-          <li><a href="#s06"><span class="toc__num">06</span><span class="toc__title">The arm model</span></a></li>
-          <li><a href="#s07"><span class="toc__num">07</span><span class="toc__title">In the classroom</span></a></li>
-          <li><a href="#s08"><span class="toc__num">08</span><span class="toc__title">Evidence and limits</span></a></li>
-          <li><a href="#s09"><span class="toc__num">09</span><span class="toc__title">Next iteration</span></a></li>
-        </ol>
-      </nav>
-
-      <!-- Narrow screens: the same contents list behind a disclosure.
-           Only one of the two lists is displayed at any width. -->
-      <details class="toc-mini">
-        <summary>Contents</summary>
-        <ol class="toc__list" role="list">
-          <li><a href="#s01"><span class="toc__num">01</span><span class="toc__title">Classroom problem</span></a></li>
-          <li><a href="#s02"><span class="toc__num">02</span><span class="toc__title">My contribution</span></a></li>
-          <li><a href="#s03"><span class="toc__num">03</span><span class="toc__title">Scope</span></a></li>
-          <li><a href="#s04"><span class="toc__num">04</span><span class="toc__title">The product</span></a></li>
-          <li><a href="#s05"><span class="toc__num">05</span><span class="toc__title">Diagnostics</span></a></li>
-          <li><a href="#s06"><span class="toc__num">06</span><span class="toc__title">The arm model</span></a></li>
-          <li><a href="#s07"><span class="toc__num">07</span><span class="toc__title">In the classroom</span></a></li>
-          <li><a href="#s08"><span class="toc__num">08</span><span class="toc__title">Evidence and limits</span></a></li>
-          <li><a href="#s09"><span class="toc__num">09</span><span class="toc__title">Next iteration</span></a></li>
-        </ol>
-      </details>
 
       <figure class="fig lead__fig" id="fig1">
         <div class="mat">
@@ -132,27 +104,47 @@
         </div>
         <figcaption class="caption">
           <span class="caption__label">Figure 1</span>
-          <span class="caption__text">The workspace: sketch, 3D preview and inspector. Instructor dance, command 1 of 29.</span>
+          <span class="caption__text">The sketch, 3D preview and inspector show command 1 of 29 in the instructor’s dance sequence. <a href="/assets/mearm/mearm-01-workspace-2400.webp">View full-size workspace</a></span>
         </figcaption>
       </figure>
+
+      <div class="lead__guide">
+        <details class="toc toc-mini" name="guide">
+          <summary>Contents</summary>
+          <nav aria-label="Contents">
+            <ol class="toc__list" role="list">
+              <li><a href="#s01"><span class="toc__num">01</span><span class="toc__title">Classroom problem</span></a></li>
+              <li><a href="#s02"><span class="toc__num">02</span><span class="toc__title">My contribution</span></a></li>
+              <li><a href="#s03"><span class="toc__num">03</span><span class="toc__title">Scope</span></a></li>
+              <li><a href="#s04"><span class="toc__num">04</span><span class="toc__title">The product</span></a></li>
+              <li><a href="#s05"><span class="toc__num">05</span><span class="toc__title">Diagnostics</span></a></li>
+              <li><a href="#s06"><span class="toc__num">06</span><span class="toc__title">The arm model</span></a></li>
+              <li><a href="#s07"><span class="toc__num">07</span><span class="toc__title">In the classroom</span></a></li>
+              <li><a href="#s08"><span class="toc__num">08</span><span class="toc__title">Evidence and limits</span></a></li>
+              <li><a href="#s09"><span class="toc__num">09</span><span class="toc__title">Next iteration</span></a></li>
+            </ol>
+          </nav>
+        </details>
+        <details class="facts" name="guide">
+          <summary>Project details</summary>
+          <dl class="meta">
+            <div class="meta__item"><dt>Team</dt><dd>High-school robotics instructors at Boston University’s RASTIC lab</dd></div>
+            <div class="meta__item"><dt>Build</dt><dd>July 10–21, 2026</dd></div>
+            <div class="meta__item"><dt>Status</dt><dd>v0.9.0 release candidate</dd></div>
+            <div class="meta__item meta__item--topics"><dt>Stack</dt><dd><span>TypeScript</span> <span>Three.js</span> <span>Vite</span> <span>Vitest</span></dd></div>
+            <div class="meta__item meta__item--topics"><dt>Related</dt><dd><span><a href="https://github.com/FriedFishZYr/mearm">Source on GitHub →</a></span> <span><a href="https://github.com/FriedFishZYr/mearm/blob/main/docs/VALIDATION_REPORT.md">Validation report →</a></span></dd></div>
+          </dl>
+        </details>
+      </div>
 
       <section class="summary" aria-labelledby="summary-label">
         <h2 class="small-label" id="summary-label">Summary</h2>
         <ul class="bullets bullets--summary" role="list">
-          <li>MeArm Classroom Motion Lab links beginner Arduino commands to a 3D motion preview, so students can predict, explain, and revise before testing on hardware.</li>
-          <li>I specified the learner and instructor workflows and directed a two-week build, scoped to the first coding lesson. Pasted code is parsed, never executed.</li>
-          <li>Six learners used the preview, and one instructor-reported episode shows it used as a planning reference. Learning outcomes remain unmeasured.</li>
+          <li>MeArm Classroom Motion Lab lets students step through Arduino commands and inspect each movement before testing on a shared robot arm.</li>
+          <li>I scoped the preview to the commands in the first coding lesson. The tool reads pasted code without running it.</li>
+          <li>Six learners used the preview. An instructor reported that one group used it to plan a stalled pickup and then completed the task on hardware. We didn’t measure learning outcomes.</li>
         </ul>
       </section>
-
-      <dl class="meta">
-        <div class="meta__item"><dt>Role</dt><dd>Product author, with the RASTIC instructor team</dd></div>
-        <div class="meta__item"><dt>Context</dt><dd>High-school robotics program at Boston University RASTIC</dd></div>
-        <div class="meta__item"><dt>Build</dt><dd>July 10–21, 2026</dd></div>
-        <div class="meta__item"><dt>Status</dt><dd>v0.9.0 release candidate</dd></div>
-        <div class="meta__item meta__item--topics"><dt>Stack</dt><dd><span>TypeScript</span> <span>Three.js</span> <span>Vite</span> <span>Vitest</span></dd></div>
-        <div class="meta__item meta__item--topics"><dt>Related</dt><dd><span><a href="https://github.com/FriedFishZYr/mearm">Source on GitHub →</a></span> <span><a href="https://github.com/FriedFishZYr/mearm/blob/main/docs/VALIDATION_REPORT.md">Validation report →</a></span></dd></div>
-      </dl>
     </div>
 
     <!-- ===== 01 Problem ===== -->

@@ -32,6 +32,7 @@
   --r-l: 14px;
 
   --sans: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
   --mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 
   /* Motion. Colour changes use the browser's plain "ease". Things that
@@ -455,6 +456,11 @@
   background: currentColor;
   transform-origin: left bottom;
   transform: skewX(-42deg);
+}
+
+/* Keep short terms together when balancing a title across lines. */
+.phrase {
+  white-space: nowrap;
 }
 
 /* A line of items separated by slashes that may wrap (the line under the

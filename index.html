@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Yinran Zhu — Portfolio</title>
-  <meta name="description" content="I study what learners do with AI feedback, then design and build what they need next. Learning-science research and AI feedback with Carnegie Mellon’s MuFIN group, a classroom robotics tool, and a design tool I shipped on my own.">
+  <meta name="description" content="I study what learners do with AI feedback, then design and build what they need next. Explore my work with Carnegie Mellon’s MuFIN group, KeyPalette and MeArm.">
   <link rel="canonical" href="https://friedfishzyr.github.io/">
 
   <!-- Link previews (Slack, LinkedIn, iMessage…) -->
@@ -25,7 +25,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
   <link rel="stylesheet" href="/css/base.css">
   <link rel="stylesheet" href="/css/shell.css">
   <link rel="stylesheet" href="/css/home.css">
@@ -42,7 +42,7 @@
   <script src="/js/shell.js" defer></script>
   <script src="/js/home.js" defer></script>
 </head>
-<body id="top">
+<body class="home" id="top">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <!-- ===== Header (the same on every page) =====
@@ -82,10 +82,10 @@
          The three marked words are the page's filter: js/home.js turns each
          into a button that shows the pieces tagged with that word (see
          data-skills on the cards below). Without JavaScript it is a plain
-         sentence. Each statement__line is one line of the sentence on wide
-         screens. -->
+         sentence. Each statement__line holds one clause, which can wrap
+         independently on small screens. -->
     <section class="hero wrap" aria-labelledby="statement-title">
-      <h1 class="statement" id="statement-title" data-statement><span class="statement__line">I <span data-skill="study">study</span> what learners do with AI feedback,</span> <span class="statement__line">then <span data-skill="design">design</span> and <span data-skill="build">build</span></span> <span class="statement__line">what they need next.</span></h1>
+      <h1 class="statement" id="statement-title" data-statement><span class="statement__line">I <span data-skill="study">study</span> what learners do with AI feedback,</span> <span class="statement__line">then <span data-skill="design">design</span> and <span data-skill="build">build</span> what they need next.</span></h1>
       <p class="hero__by slashes"><span>AI products for learning</span> <span><span class="sl" aria-hidden="true"></span>MS Learning Engineering, Carnegie Mellon HCII</span> <span><span class="sl" aria-hidden="true"></span>Open to Summer 2027 product internships</span></p>
     </section>
 
@@ -99,51 +99,50 @@
         <button class="work__all" type="button" data-work-all hidden>Show all</button>
       </div>
 
-      <!-- Work grid: two equal columns, most recent first. Each piece reads
-           like a figure in a paper: title, a line with its kind and date,
-           the cover, one sentence, then a line of proof (numbers the piece
-           itself states).
+      <!-- Work grid: two equal columns, with the MuFIN pieces together.
+           Title, project and date, cover, personal caption, supporting facts.
            data-skills lists which of study / design / build the piece shows.
-           data-cover names the cover so its parts can move on hover. -->
+           data-cover names the cover. The em in each caption marks the
+           detail shown by the drawing on hover or keyboard focus. -->
       <ul class="canvas" id="work-grid" role="list" data-canvas>
         <li class="piece" data-skills="study build">
-          <h3 class="piece__title"><a href="/work/mufin-generation/">How AI feedback helps a calculus learner revisit a mistake</a></h3>
-          <p class="piece__meta slashes"><span>Feedback generation</span> <span><span class="sl" aria-hidden="true"></span>November 2026</span></p>
+          <h3 class="piece__title"><a href="/work/mufin-generation/">How we built and tested <span class="phrase">AI feedback</span> for calculus learners</a></h3>
+          <p class="piece__meta slashes"><span>MuFIN</span> <span><span class="sl" aria-hidden="true"></span>Feedback generation</span> <span><span class="sl" aria-hidden="true"></span>November 2026</span></p>
           <div class="piece__img">
             <img src="/assets/covers/mufin-generation.svg" width="1600" height="900" decoding="async" data-cover="mufin-generation"
                  alt="Cover art: a teal curve on a sand background, with a solid coral point on one arm and a dashed coral ring mirrored on the other.">
           </div>
-          <p class="piece__desc">The system generates narrated, interactive feedback before the lesson.</p>
+          <p class="piece__desc">We let the model do its slowest work before class. By the time a learner <em>makes a mistake</em>, the explanation is ready.</p>
           <p class="piece__proof slashes"><span>GPT-5.5 pipeline</span> <span><span class="sl" aria-hidden="true"></span>138 learners</span> <span><span class="sl" aria-hidden="true"></span>randomized study</span></p>
         </li>
         <li class="piece" data-skills="study">
-          <h3 class="piece__title"><a href="/work/mufin/">What 492 feedback episodes reveal about a learner’s next attempt</a></h3>
-          <p class="piece__meta slashes"><span>Data mining and learning science research</span> <span><span class="sl" aria-hidden="true"></span>August 2026 to present</span></p>
+          <h3 class="piece__title"><a href="/work/mufin/">What predicts a successful retry after AI feedback?</a></h3>
+          <p class="piece__meta slashes"><span>MuFIN</span> <span><span class="sl" aria-hidden="true"></span>Pathway analysis</span> <span><span class="sl" aria-hidden="true"></span>August 2026 to present</span></p>
           <div class="piece__img">
             <img src="/assets/covers/mufin-pathway.svg" width="1600" height="900" decoding="async" data-cover="mufin-pathway"
-                 alt="Cover art: a dark band on pale blue that forks in two, with a thin red strand peeling away below.">
+                 alt="A narrow red branch separates from the main band, representing 32 incorrect retries after full credit.">
           </div>
-          <p class="piece__desc">I rebuilt 492 feedback episodes from raw interaction logs and modeled what each learner did next.</p>
+          <p class="piece__desc">I read all <em>32 cases</em> where learners got full credit during feedback and still missed the original problem. One had typed “HELP.”</p>
           <p class="piece__proof slashes"><span>63 learners</span> <span><span class="sl" aria-hidden="true"></span>Bayesian multilevel model</span> <span><span class="sl" aria-hidden="true"></span>32 cases read one by one</span></p>
         </li>
         <li class="piece" data-skills="design build">
           <h3 class="piece__title"><a href="/work/keypalette/">Design a keycap colorway before you buy it</a></h3>
-          <p class="piece__meta slashes"><span>Product design + engineering</span> <span><span class="sl" aria-hidden="true"></span>April to October 2026</span></p>
+          <p class="piece__meta slashes"><span>KeyPalette</span> <span><span class="sl" aria-hidden="true"></span>Product design + engineering</span> <span><span class="sl" aria-hidden="true"></span>April to October 2026</span></p>
           <div class="piece__img">
             <img src="/assets/covers/keypalette.svg" width="1600" height="900" loading="lazy" decoding="async" data-cover="keypalette"
                  alt="Cover art: three keycaps in blue, cream and coral, fanned out like paint swatches on a lavender background.">
           </div>
-          <p class="piece__desc">KeyPalette is a free, browser-only planner for mechanical keyboard enthusiasts.</p>
+          <p class="piece__desc">Every time I selected a key, the highlight changed the color I was trying to judge. I switched to <em>a thin outline</em>.</p>
           <p class="piece__proof slashes"><span>React app</span> <span><span class="sl" aria-hidden="true"></span>13 layouts</span> <span><span class="sl" aria-hidden="true"></span>46 tests</span> <span><span class="sl" aria-hidden="true"></span>live since October 2026</span></p>
         </li>
         <li class="piece" data-skills="design build">
           <h3 class="piece__title"><a href="/work/mearm/">Making robot code visible to beginners</a></h3>
-          <p class="piece__meta slashes"><span>Learning product</span> <span><span class="sl" aria-hidden="true"></span>July 2026</span></p>
+          <p class="piece__meta slashes"><span>MeArm</span> <span><span class="sl" aria-hidden="true"></span>Learning product</span> <span><span class="sl" aria-hidden="true"></span>July 2026</span></p>
           <div class="piece__img">
             <img src="/assets/covers/mearm.svg" width="1600" height="900" loading="lazy" decoding="async" data-cover="mearm"
                  alt="Cover art: a dark robot arm with a coral joint beside an ochre wedge showing its sweep, on a pale green background.">
           </div>
-          <p class="piece__desc">MeArm Classroom Motion Lab links beginner Arduino commands to a 3D motion preview.</p>
+          <p class="piece__desc">A 10 mm move was easy to miss on the robot. I designed a preview students could step through <em>one command at a time</em>.</p>
           <p class="piece__proof slashes"><span>TypeScript prototype</span> <span><span class="sl" aria-hidden="true"></span>57 automated tests</span> <span><span class="sl" aria-hidden="true"></span>6 learners in one cohort</span></p>
         </li>
       </ul>
@@ -152,10 +151,11 @@
     <!-- ===== About ===== -->
     <section class="about wrap" id="about" aria-labelledby="about-title">
       <h2 class="about__title" id="about-title">About</h2>
+      <p class="about__lead">I modeled a robot arm twice. The first version didn’t match the one on my students’ desks.</p>
       <div class="about__body">
-        <p>I’m a master’s student in Learning Engineering at Carnegie Mellon’s Human-Computer Interaction Institute, working on AI products for learning. With the MuFIN group I co-developed an LLM pipeline that generates narrated, interactive feedback for calculus problems, then analyzed what 138 students did with it in a randomized study.</p>
-        <p>I came to this from education: a B.S. in Education &amp; Human Development at Boston University with a minor in data science, and a summer co-teaching high-school robotics at BU’s RASTIC lab. On my own I designed and shipped KeyPalette, a React app for planning keycap colorways.</p>
-        <p class="about__open">I’m looking for a product internship from May to August 2027 and I’m open to relocating.</p>
+        <p>I co-taught robotics at Boston University’s RASTIC lab. Even if a student correctly predicted where the arm would stop, my preview could make that prediction look wrong. So I <a href="/work/mearm/#s06">rebuilt the model</a> using the kit’s dimensions.</p>
+        <p>Today I study Learning Engineering at Carnegie Mellon’s Human-Computer Interaction Institute. With MuFIN, I look at what happens after an AI tutor gives full credit. Can the learner solve the original problem <a href="/work/mufin/#s05">on the next try</a>?</p>
+        <p class="about__open">I’m looking for a product internship from <span class="phrase">May to August 2027</span> and I’m open to relocating.</p>
       </div>
     </section>
   </main>

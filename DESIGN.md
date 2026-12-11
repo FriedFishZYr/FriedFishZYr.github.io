@@ -15,20 +15,47 @@ colors:
 typography:
   statement:
     fontFamily: "Geist, system-ui, sans-serif"
-    fontSize: "clamp(34px, 4.7vw, 66px)"
+    fontSize: "clamp(30px, 4.9cqw, 60px)"
     fontWeight: 600
-    lineHeight: 1.07
+    lineHeight: 1.12
+    letterSpacing: "-0.03em"
+  statement-mobile:
+    fontFamily: "Geist, system-ui, sans-serif"
+    fontSize: "clamp(28px, 8.8vw, 38px)"
+    fontWeight: 600
+    lineHeight: 1.12
     letterSpacing: "-0.03em"
   title:
     fontFamily: "Geist, system-ui, sans-serif"
-    fontSize: "24px"
+    fontSize: "clamp(20px, 2.8vw, 24px)"
     fontWeight: 600
     lineHeight: 1.2
     letterSpacing: "-0.015em"
+  article-introduction:
+    fontFamily: "Source Serif 4, Georgia, serif"
+    fontSize: "21px"
+    fontWeight: 400
+    lineHeight: 1.45
   article-body:
     fontFamily: "Source Serif 4, Georgia, serif"
     fontSize: "19px"
     fontWeight: 400
+  personal-caption:
+    fontFamily: "Source Serif 4, Georgia, serif"
+    fontSize: "clamp(17px, 1.65vw, 19px)"
+    fontWeight: 400
+    lineHeight: 1.45
+  about-lead:
+    fontFamily: "Source Serif 4, Georgia, serif"
+    fontSize: "clamp(26px, 2.55vw, 36px)"
+    fontWeight: 400
+    lineHeight: 1.3
+    letterSpacing: "-0.015em"
+  about-body:
+    fontFamily: "Source Serif 4, Georgia, serif"
+    fontSize: "clamp(18px, 1.65vw, 20px)"
+    fontWeight: 400
+    lineHeight: 1.5
   label:
     fontFamily: "Geist Mono, ui-monospace, monospace"
     fontSize: "12px"
@@ -50,10 +77,10 @@ rounded:
 
 # Design
 
-How this site should look and behave, and why. The values above are the
-ones in `css/shell.css`; if the two disagree, the stylesheet is right and
-this file needs updating. `README.md` says how to edit the site; this file
-says what to keep true while editing it.
+How this site should look and behave, and why. The values above reflect
+the shared styles in `css/shell.css` and the type in `css/home.css` and
+`css/article.css`. If a value differs, follow the stylesheet and update
+this file. `README.md` explains how to edit the site.
 
 ## Overview
 
@@ -92,23 +119,34 @@ or data figure between them was tried and removed (see Decisions).
 ## Typography
 
 - Geist for the interface, headings and the name in the header, Geist
-  Mono for labels and counts, Source Serif 4 for the reading text of the
-  pieces. Archivo (expanded) survives only in the "404" numerals and is
+  Mono for labels and counts, Source Serif 4 for personal captions,
+  introductions and reading text. Archivo (expanded) survives only in the "404" numerals and is
   loaded on that page alone.
 - The statement is the largest thing on the site and stays in one weight
-  and one face. Its three marked words are underlined because they are
-  controls.
+  and one face. Break at the comma and balance each thought independently
+  on phones. Underline the three verbs that filter the work.
 - Small labels in mono capitals are kept for things that are labels in a
   paper too: figure numbers, counts, section tags.
 
 ## Layout
 
-- Home: the statement, an even two-by-two grid of work, About.
-  The first screen ends inside the work grid so the titles are visible.
-- A piece of work is set like a figure in a paper: title, a slashed line
-  with its kind and date, the cover, one sentence, a line of proof.
-- The pieces follow a paper's layout: numbered contents at the left,
-  metadata at the right, a reading column, captioned figures.
+- Home opens with the statement, an even two-by-two grid of work, then
+  About. On shorter laptops the column narrows to keep both 16:9 covers
+  in view. At 1440 × 900 the first two author captions fit as well.
+- A piece of work is set like a figure in a paper. A title and one line
+  with the project, kind and date sit above the cover. Below it, a short
+  caption describes a decision or observation in the author's own voice.
+  A line of supporting facts follows.
+- About uses the same two columns. Open with an incident from the
+  author's experience in larger serif type. Link the story back to the
+  relevant details in the work. Set availability in the same sans as
+  the facts under the covers.
+- Open each article in one reading column. Keep the keywords, one
+  finding or product use, the author's role and direct links in view.
+  Let the first diagram carry the numbers for each study. Show the
+  actual interface first for each product. Follow the visual with
+  expandable contents and details, including the research question
+  for studies. Keep the full set of keywords on Home.
 - Everything is left-aligned to the same two edges.
 
 ## Shapes
@@ -128,14 +166,14 @@ or data figure between them was tried and removed (see Decisions).
   gains a hairline, and the name folds back into the mark. Once a visit
   the mark plots itself in pen order; pointing at it re-marks the Y's
   left arm. The favicon and touch icon are the same mark on ink.
-- **Statement filter.** Pointing at a marked word previews; pressing keeps;
-  pressing again lets go. New controls on Home follow the same three
-  steps.
-- **Covers.** Each is a diagram of its piece's idea and plays once when
-  pointed at.
-- **Motion.** Three durations and two curves, named in `shell.css`. Things
-  that appear fade in and leave at once; things that travel use the
-  slower curve. All of it stops for people who ask for reduced motion.
+- **Statement filter.** Hovering previews a word when all work is visible.
+  Pressing it filters the work. Pressing again restores the full grid.
+- **Covers.** Hover or keyboard focus underlines one phrase in the
+  caption as the drawing demonstrates it. The Pathway cover shows one
+  dot per case. The article gives the measured proportions.
+- **Motion.** Use the shared timings in `shell.css` for the interface.
+  Allow up to 0.8s for a drawing to show a change. Retain the original
+  still illustrations on touchscreens and with reduced motion.
 
 ## Do's and Don'ts
 
@@ -164,6 +202,12 @@ Don't:
 A record of what the owner has decided, newest first. Quotes are the
 owner's; anything marked "reading" is the designer's interpretation.
 
+- **11 December 2026, later.** Keep both MuFIN pieces together, followed
+  by KeyPalette and MeArm. Give the system and study a team voice and
+  describe the independent pathway analysis in the first person. Keep
+  the full generation process, the detailed articles, the three filter
+  words and the evidence under each cover. Bring the method, review of
+  32 cases and proposed experiment within reach from the opening.
 - **11 December 2026.** The owner found the old wordmark (Y/NRAN ZHU in
   Archivo Expanded caps, folding to Y/Z on a bar that turned black) "a
   bit too flamboyant" and asked for a logo that fits the content better,

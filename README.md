@@ -39,14 +39,14 @@ DESIGN.md                  The design principles and decisions to keep true when
 css/base.css               Shared: reset, .wrap layout column, focus styles, reduced motion
 css/shell.css              Shared by every page: colours and fonts, the header, the drawn slash, the footer
 css/home.css               Home and 404: the statement, the work grid, About (white page in ink and grey)
-css/article.css            Shared by all four pieces: lead row, reading column, figure cards, captions, next-piece link, contents bar (Geist / Geist Mono / Source Serif 4)
+css/article.css            Shared by all four pieces: opening, reading column, figure cards, captions, next-piece link, contents bar (Geist / Geist Mono / Source Serif 4)
 css/case-study.css         Shared by the three case studies (MuFIN Pathway, KeyPalette, MeArm): stat row, topic grids, steps, rows, callouts, screenshot cards, colour legend, wide figure tier
 css/mufin.css              MuFIN Pathway Analysis only: its own figures and modules
 css/mearm.css              MeArm only: the sketch figure and the three diagnostic states
 css/mufin-generation.css   MuFIN Generation only: its figures and the walkthrough demo
 js/shell.js                Every page: header name-to-monogram on scroll, Work and Contact menus, mobile menu, the footer's work list, the next-piece link. Holds the one list of pieces
 js/home.js                 Home only: the study / design / build filter, cover motion
-js/article.js              All four pieces: the contents bar that slides out from under the header once the contents rail scrolls away
+js/article.js              All four pieces: overview controls and the contents bar that appears after the reader passes Contents
 js/mufin-generation.js     MuFIN Generation only: the scripted walkthrough demo
 assets/covers/             The four cover illustrations shown in Home's work grid (SVG, 16:9)
 assets/mufin/              MuFIN charts, diagrams and artifact thumbnails (SVG)
@@ -63,9 +63,11 @@ The four pieces under `work/` share one layout. Stylesheets stack in this order,
 
 1. `base.css` (every page): reset and accessibility basics.
    `shell.css` (every page, right after it): colours, fonts, the header, the slash and the footer.
-2. `article.css` (all four pieces): the page shell. Edit this to change the title block, contents rail, metadata rail or captions everywhere. (The header and footer are in `shell.css`, shared with Home.)
-   - The title is left-aligned at the page edge with a slashed line under it (`<p class="lead__kind slashes">`: project, then kind).
-   - In the HTML the order is title, contents, Figure 1, summary, metadata. That is the order phones show; wide screens move the metadata into the right-hand rail.
+2. `article.css` controls the opening, reading column, contents, project details and captions on all four pieces. The header and footer live in `shell.css`.
+   - Below the title, `.lead__kind` uses the project, kind and selected facts from Home. Keep numbers in sync and avoid repeating a number already featured in the opening diagram.
+   - The introduction (`.lead__deck`) explains the project or finding. The author's contribution (`.lead__role`) and shortcuts (`.lead__links`) stay visible above the first visual.
+   - Product pieces open with the interface. Both MuFIN pages open with a visual summary. Place `.lead__guide` immediately after that first visual. Its two native disclosures hold the contents and project or study details on every screen size.
+   - The pathway summary shows counts of observed retries after full credit. The SVG bands use one vertical unit per two retries. Figure 1 reports adjusted estimates across all scored retries, including other score groups.
    - Figures sit straight on the white page. A figure's frame is its `.card` (white, hairline border); `.mat` is only the wrapper around a figure's cards and has no colour of its own.
 3. `case-study.css` (the three case studies): the modules a case study is built from. Each section starts with its `<h2>`, then a slashed line (`<p class="sec__tag slashes">`) with the section number and its short name from the contents list. The text modules share one look (a rule on top, an 18px title, 16px text); the top of the file says which get an ink rule and which a grey one.
 4. The page's own file, only for what no other page has. KeyPalette needs none.
@@ -74,23 +76,23 @@ Every page has the same header and footer (`shell.css`, with the behaviour in `s
 
 The header and footer markup is the same block in all six HTML files, marked "the same on every page". It holds no list of pieces: `shell.js` has that list once, at the top of the file, and fills the Work menu, the footer's Work column and the next-piece link from it. The Contact menu is copied from the Contact column of the footer on the same page.
 
-Three things on Home are its own, and new work should follow them:
+Home has four conventions.
 
-- **The statement is the filter.** In "I study what learners do with AI feedback, then design and build what they need next", the words *study*, *design* and *build* are marked with `data-skill`. `home.js` turns each into a button: pointing at one fades the pieces that don't show it, pressing it keeps only the ones that do, and pressing it again shows everything. These three words are the only filter. The bar above the grid says what is showing ("2 pieces / study") and, while a word is picked, has a "Show all" button. Each card says what it shows in `data-skills`, for example `data-skills="design build"`. The sentence is split into three `statement__line` spans, which are its three lines on wide screens; keep the split at phrase breaks if you reword it.
+- **The statement is the filter.** The words *study*, *design* and *build* are marked with `data-skill`. `home.js` turns each into a button. Hover or focus previews a word when the whole grid is visible. Press a word to filter the pieces by `data-skills`. Press it again, use "Show all", or follow "All work" in the menu to reset the grid. Keep one clause in each `statement__line` so the two thoughts wrap independently on a phone.
 - **The slash separates.** Items in a line (the line under the statement, a card's kind and date, a card's proof line) are separated by a drawn 42° slash, `<span class="sl" aria-hidden="true"></span>`, not a typed "/" or "·". A line that may wrap has the class `slashes` (in `shell.css`), and in it the slash sits inside the item it introduces (`<p class="slashes"><span>React app</span> <span><span class="sl" …></span>13 layouts</span></p>`), so a wrapped line never starts with a slash. The 404 page uses the same slash for the zero in "404".
-- **Each card ends in proof.** A card is a title, a line with its kind and date, the cover, one sentence, and a `piece__proof` line of three or four short facts (a method, a sample size, a test count). Every fact on that line must be one the piece's own page states; update the card when the page changes.
-- **The covers move.** Pointing at a card plays its cover: the coral point slides down the curve into the dashed ring, the pathway's main band fades to leave the red strand, the keycaps swap colours, the robot arm swings across its sweep. The rules are under "Cover motion" in `home.css` and are switched off for people who ask for reduced motion.
+- **Each card ends in proof.** A title, project, kind and date sit above the cover. Below it, write a personal caption about one observation or decision. Follow it with a `piece__proof` line of three or four facts the article supports, such as a method, sample size or test count.
+- **The covers explain the captions.** Mark the phrase each cover illustrates with `<em>` in `piece__desc`. Hover or keyboard focus underlines that phrase. On fine pointers the point returns to the mistake, 32 dots appear on the red branch, a thin outline selects the cream keycap, and a dashed outline preserves the arm’s starting pose. Touchscreens and reduced motion keep the original stills. One link on the title covers the whole piece.
 
 ## Edit text
 
 All copy is in the HTML files. Open the page, find the sentence and change it. A few things to know:
 
 - **Small uppercase labels are typed in sentence case.** Labels like "SUMMARY" or "FIGURE 1" are written as `Summary` and `Figure 1` and uppercased by CSS (`text-transform`). Type them normally.
-- **The walkthrough on MuFIN Generation** sits at the end of section 05, where the two conditions it switches between have just been explained. It keeps `id="demo"`, which the "Walkthrough" link in the metadata rail points to.
+- **The walkthrough on MuFIN Generation** sits at the end of section 05, where the two conditions it switches between have just been explained. Keep `id="demo"` so "Try the walkthrough" in the introduction links to it.
 - **Special characters.** Write `&amp;` for &, and `&lt;` / `&gt;` for < and >. Curly quotes (“ ” ’), arrows (→) and dashes (—, –) can be typed directly.
 - **Double spaces around "·"** in labels like `KeyPalette  ·  Product design + engineering` are intentional. Those elements have `class="pre"`, which keeps the spacing.
-- **Contents list on the four pieces.** The rail beside Figure 1 uses short labels ("Method", "Results"), not the full section headings. Each label is written twice near the top of the page: once in `<nav class="toc">` and once in `<details class="toc-mini">` (the version phones show). Change both. The contents bar under the top bar copies the first list.
-- **Page title and link preview.** Each page's `<head>` has a `<title>`, a `<meta name="description">` and `og:*` tags. Update them if you change a headline. Home's preview image (`assets/og/home.png`) has the statement written in it, so it needs redrawing when the statement changes.
+- **Contents list on the four pieces.** Edit `.toc .toc__list` once per article. Use short labels such as "Method" and "Results" in section order. The contents bar under the header copies the same list.
+- **Page title and link preview.** Update the `<title>`, `<meta name="description">` and `og:*` tags if you change a headline. The images in `assets/og/` for Home and both MuFIN pieces include the statement or title. Refresh those images when the wording changes.
 
 ## Update the résumé
 
@@ -122,12 +124,12 @@ The hover motion finds the moving parts by their Figma layer names, which the ex
 
 | Cover | Layers the motion uses |
 |---|---|
-| `mufin-generation.svg` | `right-point` (the solid coral point) |
-| `mufin-pathway.svg` | `most-episodes` (the dark band) |
-| `keypalette.svg` | `blue-key`, `cream-key`, `coral-key`, each holding `…-key-body` and `…-key-dish` |
+| `mufin-generation.svg` | `right-point` (the solid coral point), `wrong-point` (the target ring) |
+| `mufin-pathway.svg` | `most-episodes` (the dark band), `the-32` (the red branch) |
+| `keypalette.svg` | `cream-key-body` (the first path is the keycap shape) |
 | `mearm.svg` | `arm` |
 
-If you move or reshape one of these parts, the numbers in the "Cover motion" rules in `home.css` need to follow: the curve the point rides, the arm's pivot and angles, and the keycap colours are written there.
+If you change the curve or the arm, update the path calculation or pivot and angles under "Cover motion" in `home.css`. The helper `prepareCover` in `js/home.js` adds the extra marks when it inlines each illustration. If you redraw the Pathway branch, move the dotted path to its new centreline. Its `pathLength` gives the number of reviewed cases.
 
 ## Add a new case study
 
@@ -136,11 +138,11 @@ If you move or reshape one of these parts, the numbers in the "Cover motion" rul
 3. In the new `index.html`:
    - update `<title>`, the meta description, the `og:*` tags and the `canonical` URL,
    - keep exactly one `<h1>`,
-   - write the contents list twice (see "Edit text"), with short labels,
+   - write the contents list with short labels (see "Edit text"),
    - number the sections `s01`, `s02`, … so the contents links and the contents bar find them.
 4. Put images in `assets/new-project/`, a 1200×630 preview image in `assets/og/new-project.png`, and a 1600×900 cover in `assets/covers/new-project.svg` (see "Change a cover").
-5. Add one entry to the list of pieces at the top of `js/shell.js` (most recent first). That puts it in the Work menu, the footer and the next-piece chain on every page.
-6. Add a card to the work grid on Home (`index.html`; most recent first, with `data-skills` listing which of `study`, `design` and `build` it shows) with a proof line, and update the "4 pieces" count. A new cover is a still image unless you give its `<img>` a `data-cover` name and write motion rules for it in `home.css`.
+5. Add one entry to the list of pieces at the top of `js/shell.js`. That sets the order for the Work menu, footer and next-piece links.
+6. Add a card in the same position on Home (`index.html`). Set `data-skills` to the applicable words from `study`, `design` and `build`, add a caption and proof line, and update the piece count. A new cover is a still image unless you give its `<img>` a `data-cover` name and write motion rules for it in `home.css`.
 
 ## Accessibility and performance checklist
 

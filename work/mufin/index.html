@@ -3,19 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>MuFIN Pathway Analysis — Yinran Zhu</title>
-  <meta name="description" content="I rebuilt 492 feedback episodes from raw interaction logs and modeled what each learner did next. A full-credit answer to the feedback’s own question went with a 30-point higher chance of fixing the original problem, and 32 cases show where that signal breaks.">
+  <title>What predicts a successful retry after AI feedback? — MuFIN · Yinran Zhu</title>
+  <meta name="description" content="I reconstructed 492 feedback episodes from raw interaction logs, modeled what learners did next, and examined 32 cases where a seemingly successful interaction still ended in a mistake.">
   <link rel="canonical" href="https://friedfishzyr.github.io/work/mufin/">
 
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Yinran Zhu">
-  <meta property="og:title" content="What 492 feedback episodes reveal about a learner’s next attempt — MuFIN Pathway Analysis">
-  <meta property="og:description" content="I rebuilt 492 feedback episodes from raw interaction logs and modeled what each learner did next. A full-credit answer to the feedback’s own question went with a 30-point higher chance of fixing the original problem, and 32 cases show where that signal breaks.">
+  <meta property="og:title" content="What predicts a successful retry after AI feedback? — MuFIN Pathway Analysis">
+  <meta property="og:description" content="I reconstructed 492 feedback episodes from raw interaction logs, modeled what learners did next, and examined 32 cases where a seemingly successful interaction still ended in a mistake.">
   <meta property="og:url" content="https://friedfishzyr.github.io/work/mufin/">
   <meta property="og:image" content="https://friedfishzyr.github.io/assets/og/mufin.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="AI feedback interface for a calculus limits problem, with a graph diagnosing the learner’s error.">
+  <meta property="og:image:alt" content="What predicts a successful retry after AI feedback? By Yinran Zhu. A thin red strand separates from the main path.">
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -27,9 +27,9 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
   <link rel="stylesheet" href="/css/base.css">
   <link rel="stylesheet" href="/css/shell.css">
-  <link rel="stylesheet" href="/css/article.css">
+  <link rel="stylesheet" href="/css/article.css?v=20261211-4">
   <link rel="stylesheet" href="/css/case-study.css">
-  <link rel="stylesheet" href="/css/mufin.css">
+  <link rel="stylesheet" href="/css/mufin.css?v=20261211-4">
   <script>
     document.documentElement.classList.add("js");
     // Once a visit, the YZ mark in the header draws itself (css/shell.css, .plot).
@@ -41,7 +41,7 @@
     } catch (e) {}
   </script>
   <script src="/js/shell.js" defer></script>
-  <script src="/js/article.js" defer></script>
+  <script src="/js/article.js?v=20261211-4" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -79,103 +79,110 @@
 
   <main id="main" class="article">
 
-    <!-- ===== Lead row: the title, then contents rail, Figure 1, metadata rail =====
-         The summary comes before the metadata here; that is the order narrow
-         screens show them in. Wide screens place them with the grid. -->
-    <div class="lead" id="lead">
+    <!-- One overview, followed by optional navigation and project context. -->
+    <div class="lead lead--research" id="lead">
       <header class="lead__head">
-        <h1 class="h1">What 492 feedback episodes reveal about a learner’s next attempt</h1>
-        <p class="lead__kind slashes"><span>MuFIN</span> <span><span class="sl" aria-hidden="true"></span>Pathway analysis</span></p>
+        <h1 class="h1">What predicts a successful retry after AI feedback?</h1>
+        <p class="lead__kind slashes"><span>MuFIN</span> <span><span class="sl" aria-hidden="true"></span>Pathway analysis</span> <span><span class="sl" aria-hidden="true"></span>63 learners</span> <span><span class="sl" aria-hidden="true"></span>Bayesian multilevel model</span></p>
+        <p class="lead__deck">Learners who earned full credit during feedback were more likely to correct their original mistake on the next try.</p>
+        <p class="lead__role"><strong>My role</strong> I independently reconstructed 492 feedback episodes from raw logs, built the model and proposed a follow-up study.</p>
+        <p class="lead__links">
+          <a class="text-link" href="#s02">Method</a>
+          <a class="text-link" href="#s05">Case review</a>
+          <a class="text-link" href="#s07">Proposed experiment</a>
+        </p>
       </header>
 
-      <!-- Short labels here; each section keeps its full heading below. -->
-      <nav class="toc" aria-label="Contents">
-        <ol class="toc__list" role="list">
-          <li><a href="#s01"><span class="toc__num">01</span><span class="toc__title">The team study</span></a></li>
-          <li><a href="#s02"><span class="toc__num">02</span><span class="toc__title">Method</span></a></li>
-          <li><a href="#s03"><span class="toc__num">03</span><span class="toc__title">Course corrections</span></a></li>
-          <li><a href="#s04"><span class="toc__num">04</span><span class="toc__title">Results</span></a></li>
-          <li><a href="#s05"><span class="toc__num">05</span><span class="toc__title">Case review</span></a></li>
-          <li><a href="#s06"><span class="toc__num">06</span><span class="toc__title">Design implications</span></a></li>
-          <li><a href="#s07"><span class="toc__num">07</span><span class="toc__title">Next study</span></a></li>
-          <li><a href="#s08"><span class="toc__num">08</span><span class="toc__title">Limits and reflection</span></a></li>
-        </ol>
-      </nav>
+      <section class="summary summary--visual" aria-labelledby="summary-label">
+        <h2 class="visually-hidden" id="summary-label">What happened after full credit</h2>
+        <div class="retry-split">
+          <p class="retry-split__source"><strong>262</strong> observed retries after full credit</p>
+          <!-- Raw counts. Each two retries occupy one vertical unit.
+               The bands split 131 units into 115 and 16. -->
+          <svg width="480" height="158" viewBox="0 0 480 200" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <defs>
+              <pattern id="retry-grid" width="10" height="10" patternUnits="userSpaceOnUse">
+                <path d="M10 0H0V10" fill="none" stroke="#101418" stroke-opacity=".45"/>
+              </pattern>
+              <path id="retry-correct" d="M0 34H108C233 34 247 1 372 1H480V116H372C247 116 233 149 108 149H0Z"/>
+              <path id="retry-incorrect" d="M0 149H108C233 149 247 183 372 183H480V199H372C247 199 233 165 108 165H0Z"/>
+            </defs>
+            <use href="#retry-correct" fill="#46515c"/>
+            <use href="#retry-incorrect" fill="#c41230"/>
+            <use href="#retry-correct" fill="url(#retry-grid)"/>
+            <use href="#retry-incorrect" fill="url(#retry-grid)"/>
+          </svg>
+          <p class="retry-split__correct"><strong>230</strong> correct retries</p>
+          <p class="retry-split__incorrect"><strong>32</strong> still incorrect</p>
+        </div>
+        <p class="summary__finding">I reviewed each exception by hand. One learner got full credit for typing <strong>“HELP.”</strong></p>
+      </section>
 
-      <!-- Narrow screens: the same contents list behind a disclosure.
-           Only one of the two lists is displayed at any width. -->
-      <details class="toc-mini">
-        <summary>Contents</summary>
-        <ol class="toc__list" role="list">
-          <li><a href="#s01"><span class="toc__num">01</span><span class="toc__title">The team study</span></a></li>
-          <li><a href="#s02"><span class="toc__num">02</span><span class="toc__title">Method</span></a></li>
-          <li><a href="#s03"><span class="toc__num">03</span><span class="toc__title">Course corrections</span></a></li>
-          <li><a href="#s04"><span class="toc__num">04</span><span class="toc__title">Results</span></a></li>
-          <li><a href="#s05"><span class="toc__num">05</span><span class="toc__title">Case review</span></a></li>
-          <li><a href="#s06"><span class="toc__num">06</span><span class="toc__title">Design implications</span></a></li>
-          <li><a href="#s07"><span class="toc__num">07</span><span class="toc__title">Next study</span></a></li>
-          <li><a href="#s08"><span class="toc__num">08</span><span class="toc__title">Limits and reflection</span></a></li>
-        </ol>
-      </details>
+      <div class="lead__guide">
+        <details class="toc toc-mini" name="guide">
+          <summary>Contents</summary>
+          <nav aria-label="Contents">
+            <ol class="toc__list" role="list">
+              <li><a href="#s01"><span class="toc__num">01</span><span class="toc__title">The team study</span></a></li>
+              <li><a href="#s02"><span class="toc__num">02</span><span class="toc__title">Method</span></a></li>
+              <li><a href="#s03"><span class="toc__num">03</span><span class="toc__title">Course corrections</span></a></li>
+              <li><a href="#s04"><span class="toc__num">04</span><span class="toc__title">Results</span></a></li>
+              <li><a href="#s05"><span class="toc__num">05</span><span class="toc__title">32 exceptions</span></a></li>
+              <li><a href="#s06"><span class="toc__num">06</span><span class="toc__title">Design implications</span></a></li>
+              <li><a href="#s07"><span class="toc__num">07</span><span class="toc__title">Next study</span></a></li>
+              <li><a href="#s08"><span class="toc__num">08</span><span class="toc__title">Limits and reflection</span></a></li>
+            </ol>
+          </nav>
+        </details>
+        <details class="facts" name="guide">
+          <summary>Study details</summary>
+          <dl class="meta">
+            <div class="meta__item"><dt>Research question</dt><dd>When should a learning system ask a student to try again, and when should it offer more help?</dd></div>
+            <div class="meta__item"><dt>My analysis</dt><dd>I defined the feedback episodes, built the model and reviewed the 32 cases one by one. In two cases, the feedback accepted an answer that the original problem rejected.</dd></div>
+            <div class="meta__item"><dt>Proposed experiment</dt><dd>I proposed checking the scorer against human ratings, then testing whether a fuller explanation after a weak answer and a failed retry helps learners solve problems independently later.</dd></div>
+            <div class="meta__item"><dt>Team</dt><dd>MuFIN research group, Carnegie Mellon</dd></div>
+            <div class="meta__item"><dt>Timeline</dt><dd>August 2026 to present</dd></div>
+            <div class="meta__item meta__item--topics"><dt>Methods</dt><dd><span>Randomized experiment</span> <span>Educational data mining</span> <span>Bayesian multilevel modeling</span> <span>Robustness checks</span> <span>Qualitative case review</span></dd></div>
+            <div class="meta__item meta__item--topics"><dt>Tools</dt><dd><span>Python (PyMC, nutpie, ArviZ)</span> <span>LearnVia</span> <span>Prolific</span></dd></div>
+            <div class="meta__item meta__item--topics"><dt>Related</dt><dd><span><a href="/work/mufin-generation/">Feedback generation →</a></span></dd></div>
+          </dl>
+        </details>
+      </div>
 
       <figure class="fig lead__fig" id="fig1">
         <div class="mat lede-fig">
-          <div class="card plate lede-fig__ui">
-            <img src="/assets/mufin/hero-interface.svg" width="688" height="379" fetchpriority="high"
-                 alt="MuFIN feedback, Section 1, visual error diagnosis: a graph of f(x) = x² shows the learner’s denominator x + 2 anchored at −2 instead of x − 2 anchored at 2, beside narrated text and audio controls.">
-          </div>
           <div class="card pull">
-            <p class="small-label">Fixed the original problem on the next try</p>
+            <p class="small-label">Adjusted chance of a correct retry</p>
             <div class="pull__numbers">
               <div class="pull__col">
                 <p class="pull__num">55%</p>
-                <p class="pull__sub">after an incorrect embedded answer</p>
+                <p class="pull__sub">after an incorrect answer during feedback</p>
               </div>
-              <p class="pull__arrow" aria-hidden="true">→</p>
               <div class="pull__col">
-                <p class="pull__num pull__num--accent">85%</p>
-                <p class="pull__sub">after a full-credit embedded answer</p>
+                <p class="pull__num">85%</p>
+                <p class="pull__sub">after full credit during feedback</p>
               </div>
             </div>
+            <p class="pull__note">I modeled 361 scored retries by 56 learners. In 131 other episodes, no retry was recorded.</p>
+          </div>
+          <div class="card plate lede-fig__ui">
+            <img src="/assets/mufin/hero-interface.svg" width="688" height="379" decoding="async"
+                 alt="MuFIN feedback, Section 1, visual error diagnosis: a graph of f(x) = x² shows the learner’s denominator x + 2 anchored at −2 instead of x − 2 anchored at 2, beside narrated text and audio controls.">
           </div>
         </div>
         <figcaption class="caption">
           <span class="caption__label">Figure 1</span>
-          <span class="caption__text">Left: the feedback, with its narrated visual diagnosis of the learner’s error. Right: adjusted probabilities across 492 feedback episodes from a randomized study of two feedback designs with 138 learners. An association, not a causal effect; intervals in section 04.</span>
+          <span class="caption__text">After adjusting for prior knowledge, learner and problem differences, the gap in retry success was 30.5 percentage points. The association held across eight model specifications. It cannot establish cause and effect. <a href="#s04">See credible intervals in section 04</a></span>
         </figcaption>
       </figure>
-
-      <section class="summary" aria-labelledby="summary-label">
-        <h2 class="small-label" id="summary-label">Summary</h2>
-        <ul class="bullets bullets--summary" role="list">
-          <li>I rebuilt 492 feedback episodes from raw interaction logs and modeled what each learner did next. The logs come from the MuFIN team’s randomized study of two feedback designs with 138 learners, where more activity was not more learning.</li>
-          <li>The answer inside the feedback is a strong signal. A full-credit embedded answer went with a 30-point higher chance of fixing the original problem, and it held across every robustness check. This is an association, not a causal effect.</li>
-          <li>That signal has blind spots worth designing for. About 1 in 8 full-credit answers still failed. Case review traced several to a concept-versus-calculation gap and inconsistent scoring.</li>
-        </ul>
-      </section>
-
-      <dl class="meta">
-        <div class="meta__item"><dt>My role</dt><dd>Sole analyst on the pathway analysis</dd></div>
-        <div class="meta__item"><dt>Team</dt><dd>MuFIN research group, Carnegie Mellon</dd></div>
-        <div class="meta__item"><dt>Timeline</dt><dd>August 2026 to present</dd></div>
-        <div class="meta__item meta__item--topics"><dt>Methods</dt><dd><span>Randomized experiment</span> <span>Educational data mining</span> <span>Bayesian multilevel modeling</span> <span>Robustness checks</span> <span>Qualitative case review</span></dd></div>
-        <div class="meta__item meta__item--topics"><dt>Tools</dt><dd><span>Python (PyMC, nutpie, ArviZ)</span> <span>LearnVia</span> <span>Prolific</span></dd></div>
-        <div class="meta__item meta__item--topics"><dt>Related</dt><dd><span><a href="/work/mufin-generation/">Feedback generation →</a></span></dd></div>
-      </dl>
     </div>
-
-    <ul class="stats" role="list">
-      <li class="stat"><p class="stat__num">138</p><p class="stat__text">learners randomly assigned to two feedback designs (team study)</p></li>
-      <li class="stat"><p class="stat__num">492</p><p class="stat__text">feedback episodes I mined from raw interaction logs</p></li>
-      <li class="stat"><p class="stat__num stat__num--accent">+30.5</p><p class="stat__text">percentage points more likely to fix the problem after a full-credit embedded answer</p></li>
-      <li class="stat"><p class="stat__num">32</p><p class="stat__text">edge cases I reviewed one by one</p></li>
-    </ul>
 
     <!-- ===== Intro: context, question, scope and my role ===== -->
     <div class="prose">
       <p>Online calculus learners often know an answer is wrong without knowing why. MuFIN’s LLM-generated feedback narrates a visual diagnosis of the error, asks a short question about it, and offers an explanation.</p>
-      <p class="strong">When should AI feedback ask a learner to try again, and when should it explain more?</p>
-      <p>The MuFIN team designed and ran the randomized study. I joined in August 2026 and led the pathway analysis as an independent study. Design recommendations are proposed, not yet implemented. The project had three objectives:</p>
+      <p>The MuFIN team designed and ran a randomized study with 138 learners. I joined in August 2026 and analyzed the group that could retry before seeing the full explanation.</p>
+      <p>I linked each learner’s first mistake to their answer during feedback and their next attempt on the same problem. When the logs showed no retry, I kept the episode separate and left its outcome unknown.</p>
+      <p>The design recommendations are still proposals. The work had three objectives.</p>
       <ul class="bullets" role="list">
         <li>Compare two ways of timing the explanation (team study)</li>
         <li>Find out whether a good answer inside the feedback carries over to the original problem</li>
@@ -429,7 +436,7 @@
       </figure>
       <p><strong>In plain terms:</strong> most full-credit answers led to a fix on the next try. 32 did not, and those are the cases I read one by one in section 05.</p>
 
-      <h3 class="h3">Full credit made a fix about 30 points more likely</h3>
+      <h3 class="h3">A 30-point gap in next-attempt success</h3>
       <figure class="fig" id="fig9">
         <div class="mat">
           <div class="card card--pad">
@@ -473,7 +480,7 @@
     <!-- ===== 05 Case review ===== -->
     <section class="sec" id="s05" aria-labelledby="s05-title">
       <h2 class="h2" id="s05-title">Where the signal failed</h2>
-      <p class="sec__tag slashes"><span>05</span> <span><span class="sl" aria-hidden="true"></span>Case review</span></p>
+      <p class="sec__tag slashes"><span>05</span> <span><span class="sl" aria-hidden="true"></span>32 exceptions</span></p>
       <p>In 32 of 262 retries after a full-credit embedded answer (12.2%), the next attempt was still wrong. Averages can’t say why, so I read every case against the logged prompt, the learner’s answers, and the LearnVia question bank and its skill map.</p>
 
       <h3 class="h3">Why averages weren’t enough</h3>

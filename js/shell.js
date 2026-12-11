@@ -14,7 +14,7 @@
 
    THE LIST OF PIECES is right below. It is the one place that feeds the
    Work menu, the footer and the "next piece" link on every page. To add a
-   piece, add one entry here, most recent first (README, "Add a new case
+   piece, add one entry here in the same order as Home (README, "Add a new case
    study").
    ========================================================================== */
 
@@ -31,14 +31,14 @@
       href: "/work/mufin-generation/",
       project: "MuFIN",
       short: "MuFIN: feedback generation",
-      title: "How AI feedback helps a calculus learner revisit a mistake",
+      title: "How we built and tested AI feedback for calculus learners",
       cover: "/assets/covers/mufin-generation.svg"
     },
     {
       href: "/work/mufin/",
       project: "MuFIN",
       short: "MuFIN: pathway analysis",
-      title: "What 492 feedback episodes reveal about a learner’s next attempt",
+      title: "What predicts a successful retry after AI feedback?",
       cover: "/assets/covers/mufin-pathway.svg"
     },
     {
