@@ -34,7 +34,12 @@ typography:
     fontSize: "12px"
     fontWeight: 500
     letterSpacing: "0.08em"
-  wordmark:
+  name:
+    fontFamily: "Geist, system-ui, sans-serif"
+    fontSize: "17px"
+    fontWeight: 500
+    letterSpacing: "-0.01em"
+  numerals-404:
     fontFamily: "Archivo, Geist, sans-serif"
     fontWeight: 600
 rounded:
@@ -70,7 +75,7 @@ is a principle, never a look:
   with figures, captions, counts and legends. Colour is a code.
 
 One idea holds the site together: **slash and evidence.** The slash from
-the wordmark separates items everywhere, and every claim about a piece
+the YZ mark separates items everywhere, and every claim about a piece
 ends in a fact the piece itself states.
 
 Home's first screen belongs to the statement and the work. A decorative
@@ -86,9 +91,10 @@ or data figure between them was tried and removed (see Decisions).
 
 ## Typography
 
-- Geist for the interface and headings, Geist Mono for labels and counts,
-  Source Serif 4 for the reading text of the pieces, Archivo (expanded)
-  for the wordmark only.
+- Geist for the interface, headings and the name in the header, Geist
+  Mono for labels and counts, Source Serif 4 for the reading text of the
+  pieces. Archivo (expanded) survives only in the "404" numerals and is
+  loaded on that page alone.
 - The statement is the largest thing on the site and stays in one weight
   and one face. Its three marked words are underlined because they are
   controls.
@@ -109,11 +115,19 @@ or data figure between them was tried and removed (see Decisions).
 
 - Corners are 6px on images and rows, 10px on buttons and boxes, 14px on
   menus. Covers and figure cards carry a 1px rule, no shadow.
-- The slash is drawn at 42° from vertical. Anything that echoes it (the
-  separators, the zero in "404") uses the same angle.
+- The slash is drawn at 42° from vertical, the angle of the Y's arm and
+  the Z's diagonal in the mark. Anything that echoes it (the separators,
+  the zero in "404") uses the same angle.
 
 ## Components
 
+- **Header and mark.** The YZ mark, drawn as one pen line (the Y's stem
+  rises into its right arm, which runs into the Z; the Y's left arm is
+  the one lift of the pen), then "Yinran Zhu" in Geist 500. The links sit
+  at the right. On scroll the bar stays white, tightens from 88 to 64px,
+  gains a hairline, and the name folds back into the mark. Once a visit
+  the mark plots itself in pen order; pointing at it re-marks the Y's
+  left arm. The favicon and touch icon are the same mark on ink.
 - **Statement filter.** Pointing at a marked word previews; pressing keeps;
   pressing again lets go. New controls on Home follow the same three
   steps.
@@ -150,6 +164,17 @@ Don't:
 A record of what the owner has decided, newest first. Quotes are the
 owner's; anything marked "reading" is the designer's interpretation.
 
+- **11 December 2026.** The owner found the old wordmark (Y/NRAN ZHU in
+  Archivo Expanded caps, folding to Y/Z on a bar that turned black) "a
+  bit too flamboyant" and asked for a logo that fits the content better,
+  refining only the header. Of three sketched directions (A, a plain
+  Geist name with a paper-style running head; B, a one-stroke YZ mark;
+  C, a Source Serif byline with proofreader's slashes), the owner chose
+  **B**, the designer's recommendation. Built: the mark and name above,
+  the white scrolled bar, a drawn underline on the links, an arrow after
+  Resume, and the new favicon (the old one's small red dot was dropped,
+  as the interface has no accent colour). Reading: identity should come
+  from the site's own slash, not from a typeface used nowhere else.
 - **10 December 2026, later still.** The statement on Home changed from
   "I study how people learn with AI, then design and build the products
   that help them" to "I study what learners do with AI feedback, then

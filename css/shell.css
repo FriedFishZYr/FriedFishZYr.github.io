@@ -32,14 +32,12 @@
   --r-l: 14px;
 
   --sans: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
-  /* Wordmark: wide geometric capitals (Archivo, expanded width). */
-  --brand: "Archivo", "Geist", system-ui, sans-serif;
   --mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 
   /* Motion. Colour changes use the browser's plain "ease". Things that
      appear, or answer a press, use --ease-out: a quick start and a soft
-     stop. Things that travel across the screen (the name folding into
-     the mark, the cover drawings) use --ease-move. */
+     stop. Things that travel across the screen (the bar tightening,
+     the mark being drawn, the cover drawings) use --ease-move. */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-move: cubic-bezier(0.5, 0, 0.2, 1);
   --t-fast: 0.15s; /* hover colours, a press */
@@ -48,8 +46,9 @@
 }
 
 /* ---------- Header ----------
-   The name at the left, plain links at the right. Once the page scrolls,
-   the bar turns dark and the name folds to the Y/Z mark (js/shell.js).
+   The mark and name at the left, plain links at the right. Once the page
+   scrolls, the bar tightens, a hairline appears under it and the name
+   folds into the mark (js/shell.js). The bar stays white.
 
    --hdr-h      bar height at the top of the page
    --hdr-h-on   bar height once scrolled
@@ -66,9 +65,11 @@
   pointer-events: none;
 }
 
+/* The hairline is a shadow just under the bar, not a border inside it,
+   so on the pieces it lands on the contents bar's own top rule. */
 .hdr {
   --hdr-h: 88px;
-  --hdr-h-on: 76px;
+  --hdr-h-on: 64px;
   --hdr-now: var(--hdr-h);
   position: sticky;
   top: 0;
@@ -76,7 +77,8 @@
   background: var(--bg);
   color: var(--ink);
   margin-bottom: 0;
-  transition: background-color var(--t-shell) ease, color var(--t-shell) ease, margin-bottom var(--t-shell) ease;
+  box-shadow: 0 1px 0 transparent;
+  transition: box-shadow var(--t-shell) ease, margin-bottom var(--t-shell) var(--ease-move);
 }
 
 .hdr__bar {
@@ -86,97 +88,112 @@
   justify-content: space-between;
   gap: 24px;
   height: var(--hdr-now);
-  transition: height var(--t-shell) ease;
+  transition: height var(--t-shell) var(--ease-move);
 }
 
 /* When the bar gets shorter, the margin gives the difference back, so the
    page below never moves. */
 .hdr.is-scrolled {
   --hdr-now: var(--hdr-h-on);
-  --focus-ring: #fff;
   margin-bottom: calc(var(--hdr-h) - var(--hdr-h-on));
-  background: var(--dark);
-  color: #fff;
+  box-shadow: 0 1px 0 var(--rule);
 }
 
-/* Brand: the full name, which collapses to "YZ" once scrolled. The box is
-   44px tall so the link is an easy target; the letters stay centred. */
+/* Brand: the YZ mark, then the name.
+   The mark is one pen line: the Y's stem rises, its right arm runs into
+   the Z's top bar, then come the Z's diagonal and base; the Y's left arm
+   is the only lift of the pen. The Y's arm and the Z's diagonal lean 42°,
+   the angle of the slash used across the site. It is drawn 26 x 14 with a
+   stroke of about 1.6px, the stem weight of Geist 500 at 17px, and sits
+   on the name's baseline. The SVG's own box trims the stroke ends flat.
+   The 13.5px padding makes the link a 44px-tall target. */
 .brand {
   display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  flex: none;
-  color: inherit;
-  font-family: var(--brand);
-  font-stretch: 115%;
-  font-weight: 600;
-  font-size: 26px;
-  line-height: 1;
-  letter-spacing: 0.07em;
-  white-space: nowrap;
-  font-kerning: normal;
-  transition: font-size var(--t-shell) ease;
-}
-
-.brand__word {
-  display: inline-flex;
   align-items: baseline;
+  gap: 11px;
+  flex: none;
+  padding-block: 13.5px;
+  color: inherit;
+  font-family: var(--sans);
+  font-weight: 500;
+  font-size: 17px;
+  line-height: 17px;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
 }
 
-.brand__c {
+.brand:active {
+  opacity: 0.6;
+}
+
+.brand__mark {
+  flex: none;
+  width: 26px;
+  height: 14px;
+}
+
+.brand__mark path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linejoin: miter;
+  stroke-miterlimit: 8;
+}
+
+/* Scrolled: the name folds back into the mark, right to left, and comes
+   back a little slower than it went. The link keeps its label
+   (aria-label), so nothing changes for a screen reader. */
+.brand__name {
   display: inline-block;
-  overflow: hidden;
-  max-width: var(--w, 6em);
-  white-space: pre;
-  transition: max-width 0.45s var(--ease-move), opacity var(--t-shell) ease;
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 0.36s var(--ease-out), opacity var(--t-shell) ease 0.05s;
 }
 
-.hdr.is-scrolled .brand__c {
-  max-width: 0;
+.hdr.is-scrolled .brand__name {
+  clip-path: inset(0 100% 0 0);
   opacity: 0;
+  transition: clip-path var(--t-ui) var(--ease-out), opacity var(--t-fast) ease;
 }
 
-.hdr.is-scrolled .brand {
-  font-size: 28px;
-  letter-spacing: 0.01em;
+/* Once a visit, the mark is plotted in pen order and the name fades in
+   after it. The plot class is set on <html> in each page's <head>
+   (once per session, never under reduced motion) and taken off by
+   js/shell.js when the drawing ends. */
+.plot .brand__stroke {
+  stroke-dasharray: 1;
+  animation: brand-plot 0.62s var(--ease-move) 0.15s both;
 }
 
-/* The slash is drawn, not typed, so it matches the letters' stroke weight
-   and sits exactly between baseline and cap height (0.687em in Archivo).
-   In the full name it stands in for the I at a steep 24°. When the name
-   collapses it tips to 42°, parallel to the Y's right arm and the Z's
-   diagonal, and tucks in so "Y/Z" reads as one shape. */
-.brand__slash {
-  --a: 24deg;
-  --t: 0.445; /* tan(--a) */
-  --bw: 0.15em;
-  position: relative;
-  display: inline-block;
-  width: calc(var(--bw) + 0.687em * var(--t));
-  height: 0.687em;
-  /* The Y's letter-spacing already sits before the slash; add the same after. */
-  margin: 0 0.07em 0 0;
-  transition: width 0.45s var(--ease-move), margin 0.45s var(--ease-move);
+.plot .brand__tick {
+  stroke-dasharray: 1;
+  animation: brand-plot 0.16s var(--ease-out) 0.8s both;
 }
 
-.brand__slash::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  width: var(--bw);
-  height: 100%;
-  background: currentColor;
-  transform-origin: left bottom;
-  transform: skewX(calc(var(--a) * -1));
-  transition: transform 0.45s var(--ease-move), width 0.45s var(--ease-move);
+.plot .brand__name {
+  animation: brand-fade 0.32s ease 0.6s both;
 }
 
-.hdr.is-scrolled .brand__slash {
-  --a: 42deg;
-  --t: 0.9;
-  --bw: 0.18em;
-  margin: 0 -0.04em 0 -0.14em;
+/* Pointing at the brand re-marks the Y's left arm, like a tick on a page. */
+@media (hover: hover) and (pointer: fine) {
+  .brand:hover .brand__tick {
+    stroke-dasharray: 1;
+    animation: brand-plot 0.22s var(--ease-out) both;
+  }
+}
+
+@keyframes brand-plot {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes brand-fade {
+  from {
+    opacity: 0;
+  }
 }
 
 /* Links: plain text on the right. */
@@ -193,6 +210,7 @@
 /* Also used on the <button> that js/shell.js swaps in for a dropdown link.
    The padding makes each link a 44px-tall target. */
 .nav__link {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -207,31 +225,65 @@
   line-height: 1;
   white-space: nowrap;
   cursor: pointer;
-  text-decoration: underline;
-  text-decoration-color: transparent;
-  text-decoration-thickness: 1.5px;
-  text-underline-offset: 6px;
-  transition: color var(--t-fast) ease, text-decoration-color var(--t-fast) ease;
+  text-decoration: none;
 }
 
 /* The underline marks the link under the pointer, an open menu, and the
    part of the site you are in (aria-current, set in each page's HTML).
-   Hover styles are kept to devices that hover: on a touch screen they
-   would stay on after a tap. */
-.nav__link[aria-expanded="true"],
-.nav__link[aria-current] {
-  text-decoration-color: currentColor;
+   It is drawn in from the left and leaves the way it came, under the
+   words only, not a chevron or arrow. Hover styles are kept to devices
+   that hover: on a touch screen they would stay on after a tap. */
+.nav__link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 10px;
+  height: 1.5px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform var(--t-fast) ease;
 }
 
-@media (hover: hover) {
-  .nav__link:hover {
-    text-decoration-color: currentColor;
+.nav__link:has(svg)::after {
+  right: 15px;
+}
+
+.nav__link[aria-expanded="true"]::after,
+.nav__link[aria-current]::after {
+  transform: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nav__link:hover::after {
+    transform: none;
+    transform-origin: left;
+    transition: transform 0.24s var(--ease-out);
   }
 }
 
 /* A press answers at once. */
 .nav__link:active {
   opacity: 0.6;
+}
+
+/* The arrow after Resume, which leaves the site. */
+.nav__ext {
+  width: 9px;
+  height: 9px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform var(--t-ui) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nav__link:hover .nav__ext {
+    transform: translate(1px, -1px);
+  }
 }
 
 .nav__chev {
@@ -247,20 +299,6 @@
 
 .nav__link[aria-expanded="true"] .nav__chev {
   transform: rotate(180deg);
-}
-
-.hdr.is-scrolled .nav__link {
-  color: #e3e6ea;
-}
-
-.hdr.is-scrolled .nav__link[aria-expanded="true"] {
-  color: #fff;
-}
-
-@media (hover: hover) {
-  .hdr.is-scrolled .nav__link:hover {
-    color: #fff;
-  }
 }
 
 /* Dropdowns (Work and Contact). js/shell.js builds the panels. */
@@ -389,13 +427,9 @@
   display: inline;
 }
 
-.hdr.is-scrolled .hdr__toggle {
-  border-color: #3a4048;
-}
-
 /* ---------- Slash ----------
-   The slash from the Y/Z mark, drawn rather than typed: a bar at cap
-   height leaning 42°, the angle it takes in the mark. It separates items
+   The slash from the YZ mark, drawn rather than typed: a bar at cap
+   height leaning 42°, the angle of the Y's arm and the Z's diagonal. It separates items
    in a line (meta lines, the filter row, the line under the statement,
    the link to the next piece). Sized in em, so it follows the text
    around it. */
@@ -522,14 +556,6 @@
     --hdr-h-on: 72px;
   }
 
-  .brand {
-    font-size: 20px;
-  }
-
-  .hdr.is-scrolled .brand {
-    font-size: 22px;
-  }
-
   /* While the menu is open the page behind it stays put. */
   html.menu-open {
     overflow: hidden;
@@ -608,6 +634,18 @@
     padding: 16px 4px;
     color: var(--ink);
     font-size: 16px;
+  }
+
+  /* In the full-screen menu the page you are in is underlined in the
+     text itself; the drawn line is for the bar. */
+  .js .hdr.is-open .nav__link::after {
+    content: none;
+  }
+
+  .js .hdr.is-open .nav__link[aria-current] {
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 6px;
   }
 
   /* In the menu, dropdown lists are shown inline instead of on demand. */

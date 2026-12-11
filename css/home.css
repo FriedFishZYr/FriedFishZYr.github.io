@@ -424,12 +424,14 @@ body {
   padding-bottom: 160px;
 }
 
-/* "404" in the wordmark's letters, with the drawn slash standing in for
-   the zero, as it stands in for the I in the name. */
+/* "404" in wide capitals (Archivo, loaded on this page only), with the
+   site's 42° slash drawn in place of the zero. The slash is drawn, not
+   typed, so it matches the numerals' stroke and stands between baseline
+   and cap height (0.687em in Archivo). */
 .notfound__mark {
   display: flex;
   align-items: baseline;
-  font-family: var(--brand);
+  font-family: "Archivo", var(--sans);
   font-stretch: 115%;
   font-weight: 600;
   font-size: clamp(80px, 13vw, 160px);
@@ -437,11 +439,24 @@ body {
   letter-spacing: 0.02em;
 }
 
-.notfound__mark .brand__slash {
-  --a: 42deg;
-  --t: 0.9;
-  --bw: 0.18em;
+.notfound__slash {
+  position: relative;
+  display: inline-block;
+  width: calc(0.18em + 0.687em * 0.9);
+  height: 0.687em;
   margin: 0 0.05em 0 0.03em;
+}
+
+.notfound__slash::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0.18em;
+  height: 100%;
+  background: currentColor;
+  transform-origin: left bottom;
+  transform: skewX(-42deg);
 }
 
 .notfound__title {

@@ -25,11 +25,20 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Archivo:wdth,wght@115,600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
   <link rel="stylesheet" href="/css/base.css">
   <link rel="stylesheet" href="/css/shell.css">
   <link rel="stylesheet" href="/css/home.css">
-  <script>document.documentElement.classList.add("js");</script>
+  <script>
+    document.documentElement.classList.add("js");
+    // Once a visit, the YZ mark in the header draws itself (css/shell.css, .plot).
+    try {
+      if (!sessionStorage.getItem("yz-plotted") && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        document.documentElement.classList.add("plot");
+        sessionStorage.setItem("yz-plotted", "1");
+      }
+    } catch (e) {}
+  </script>
   <script src="/js/shell.js" defer></script>
   <script src="/js/home.js" defer></script>
 </head>
@@ -37,13 +46,14 @@
   <a class="skip-link" href="#main">Skip to content</a>
 
   <!-- ===== Header (the same on every page) =====
-       Name at the left, links at the right. js/shell.js turns Work and
+       The YZ mark and name at the left, links at the right. js/shell.js turns Work and
        Contact into menus, runs the menu button on small screens, and
-       folds the name to the Y/Z mark once you scroll. -->
+       folds the name into the YZ mark once you scroll. -->
   <header class="hdr" data-hdr>
     <div class="hdr__bar wrap">
       <a class="brand" href="/" aria-label="Yinran Zhu, home">
-        <span class="brand__word" aria-hidden="true"><span class="brand__k">Y</span><span class="brand__k brand__slash"></span><span class="brand__c">NRAN</span><span class="brand__c brand__gap"> </span><span class="brand__k">Z</span><span class="brand__c">HU</span></span>
+        <svg class="brand__mark" viewBox="0 0 37 20" aria-hidden="true" focusable="false"><path class="brand__stroke" pathLength="1" d="M9.5 21V10.6L18.05 1.1H35.5L19.48 18.9H38"/><path class="brand__tick" pathLength="1" d="M9.5 10.6L-0.94-1"/></svg>
+        <span class="brand__name" aria-hidden="true">Yinran Zhu</span>
       </a>
 
       <!-- Menu button (small screens). It comes before the links so that
@@ -59,7 +69,7 @@
             <li class="dd"><a class="nav__link" href="/#work" data-dd="work">Work</a></li>
             <li><a class="nav__link" href="/#about">About</a></li>
             <li class="dd"><a class="nav__link" href="#contact" data-dd="contact">Contact</a></li>
-            <li><a class="nav__link" href="https://drive.google.com/file/d/1O2rjS-egwkg7gE3feCINcdZuq4Jirjwb/view?usp=sharing">Resume</a></li>
+            <li><a class="nav__link" href="https://drive.google.com/file/d/1O2rjS-egwkg7gE3feCINcdZuq4Jirjwb/view?usp=sharing">Resume<svg class="nav__ext" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M3 7l4-4M3.5 3H7v3.5"/></svg></a></li>
           </ul>
         </nav>
       </div>

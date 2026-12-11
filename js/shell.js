@@ -2,14 +2,15 @@
    shell.js — on every page, loaded with `defer`. No libraries, no network
    requests. It runs the parts all pages share (css/shell.css):
 
-   1. Header: dark bar + the name folds to "Y/Z" once the page scrolls.
+   1. Header: the bar tightens and the name folds into the YZ mark once
+      the page scrolls; the mark draws itself once a visit.
    2. The Work and Contact menus, and the menu button on small screens.
    3. The list of work in the footer.
    4. The link to the next piece at the end of each piece.
 
-   Without JavaScript every page still works: the full name stays in the
-   header, Work / About / Contact / Resume are plain links, and the footer
-   and the end of each piece link to all work.
+   Without JavaScript every page still works: the mark and the full name
+   stay in the header, Work / About / Contact / Resume are plain links,
+   and the footer and the end of each piece link to all work.
 
    THE LIST OF PIECES is right below. It is the one place that feeds the
    Work menu, the footer and the "next piece" link on every page. To add a
@@ -93,25 +94,19 @@
     var hdr = document.querySelector("[data-hdr]");
     if (!hdr) return;
 
-    // Give each collapsing part of the name its own width, so the collapse
-    // animates from the real width rather than a guess.
-    function measure() {
-      var wasScrolled = hdr.classList.contains("is-scrolled");
-      hdr.classList.remove("is-scrolled");
-      all(".brand__c", hdr).forEach(function (part) {
-        part.style.setProperty("--w", "none");
-        part.style.setProperty("--w", part.getBoundingClientRect().width + 1 + "px");
-      });
-      if (wasScrolled) hdr.classList.add("is-scrolled");
+    // The mark draws itself once a visit (the "plot" class is set in each
+    // page's <head>). When the last stroke is down, take the class off, so
+    // pointing at the mark later replays only its own small tick.
+    var root = document.documentElement;
+    var tick = hdr.querySelector(".brand__tick");
+    if (root.classList.contains("plot")) {
+      var done = function () {
+        root.classList.remove("plot");
+      };
+      if (tick) tick.addEventListener("animationend", done, { once: true });
+      // In case the drawing ended before this script ran.
+      setTimeout(done, 1200);
     }
-    measure();
-    // Measure again whenever a font arrives: the wordmark's own font can
-    // load after this script has run, and it is wider than the fallback.
-    if (document.fonts) {
-      if (document.fonts.ready) document.fonts.ready.then(measure);
-      if (document.fonts.addEventListener) document.fonts.addEventListener("loadingdone", measure);
-    }
-    window.addEventListener("resize", measure);
 
     // A marker at the very top of the page: once it has scrolled out of
     // view, the header switches to its scrolled look.
