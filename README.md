@@ -45,7 +45,7 @@ css/mufin.css              MuFIN Pathway Analysis only: its own figures and modu
 css/mearm.css              MeArm only: the sketch figure and the three diagnostic states
 css/mufin-generation.css   MuFIN Generation only: its figures and the walkthrough demo
 js/shell.js                Every page: header name-to-monogram on scroll, Work and Contact menus, mobile menu, the footer's work list, the next-piece link. Holds the one list of pieces
-js/home.js                 Home only: the study / design / build filter, cover motion
+js/home.js                 Home only: the three illustrated verbs, work filter and cover motion
 js/article.js              All four pieces: overview controls and the contents bar that appears after the reader passes Contents
 js/mufin-generation.js     MuFIN Generation only: the scripted walkthrough demo
 assets/covers/             The four cover illustrations shown in Home's work grid (SVG, 16:9)
@@ -57,7 +57,7 @@ favicon.svg, favicon-32.png, apple-touch-icon.png
 .nojekyll                  Tells GitHub Pages to serve the files as-is
 ```
 
-Every page is white and keeps the interface in ink and grey: no accent colour on links, labels, hovers or focus rings. Colour is reserved for the cover art, for screenshots, and for figures where it means something (in the Generation figures, teal is the correct distance and red the mistaken one; in the Pathway charts, red marks the 32 mismatch cases; in the MeArm diagnostics, amber is a caution and red a stop).
+The interface is ink and grey on white. The three verbs on Home borrow teal and coral from the first cover. Elsewhere colour belongs to the covers, screenshots and figures. In the Generation figures, teal is the correct distance and red the mistaken one. In the Pathway charts, red marks the 32 mismatch cases. In the MeArm diagnostics, amber is a caution and red a stop.
 
 The four pieces under `work/` share one layout. Stylesheets stack in this order, and each page links only the ones it needs:
 
@@ -78,7 +78,7 @@ The header and footer markup is the same block in all six HTML files, marked "th
 
 Home has four conventions.
 
-- **The statement is the filter.** The words *study*, *design* and *build* are marked with `data-skill`. `home.js` turns each into a button. Hover or focus previews a word when the whole grid is visible. Press a word to filter the pieces by `data-skills`. Press it again, use "Show all", or follow "All work" in the menu to reset the grid. Keep one clause in each `statement__line` so the two thoughts wrap independently on a phone.
+- **The statement is the filter.** The words *study*, *design* and *build* are marked with `data-skill`. `home.js` turns each into a button and draws its line from the `verb-mark` template. Hover or keyboard focus highlights the line while leaving the projects at full contrast. Press a word to filter the pieces by `data-skills`. Press it again, use "Show all", or follow "All work" in the menu to reset the grid. Keep one clause in each `statement__line` so the two thoughts wrap independently on a phone.
 - **The slash separates.** Items in a line (the line under the statement, a card's kind and date, a card's proof line) are separated by a drawn 42° slash, `<span class="sl" aria-hidden="true"></span>`, not a typed "/" or "·". A line that may wrap has the class `slashes` (in `shell.css`), and in it the slash sits inside the item it introduces (`<p class="slashes"><span>React app</span> <span><span class="sl" …></span>13 layouts</span></p>`), so a wrapped line never starts with a slash. The 404 page uses the same slash for the zero in "404".
 - **Each card ends in proof.** A title, project, kind and date sit above the cover. Below it, write a personal caption about one observation or decision. Follow it with a `piece__proof` line of three or four facts the article supports, such as a method, sample size or test count.
 - **The covers explain the captions.** Mark the phrase each cover illustrates with `<em>` in `piece__desc`. Hover or keyboard focus underlines that phrase. On fine pointers the point returns to the mistake, 32 dots appear on the red branch, a thin outline selects the cream keycap, and a dashed outline preserves the arm’s starting pose. Touchscreens and reduced motion keep the original stills. One link on the title covers the whole piece.

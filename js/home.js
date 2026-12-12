@@ -18,8 +18,8 @@
   /* ---------- 1. The statement is the filter ----------
      Each piece lists what it shows in data-skills ("study", "design",
      "build"). The three marked words in the statement are the buttons.
-     Pointing at a word previews it (the other pieces fade); pressing it
-     keeps only the matching pieces; pressing it again shows everything.
+     Pointing at a word moves its mark. Only pressing the word changes
+     the grid. Pressing it again shows everything.
      The bar above the grid says what is showing ("2 pieces / study") and
      has a "Show all" button while a word is picked. */
 
@@ -34,7 +34,6 @@
     if (!pieces.length) return;
 
     var current = "all";
-    var hovered = null;
 
     // The marked words become real buttons.
     var words = statement
@@ -42,34 +41,23 @@
           var btn = document.createElement("button");
           btn.type = "button";
           btn.className = "verb";
-          btn.textContent = span.textContent;
           btn.setAttribute("data-skill", span.getAttribute("data-skill"));
           btn.setAttribute("aria-pressed", "false");
           btn.setAttribute("aria-controls", "work-grid");
           span.parentNode.replaceChild(btn, span);
+          span.removeAttribute("data-skill");
+          btn.appendChild(span);
           return btn;
         })
       : [];
+    var updateMarks = initMarks(words);
 
     function shows(piece, skill) {
       return skill === "all" || piece.getAttribute("data-skills").split(/\s+/).indexOf(skill) !== -1;
     }
 
-    function paint() {
-      pieces.forEach(function (p) {
-        p.classList.toggle("is-dim", !!hovered && !shows(p, hovered));
-      });
-      words.forEach(function (w) {
-        var skill = w.getAttribute("data-skill");
-        w.setAttribute("aria-pressed", String(skill === current));
-        w.classList.toggle("is-lit", skill === hovered);
-      });
-      if (statement) statement.classList.toggle("is-quiet", current !== "all" || !!hovered);
-    }
-
     function apply(skill) {
       current = skill;
-      hovered = null;
       var n = 0;
       pieces.forEach(function (p) {
         var show = shows(p, skill);
@@ -81,31 +69,16 @@
       if (skillEl) skillEl.textContent = skill === "all" ? "" : skill;
       if (showingEl) showingEl.hidden = skill === "all";
       if (allBtn) allBtn.hidden = skill === "all";
-      paint();
-    }
-
-    function preview(skill) {
-      if (current !== "all") return;
-      hovered = skill;
-      paint();
+      words.forEach(function (w) {
+        w.setAttribute("aria-pressed", String(w.dataset.skill === skill));
+      });
+      updateMarks();
     }
 
     words.forEach(function (w) {
       var skill = w.getAttribute("data-skill");
       w.addEventListener("click", function () {
         apply(current === skill ? "all" : skill);
-      });
-      w.addEventListener("mouseenter", function () {
-        preview(skill);
-      });
-      w.addEventListener("mouseleave", function () {
-        preview(null);
-      });
-      w.addEventListener("focus", function () {
-        if (w.matches(":focus-visible")) preview(skill);
-      });
-      w.addEventListener("blur", function () {
-        preview(null);
       });
     });
 
@@ -116,7 +89,7 @@
         var picked = words.filter(function (w) {
           return w.getAttribute("data-skill") === current;
         })[0];
-        if (picked) picked.focus();
+        if (picked) picked.focus({ preventScroll: true });
         apply("all");
       });
     }
@@ -127,6 +100,217 @@
         if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) apply("all");
       });
     });
+  }
+
+  // One coral point at a time. Pointer and keyboard exploration take
+  // precedence over the selected word, which keeps its full teal line.
+  function initMarks(words) {
+    var template = document.getElementById("verb-mark");
+    var reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    var pointed, focused, pending, timer, clientX;
+    var marks = words.map(function (word) {
+      var origin = template.content.firstElementChild.cloneNode(true);
+      word.prepend(origin);
+      return makeMark(word, origin.querySelector("svg"), reduced);
+    });
+
+    function update() {
+      var active = pointed || focused || words.find(function (word) {
+        return word.getAttribute("aria-pressed") === "true";
+      });
+      words.forEach(function (word, i) {
+        marks[i](word === active, word === pointed ? clientX : null);
+      });
+    }
+
+    function leave() {
+      clearTimeout(timer);
+      pending = pointed = null;
+      update();
+    }
+
+    words.forEach(function (word, i) {
+      word.addEventListener("pointerenter", function (event) {
+        if (event.pointerType === "touch") return;
+        clearTimeout(timer);
+        clientX = event.clientX;
+        pending = word;
+        // Ignore brief crossings on the way to a project.
+        timer = setTimeout(function () {
+          pointed = word;
+          pending = null;
+          update();
+        }, 42);
+      });
+      word.addEventListener("pointermove", function (event) {
+        if (event.pointerType === "touch") return;
+        clientX = event.clientX;
+        if (pointed === word && !reduced.matches) marks[i](true, clientX);
+      });
+      word.addEventListener("pointerleave", function () {
+        if (pointed === word || pending === word) leave();
+      });
+      word.addEventListener("pointercancel", leave);
+      word.addEventListener("focus", function () {
+        if (word.matches(":focus-visible")) {
+          focused = word;
+          leave();
+        }
+      });
+      word.addEventListener("blur", function () {
+        focused = null;
+        update();
+      });
+    });
+    window.addEventListener("blur", leave);
+    if (reduced.addEventListener) reduced.addEventListener("change", update);
+    else reduced.addListener(update);
+    return update;
+  }
+
+  // Paths use CSS pixels relative to the baseline. This keeps the point
+  // round across different word widths and clears the tails of y and g.
+  function makeMark(word, svg, reduced) {
+    var skill = word.dataset.skill;
+    var guide = svg.querySelector(".verb__guide");
+    var trace = svg.querySelector(".verb__trace");
+    var point = svg.querySelector(".verb__point");
+    var anchors = svg.querySelector(".verb__anchors");
+    var landing = { study: 0.53, design: 0.435, build: 0.845 }[skill];
+    var width, em, pen, length;
+    var position = 0, target = 0, fill = 0, fillTarget = 0;
+    var bend = 0, bendTarget = 0, step = -1;
+    var frame = 0, lastTime = 0, leftAt = null;
+
+    function drawPath() {
+      var pad = skill === "design" ? Math.max(1.8, 0.046 * em) : 0.88 * pen;
+      var offset = Math.max(0, 41 - em) * 0.028;
+      function x(t) { return pad + t * (width - 2 * pad); }
+      function y(t) { return em * t + offset; }
+      var path;
+      if (skill === "study") {
+        path = ["M", x(0), y(0.252), "Q", x(0.49), y(0.546), x(1), y(0.27)];
+      } else if (skill === "design") {
+        // The two end anchors stay put as the inflection moves.
+        var a = 0.235 + 0.17 * bend, b = 0.664 + 0.19 * bend;
+        var high = y(0.183 + 0.048 * bend), low = y(0.397 + 0.027 * bend);
+        path = [
+          "M", x(0), y(0.296),
+          "C", x(a * 0.41), y(0.296), x(a * 0.46), high, x(a), high,
+          "C", x(a + 0.17), high, x(b - 0.155), low, x(b), low,
+          "C", x(b + 0.142), low, x(0.92), y(0.256), x(1), y(0.256)
+        ];
+      } else {
+        var r = 0.026 * em;
+        function rise(at, from, to) {
+          return ["H", at - r, "Q", at, from, at, from - r,
+            "V", to + r, "Q", at, to, at + r, to];
+        }
+        path = ["M", x(0), y(0.353)].concat(
+          rise(x(0.325), y(0.353), y(0.249)),
+          rise(x(0.663), y(0.249), y(0.145)), ["H", x(1)]
+        );
+      }
+      var d = path.join(" ");
+      guide.setAttribute("d", d);
+      trace.setAttribute("d", d);
+      length = guide.getTotalLength();
+    }
+
+    function drawPoint() {
+      var p = guide.getPointAtLength(position * length);
+      point.setAttribute("cx", p.x);
+      point.setAttribute("cy", p.y);
+      trace.style.strokeDashoffset = 1 - fill;
+    }
+
+    function measure() {
+      width = word.getBoundingClientRect().width;
+      em = parseFloat(getComputedStyle(word).fontSize);
+      pen = Math.min(1.68, Math.max(1.17, 0.0305 * em));
+      svg.setAttribute("width", width);
+      guide.setAttribute("stroke-width", pen);
+      trace.setAttribute("stroke-width", pen + 0.4);
+      point.setAttribute("r", Math.min(4.15, Math.max(2.7, 0.076 * em)));
+      drawPath();
+      if (skill === "design") {
+        var size = Math.max(3.2, 0.085 * em);
+        anchors.setAttribute("stroke-width", Math.max(1, 0.82 * pen));
+        all("rect", anchors).forEach(function (square, i) {
+          var p = guide.getPointAtLength(i * length);
+          square.setAttribute("width", size);
+          square.setAttribute("height", size);
+          square.setAttribute("x", p.x - size / 2);
+          square.setAttribute("y", p.y - size / 2);
+        });
+      }
+      drawPoint();
+    }
+    if (window.ResizeObserver) {
+      new ResizeObserver(measure).observe(word);
+    } else {
+      measure();
+      window.addEventListener("resize", measure);
+      if (document.fonts) document.fonts.ready.then(measure);
+    }
+
+    function follow(clientX) {
+      var x = Math.max(0, Math.min(1, (clientX - word.getBoundingClientRect().left) / width));
+      if (skill === "study") return 0.045 + 0.91 * x;
+      if (skill === "design") return 0.11 + 0.78 * x;
+      // Leave a small dead band at each riser to avoid flickering.
+      if (step < 0 || Math.abs(x - (step + 0.5) / 3) > 0.19) {
+        step = Math.min(2, Math.floor(x * 3));
+      }
+      return [0.16, 0.495, 0.845][step];
+    }
+
+    // Exponential easing follows the pointer at any refresh rate. Stop
+    // requesting frames as soon as the line and the point have settled.
+    function advance(time) {
+      var dt = Math.max(1, Math.min(time - lastTime, 50));
+      var decay = reduced.matches ? 0 : Math.exp(-dt / (skill === "build" ? 55 : 38));
+      lastTime = time;
+      function move(value, goal) {
+        var next = goal + (value - goal) * decay;
+        return Math.abs(next - goal) < 0.001 ? goal : next;
+      }
+      position = move(position, target);
+      fill = move(fill, fillTarget);
+      if (bend !== bendTarget) {
+        bend = move(bend, bendTarget);
+        drawPath();
+      }
+      drawPoint();
+      frame = position === target && fill === fillTarget && bend === bendTarget
+        ? 0 : requestAnimationFrame(advance);
+    }
+
+    return function update(active, clientX) {
+      if (!width) measure();
+      var selected = word.getAttribute("aria-pressed") === "true";
+      var now = performance.now();
+      if (active || selected) {
+        // Re-entering during the fade resumes the same stroke.
+        if (leftAt !== null && now - leftAt > 200) position = fill = 0;
+        leftAt = null;
+        target = clientX !== null && !selected && !reduced.matches ? follow(clientX) : landing;
+        fillTarget = selected ? 1 : target;
+      } else if (leftAt === null) {
+        leftAt = now;
+        step = -1;
+      }
+      word.classList.toggle("has-point", active);
+      bendTarget = skill === "design" && active && !selected && clientX !== null && !reduced.matches
+        ? target - 0.5 : 0;
+      if (reduced.matches) {
+        cancelAnimationFrame(frame);
+        advance(now);
+      } else if (!frame && (position !== target || fill !== fillTarget || bend !== bendTarget)) {
+        lastTime = now;
+        frame = requestAnimationFrame(advance);
+      }
+    };
   }
 
   /* ---------- 2. Covers ----------

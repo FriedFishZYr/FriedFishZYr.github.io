@@ -1,9 +1,8 @@
 /* ==========================================================================
    home.css — Home (index.html) and 404, on top of base.css and shell.css
    (colours, fonts, header, slash and footer come from shell.css).
-   A white page in ink and grey: a large left-aligned statement whose three
-   marked words filter the work, then one grid of pieces. Colour comes only
-   from the covers.
+   The three verbs in the statement filter the work. Their marks borrow
+   the teal and coral of the first cover.
    ========================================================================== */
 
 body {
@@ -31,16 +30,15 @@ body {
    something. */
 .hero {
   container-type: inline-size;
-  padding-block: 32px 36px;
+  padding-block: 18px 22px;
 }
 
 .statement {
-  font-weight: 600;
+  font-weight: 500;
   font-size: clamp(30px, 4.45vw, 60px);
   font-size: clamp(30px, 4.9cqw, 60px);
-  line-height: 1.12;
-  letter-spacing: -0.03em;
-  transition: color var(--t-ui) ease;
+  line-height: max(45px, 1.44em);
+  letter-spacing: -0.037em;
 }
 
 /* The two thoughts break at the comma. Balance each one separately so
@@ -50,34 +48,125 @@ body {
   text-wrap: balance;
 }
 
-/* The three marked words. With JavaScript each is a button (.verb) that
-   filters the work; the underline is what says so. */
-.js .statement [data-skill] {
-  text-decoration: underline;
-  text-decoration-color: var(--quiet);
-  text-decoration-thickness: 0.05em;
-  text-underline-offset: 0.14em;
-  transition: color var(--t-ui) ease, text-decoration-color var(--t-ui) ease;
+/* Keep the same typesetting before and after home.js adds the buttons. */
+.statement [data-skill] {
+  display: inline-block;
+  vertical-align: baseline;
+  font: italic 600 1.12em/0.9 var(--serif);
+  letter-spacing: -0.038em;
 }
 
 .verb {
-  /* The invisible part of the 44px target takes no space in the line. */
-  --hit-pad: max(0px, 22.5px - 0.56em);
+  --verb-teal: #086d61;
+  /* Include the drawing in the hit area. Cancel the extra height in
+     layout so a 44px target never pushes the other words around. */
+  --above: max(0px, 44.5px - 1.28em);
+  position: relative;
   appearance: none;
-  margin: calc(-1 * var(--hit-pad)) 0;
-  padding: var(--hit-pad) 0;
+  margin: calc(-1 * var(--above)) 0 -0.38em;
+  padding: var(--above) 0 0.38em;
   border: 0;
-  border-radius: 4px;
+  border-radius: 0.11em;
   background: none;
   color: inherit;
-  font: inherit;
-  letter-spacing: inherit;
   cursor: pointer;
+  touch-action: manipulation;
+  transition: color var(--t-fast) ease;
 }
 
-@media (hover: hover) {
-  .js .statement .verb:hover {
-    text-decoration-color: var(--ink);
+.verb > span {
+  pointer-events: none;
+}
+
+.verb:focus-visible {
+  outline: none;
+}
+
+/* Leave the overhang of the italic y and d inside the focus ring. */
+.verb:focus-visible::after {
+  content: "";
+  position: absolute;
+  inset: 0 -0.07em;
+  border-radius: inherit;
+  outline: 2px solid var(--verb-teal);
+  pointer-events: none;
+}
+
+.verb[aria-pressed="true"] {
+  color: var(--verb-teal);
+}
+
+/* A zero-size inline box puts (0, 0) at the start of the word, on its
+   baseline even if the web font hasn't loaded yet. */
+.verb__origin {
+  display: inline-block;
+  vertical-align: baseline;
+  position: relative;
+  width: 0;
+  height: 0;
+}
+
+.verb__mark {
+  position: absolute;
+  top: 0;
+  left: 0;
+  max-width: none;
+  height: 0.5em;
+  overflow: visible;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.verb__guide {
+  stroke: #61766f;
+  stroke-opacity: 0.94;
+}
+
+.verb__trace {
+  stroke: var(--verb-teal);
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+}
+
+.verb__anchors {
+  fill: var(--bg);
+  stroke: var(--verb-teal);
+}
+
+.verb__point {
+  fill: #e15836;
+  stroke: var(--bg);
+  stroke-width: 0.85;
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0.6);
+  transition: opacity var(--t-fast) var(--ease-out), transform var(--t-fast) var(--ease-out);
+  opacity: 0;
+}
+
+.verb__trace,
+.verb__anchors {
+  opacity: 0;
+  transition: opacity var(--t-ui) var(--ease-out);
+}
+
+.verb:is(.has-point, [aria-pressed="true"]) :is(.verb__trace, .verb__anchors),
+.verb.has-point .verb__point {
+  opacity: 1;
+}
+
+.verb.has-point .verb__point {
+  transform: scale(1);
+}
+
+/* The shared reduced-motion reset shortens transitions to 0.01ms.
+   Disable them here so the SVG reports its new geometry immediately
+   after a font or viewport change. */
+@media (prefers-reduced-motion: reduce) {
+  .verb,
+  .verb__mark,
+  .verb__mark * {
+    transition-property: none;
   }
 }
 
@@ -87,21 +176,9 @@ body {
   opacity: 0.6;
 }
 
-/* While a word is pointed at or picked, the rest of the sentence steps
-   back to grey and that word stays ink. */
-.statement.is-quiet {
-  color: var(--quiet);
-}
-
-.js .statement .verb.is-lit,
-.js .statement .verb[aria-pressed="true"] {
-  color: var(--ink);
-  text-decoration-color: var(--ink);
-}
-
 /* The line under the statement (a .slashes line, shell.css). */
 .hero__by {
-  margin-top: 20px;
+  margin-top: 22px;
   font-size: 16px;
   line-height: 1.65;
   color: var(--secondary);
@@ -216,12 +293,6 @@ body {
   grid-template-rows: subgrid;
   grid-row: span 5;
   margin-bottom: var(--piece-gap);
-  transition: opacity var(--t-ui) ease;
-}
-
-/* Pointing at a word in the statement fades the pieces that don't show it. */
-.piece.is-dim {
-  opacity: 0.28;
 }
 
 .piece[hidden] {
@@ -574,21 +645,27 @@ body {
 
 @media (min-width: 901px) and (min-height: 961px) {
   .hero {
-    padding-block: 44px 48px;
+    padding-block: 32px 40px;
   }
 }
 
 @media (min-width: 901px) and (max-height: 820px) {
+  /* Scale from 1000px on a 720px-tall laptop to the usual 1120px at
+     774px, leaving room for both covers below the taller statement. */
+  .home .wrap {
+    --wrap-max: clamp(1000px, 230svh - 660px, 1120px);
+  }
+
   .hero {
-    padding-block: 24px 32px;
+    padding-block: 10px 18px;
   }
 
   .hero__by {
-    margin-top: 18px;
+    margin-top: 20px;
   }
 
   .work .canvas {
-    padding-top: 20px;
+    padding-top: 18px;
   }
 }
 
@@ -598,7 +675,7 @@ body {
   }
 
   .hero {
-    padding-block: 36px 40px;
+    padding-block: 24px 32px;
   }
 
   .about {
@@ -617,11 +694,13 @@ body {
   }
 
   .hero {
-    padding-block: 28px 32px;
+    padding-block: 16px 28px;
   }
 
   .statement {
-    font-size: clamp(28px, 8.8vw, 38px);
+    font-size: clamp(26px, 8.07vw, 38px);
+    font-size: clamp(26px, 9cqw, 38px);
+    line-height: 1.47;
   }
 
   .hero__by {

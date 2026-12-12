@@ -1,6 +1,6 @@
 ---
 name: Yinran Zhu — Portfolio
-description: A personal portfolio that reads like a small research publication, in ink and grey, with colour only in the work.
+description: A personal portfolio that reads like a small research publication, with three illustrated verbs that filter the work.
 colors:
   paper: "#ffffff"
   ink: "#101418"
@@ -10,21 +10,31 @@ colors:
   quiet: "#8a9099"
   rule: "#e3e6ea"
   control-border: "#d5d9de"
+  verb-guide: "#61766f"
+  verb-trace: "#086d61"
+  verb-point: "#e15836"
   hover: "#f3f4f6"
   dark: "#101418"
 typography:
   statement:
     fontFamily: "Geist, system-ui, sans-serif"
     fontSize: "clamp(30px, 4.9cqw, 60px)"
-    fontWeight: 600
-    lineHeight: 1.12
-    letterSpacing: "-0.03em"
+    fontWeight: 500
+    lineHeight: "max(45px, 1.44em)"
+    letterSpacing: "-0.037em"
   statement-mobile:
     fontFamily: "Geist, system-ui, sans-serif"
-    fontSize: "clamp(28px, 8.8vw, 38px)"
+    fontSize: "clamp(26px, 9cqw, 38px)"
+    fontWeight: 500
+    lineHeight: 1.47
+    letterSpacing: "-0.037em"
+  statement-verb:
+    fontFamily: "Source Serif 4, Georgia, serif"
+    fontSize: "1.12em"
+    fontStyle: italic
     fontWeight: 600
-    lineHeight: 1.12
-    letterSpacing: "-0.03em"
+    lineHeight: 0.9
+    letterSpacing: "-0.038em"
   title:
     fontFamily: "Geist, system-ui, sans-serif"
     fontSize: "clamp(20px, 2.8vw, 24px)"
@@ -110,9 +120,10 @@ or data figure between them was tried and removed (see Decisions).
 
 ## Colors
 
-- The interface is ink and grey on white paper. There is no accent colour.
-- On Home, colour comes only from the four covers. In the pieces it comes
-  only from figures.
+- Keep the interface in ink and grey on white paper. The three verbs on
+  Home pick up the first cover's teal and coral. Reserve the coral point
+  for interaction and keep the selected verb and its trace teal.
+- Elsewhere, colour belongs to the covers and article figures.
 - `quiet` meets 3:1 on white and is for marks and separators, not running
   text. `muted` and darker meet 4.5:1 and are for text.
 
@@ -122,9 +133,9 @@ or data figure between them was tried and removed (see Decisions).
   Mono for labels and counts, Source Serif 4 for personal captions,
   introductions and reading text. Archivo (expanded) survives only in the "404" numerals and is
   loaded on that page alone.
-- The statement is the largest thing on the site and stays in one weight
-  and one face. Break at the comma and balance each thought independently
-  on phones. Underline the three verbs that filter the work.
+- Set the statement in Geist 500 with the three verbs in Source Serif 4
+  italic. Break at the comma and balance each thought independently on
+  phones. Leave room below the y and g for the drawings.
 - Small labels in mono capitals are kept for things that are labels in a
   paper too: figure numbers, counts, section tags.
 
@@ -166,8 +177,11 @@ or data figure between them was tried and removed (see Decisions).
   gains a hairline, and the name folds back into the mark. Once a visit
   the mark plots itself in pen order; pointing at it re-marks the Y's
   left arm. The favicon and touch icon are the same mark on ink.
-- **Statement filter.** Hovering previews a word when all work is visible.
-  Pressing it filters the work. Pressing again restores the full grid.
+- **Statement filter.** The point follows the arc under *study*, bends the
+  curve under *design* and settles on each step under *build*. Hover and
+  keyboard focus keep the work at full contrast. Activate a verb to filter
+  the grid and press it again to restore all work. With reduced motion the
+  point stays at a fixed position on each line.
 - **Covers.** Hover or keyboard focus underlines one phrase in the
   caption as the drawing demonstrates it. The Pathway cover shows one
   dot per case. The article gives the measured proportions.
@@ -188,8 +202,9 @@ Do:
 
 Don't:
 
-- Add an accent colour, gradients, card shadows or decoration for its own
-  sake. The owner's rule: "Avoid introducing novelty without purpose."
+- Extend the verb colours to the rest of the interface or add gradients,
+  card shadows or decoration for its own sake. In the owner's words,
+  "Avoid introducing novelty without purpose."
 - Copy a reference's marks or layout. Extract the principle.
 - Move toward the signatures of anthropic.com/research (the earlier
   reference): a pill navigation around a centred wordmark, bead marks, a
@@ -202,6 +217,9 @@ Don't:
 A record of what the owner has decided, newest first. Quotes are the
 owner's; anything marked "reading" is the designer's interpretation.
 
+- **11 December 2026, evening.** The owner chose the pointer-following
+  version of the three verbs. Keep the arc, curve and steps visible at
+  rest. Hovering leaves the statement and all the projects readable.
 - **11 December 2026, later.** Keep both MuFIN pieces together, followed
   by KeyPalette and MeArm. Give the system and study a team voice and
   describe the independent pathway analysis in the first person. Keep
