@@ -1,29 +1,52 @@
-/* ==========================================================================
-   mearm.css — MeArm case study only (work/mearm/).
-   The page shell is in article.css and the shared case-study modules are in
-   case-study.css. Both are linked first.
-
-   This file adds what only this page has: the three-column stat row, the
-   in-scope / left-out lists, the Arduino sketch figure, and the three
-   diagnostic states.
-   ========================================================================== */
-
-/* Three facts instead of four. */
-.stats--3 {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+/* Paused frames in the MeArm article. Keep the name of the command
+   beside the enlarged pose when a full workspace would be too small. */
+.arm-screen {
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
 }
 
-/* Plain lists inside a topic (in scope / left out). */
-.topic__list {
-  display: grid;
-  row-gap: 4px;
-  font-size: 15px;
-  line-height: 1.55;
-  color: var(--secondary);
+.arm-screen__line {
+  display: none;
 }
 
-/* ---------- Figure 2: the supported sketch ---------- */
+.arm-screen__view {
+  display: flow-root;
+  overflow: hidden;
+}
 
+.arm-screen img {
+  width: 100%;
+}
+
+@media (max-width: 640px) {
+  .arm-screen__line {
+    display: grid;
+    gap: 4px;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .arm-screen__line strong {
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.5;
+    color: var(--secondary);
+  }
+
+  .arm-screen__line code {
+    font: clamp(12px, 3.7vw, 16px) / 1.5 var(--mono);
+  }
+
+  .arm-screen img {
+    max-width: none;
+    width: 214%;
+    margin-left: -61%;
+    margin-block: -25% -17%;
+  }
+}
+
+/* A short Arduino sketch. */
 .sketch {
   padding: 22px 26px 26px;
 }
@@ -61,8 +84,7 @@
   color: var(--ink);
 }
 
-/* ---------- Figure 4: three outcomes of a preview ---------- */
-
+/* Three playback outcomes. */
 .states {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -140,22 +162,24 @@
   color: var(--secondary);
 }
 
-/* ==========================================================================
-   Responsive
-   ========================================================================== */
-
 @media (max-width: 720px) {
   .states {
     grid-template-columns: minmax(0, 1fr);
+    width: min(100%, 440px);
+    margin-inline: auto;
   }
 }
 
 @media (max-width: 480px) {
-  .stats--3 {
-    grid-template-columns: minmax(0, 1fr);
+  .sketch {
+    padding: 16px 12px;
   }
 
-  .sketch {
-    padding: 18px;
+  .sketch pre {
+    font-size: 12px;
+  }
+
+  .ln {
+    width: 24px;
   }
 }

@@ -15,7 +15,7 @@
    Width tiers inside the article grid:
      content      720px   reading text and text modules (the default)
      .fig--wide   880px   figures built in HTML
-     .fig--full  1184px   large screenshots and charts
+     .fig--full  1080px   large screenshots and charts
    ========================================================================== */
 
 /* ---------- Width tiers ---------- */
@@ -24,7 +24,7 @@
 .sec > .fig--full {
   grid-column: full;
   justify-self: center;
-  width: min(1184px, 100% - 2 * var(--gutter));
+  width: min(1080px, 100% - 2 * var(--gutter));
 }
 
 /* Captions stay on the 880px column, under the wider chart. */
@@ -95,6 +95,14 @@
   row-gap: 6px;
   font-size: 14px;
   line-height: 1.5;
+}
+
+.prose code,
+.sec > p code {
+  font-family: var(--mono);
+  font-size: 0.82em;
+  overflow-wrap: anywhere;
+  color: var(--ink);
 }
 
 /* ---------- Figure cards ---------- */
@@ -491,6 +499,21 @@
 @media (max-width: 640px) {
   .h3 {
     font-size: 20px;
+  }
+
+  .sec .caption a {
+    display: flex;
+    width: fit-content;
+    min-height: 44px;
+    align-items: center;
+  }
+
+  .plates--keep {
+    gap: 10px;
+  }
+
+  .plates--keep .card__title {
+    font-size: 14px;
   }
 
   .callout__text {

@@ -28,8 +28,8 @@
   <link rel="stylesheet" href="/css/base.css">
   <link rel="stylesheet" href="/css/shell.css">
   <link rel="stylesheet" href="/css/article.css?v=20261211-4">
-  <link rel="stylesheet" href="/css/case-study.css">
-  <link rel="stylesheet" href="/css/keypalette.css">
+  <link rel="stylesheet" href="/css/case-study.css?v=20261213-1">
+  <link rel="stylesheet" href="/css/keypalette.css?v=20261213-1">
   <link rel="preload" as="image" href="/assets/keypalette/demo-poster.webp">
   <script>
     document.documentElement.classList.add("js");
@@ -81,7 +81,7 @@
 
   <main id="main" class="article kp-inline">
 
-    <!-- One overview, followed by optional navigation and project context. -->
+    <!-- Opening example and article guide. -->
     <div class="lead" id="lead">
       <header class="lead__head">
         <h1 class="h1">Design a keycap colorway before you buy it</h1>
@@ -127,14 +127,10 @@
           <summary>Contents</summary>
           <nav aria-label="Contents">
             <ol class="toc__list" role="list">
-              <li><a href="#s01"><span class="toc__num">01</span><span class="toc__title">Overview</span></a></li>
-              <li><a href="#s02"><span class="toc__num">02</span><span class="toc__title">The problem</span></a></li>
-              <li><a href="#s03"><span class="toc__num">03</span><span class="toc__title">Principles</span></a></li>
-              <li><a href="#s04"><span class="toc__num">04</span><span class="toc__title">Process</span></a></li>
-              <li><a href="#s05"><span class="toc__num">05</span><span class="toc__title">Interface</span></a></li>
-              <li><a href="#s06"><span class="toc__num">06</span><span class="toc__title">Decisions</span></a></li>
-              <li><a href="#s07"><span class="toc__num">07</span><span class="toc__title">Craft</span></a></li>
-              <li><a href="#s08"><span class="toc__num">08</span><span class="toc__title">Outcomes</span></a></li>
+              <li><a href="#s01"><span class="toc__num">01</span><span class="toc__title">Choosing colors</span></a></li>
+              <li><a href="#s06"><span class="toc__num">02</span><span class="toc__title">Design decisions</span></a></li>
+              <li><a href="#s07"><span class="toc__num">03</span><span class="toc__title">Layouts and sharing</span></a></li>
+              <li><a href="#s04"><span class="toc__num">04</span><span class="toc__title">Releases and next steps</span></a></li>
             </ol>
           </nav>
         </details>
@@ -149,216 +145,153 @@
           </dl>
         </details>
       </div>
-
-      <section class="summary" aria-labelledby="summary-label">
-        <h2 class="small-label" id="summary-label">Summary</h2>
-        <ul class="bullets bullets--summary" role="list">
-          <li>Enthusiasts often buy keycap sets months before they ship. A vendor’s render may show a very different layout from the buyer’s own keyboard.</li>
-          <li>Pick one of 13 layouts, paint keys by zone, or pull a palette from a photo. A thin outline marks selected keys so their colors stay true.</li>
-          <li>I shipped the free app in three releases. Photos stay on your device and the share link contains the whole design.</li>
-        </ul>
-      </section>
     </div>
 
-    <!-- ===== 01 Overview ===== -->
+    <div class="prose" id="summary-label">
+      <p>Imagine you’ve found a set of keycaps you love. Orders close this week, and the caps won’t ship for months. The only picture shows a full-size board with blue arrows, a blue function row and a blue number pad.</p>
+      <p>Your keyboard has no function row or number pad. Take those keys away and you lose a good part of the blue.</p>
+      <p class="strong">Would you still buy the set?</p>
+    </div>
+
+    <!-- ===== 01 Choosing colors ===== -->
     <section class="sec" id="s01" aria-labelledby="s01-title">
-      <h2 class="h2" id="s01-title">One job, and no account standing between you and it</h2>
-      <p class="sec__tag slashes"><span>01</span> <span><span class="sl" aria-hidden="true"></span>Overview</span></p>
+      <h2 class="h2" id="s01-title">How would this palette look on my board?</h2>
+      <p id="s02"><span id="s02-title">I wanted to answer that question on a 65% keyboard.</span> I could collect swatches in a spreadsheet or ask for photos on Reddit. A vendor’s 3D configurator could show me the boards in its catalog, sometimes with an account required to save my work. I just wanted to try a few colors on the keys I actually use.</p>
+      <p>I built KeyPalette as a free browser app. Choose one of 13 layouts, then click a key or a group of keys to paint it. In the opening film, a picture of a sunset supplies the colors for a 75% board.</p>
+      <p>My first plan was to let you sample a pixel with an eyedropper. But which pixel of a sunset would you pick? The peach near the horizon only works because of the purple above it. I made the app extract six to eight dominant colors together (Figure 2).</p>
 
-      <h3 class="h3">The brief</h3>
-      <p>Keycap sets are bought months before they ship, from renders. Enthusiasts plan colorways in spreadsheets, Reddit threads and vendor-locked 3D configurators. There was no simple, layout-agnostic canvas where you could try a palette on your own board in thirty seconds.</p>
+      <figure class="fig" id="figphoto">
+        <div class="mat">
+          <div class="card plate kp-dialog kp-dialog--photo">
+            <img src="/assets/keypalette/08-image-modal-612.webp"
+                 srcset="/assets/keypalette/08-image-modal-612.webp 612w, /assets/keypalette/08-image-modal-1224.webp 1224w"
+                 sizes="(max-width: 640px) 175vw, 1224px"
+                 width="612" height="382" loading="lazy" decoding="async"
+                 alt="The Add colors from an image dialog, ready for a local PNG, JPG or WebP file.">
+          </div>
+        </div>
+        <figcaption class="caption">
+          <span class="caption__label">Figure 2</span>
+          <span class="caption__text">The image picker accepts a PNG, JPG or WebP. KeyPalette reads the colors locally and adds swatches to the editor. <a href="/assets/keypalette/08-image-modal-1224.webp">Full editor</a></span>
+        </figcaption>
+      </figure>
 
-      <h3 class="h3">What shipped</h3>
-      <p>An interactive SVG keyboard with 13 layouts, zone and same-color selection, palette extraction from photos, simulated keycap profiles, undo history, five local designs, side-by-side comparison, and PNG, SVG, JSON and share-link exports. Everything lives in the browser; the share link is the whole design.</p>
-
-      <ul class="stats" role="list">
-        <li class="stat"><p class="stat__num">13</p><p class="stat__label">layouts</p><p class="stat__text">ANSI + ISO, HHKB, 96%, Planck</p></li>
-        <li class="stat"><p class="stat__num">16</p><p class="stat__label">presets</p><p class="stat__text">zone-based, apply to any layout</p></li>
-        <li class="stat"><p class="stat__num">0</p><p class="stat__label">bytes uploaded</p><p class="stat__text">no server, no analytics, no cookies</p></li>
-        <li class="stat"><p class="stat__num">300 KB</p><p class="stat__label">bundle</p><p class="stat__text">down from 473 KB after dropping html2canvas</p></li>
-      </ul>
+      <p>The picture supplies the colors. You still pick the layout and decide where each color goes. That keeps a photo of a landscape just as useful as a photo of a keyboard. Sampling one exact pixel is still on my list.</p>
     </section>
 
-    <!-- ===== 02 The problem ===== -->
-    <section class="sec" id="s02" aria-labelledby="s02-title">
-      <h2 class="h2" id="s02-title">Existing tools were built for vendors, not for the person holding a photo</h2>
-      <p class="sec__tag slashes"><span>02</span> <span><span class="sl" aria-hidden="true"></span>The problem</span></p>
-      <p>Keyboard enthusiasts plan colorways from renders, months before a set ships. The planning itself happened in spreadsheets, Reddit threads and whatever the vendor offered.</p>
+    <!-- ===== 02 Design decisions ===== -->
+    <section class="sec" id="s06" aria-labelledby="s06-title">
+      <h2 class="h2" id="s06-title">Why did selection change the color?</h2>
+      <p id="s03"><span id="s03-title">The first two releases put a white tint over every selected key.</span> I’d pick a blue, see a paler blue on the board, then click away to find out what I’d actually chosen.</p>
+      <p>Try turning selection off in Figure 3. Watch which Shift key changes color.</p>
 
-      <ul class="topics" role="list">
-        <li class="topic"><h3 class="topic__title">Too complex</h3><p>Full 3D configurators are tied to one vendor’s product line, need an account to save, and take minutes to load for a thirty-second question.</p></li>
-        <li class="topic"><h3 class="topic__title">Too limited</h3><p>Static swatch grids show colors, not a board. No layout, no zones, no sense of how an accent set reads next to the alphas.</p></li>
-        <li class="topic"><h3 class="topic__title">Missing entirely</h3><p>“I saw this palette on Reddit. How would it look on my 65%?” had no answer that did not involve Photoshop.</p></li>
-      </ul>
+      <figure class="fig" id="figselection">
+        <div class="mat card key-study">
+          <div class="key-study__bar">
+            <p class="card__title"><span class="key-study__swatch" aria-hidden="true"></span>Nord <code>#88C0D0</code></p>
+            <label><input type="checkbox" checked aria-controls="shift-keys"> Show selection</label>
+          </div>
+          <div class="key-study__pair" id="shift-keys">
+            <div>
+              <div class="key-study__board"><span class="key-study__cap key-study__cap--tint">Shift</span></div>
+              <p>Earlier white tint</p>
+            </div>
+            <div>
+              <div class="key-study__board"><span class="key-study__cap key-study__cap--ring">Shift</span></div>
+              <p>2 px outline</p>
+            </div>
+          </div>
+        </div>
+        <figcaption class="caption">
+          <span class="caption__label">Figure 3</span>
+          <span class="caption__text">A reconstruction of the two selection styles. Both keys start at the same blue. Only the white overlay changes how that blue looks.</span>
+        </figcaption>
+      </figure>
 
-      <h3 class="h3">Who it is for</h3>
-      <ul class="bullets" role="list">
-        <li>Hobbyists planning a custom keycap set</li>
-        <li>Designers exploring colorway ideas</li>
-        <li>Buyers previewing before ordering from KBDfans, NovelKeys or Drop</li>
-      </ul>
-    </section>
-
-    <!-- ===== 03 Principles ===== -->
-    <section class="sec" id="s03" aria-labelledby="s03-title">
-      <h2 class="h2" id="s03-title">Four rules that settled most of the arguments</h2>
-      <p class="sec__tag slashes"><span>03</span> <span><span class="sl" aria-hidden="true"></span>Principles</span></p>
-
-      <ol class="topics topics--2" role="list">
-        <li class="topic"><p class="topic__label">01</p><h3 class="topic__title">The keyboard is the canvas.</h3><p>Every control steps back. The board stays centered and scales to fit the viewport; the toolbar scrolls on its own so the thing you are designing never leaves the screen.</p></li>
-        <li class="topic"><p class="topic__label">02</p><h3 class="topic__title">Nothing leaves the browser.</h3><p>Designs live in localStorage. A share link carries the whole design in the URL hash, deflated to about 600 characters for a TKL. There is no server to trust, so there is no privacy policy to read.</p></li>
-        <li class="topic"><p class="topic__label">03</p><h3 class="topic__title">Think in zones, not keys.</h3><p>Alphas, modifiers, arrows, navigation, numpad. Presets and selections work per zone, which is why one preset applies cleanly to all 13 layouts and why Alt-click can grab every key sharing a color.</p></li>
-        <li class="topic"><p class="topic__label">04</p><h3 class="topic__title">Depth is opt-in.</h3><p>Flat is the default render: clean, fast, honest. SA, OEM, Cherry and DSA shading are one click away for people who want to see how a sculpted set catches light, but nobody is forced through it.</p></li>
-      </ol>
-    </section>
-
-    <!-- ===== 04 Process ===== -->
-    <section class="sec" id="s04" aria-labelledby="s04-title">
-      <h2 class="h2" id="s04-title">Three releases, each one shippable on its own</h2>
-      <p class="sec__tag slashes"><span>04</span> <span><span class="sl" aria-hidden="true"></span>Process</span></p>
-      <p>Scope was cut by tier, not by feature list. V1 had to be a complete product; V2 and V3 layered depth on top without rewriting the state shape.</p>
-
-      <ol class="rows" role="list">
-        <li class="row">
-          <div class="row__left"><p class="row__label">V1 · April 2026</p><h3 class="row__title">MVP</h3></div>
-          <div class="row__right"><p>Layout selector, interactive SVG board, per-key and zone color, case color and finish, localStorage with five named slots, light and dark workspace.</p></div>
-        </li>
-        <li class="row">
-          <div class="row__left"><p class="row__label">V2 · May 2026</p><h3 class="row__title">Enhanced UX</h3></div>
-          <div class="row__right"><p>Palette extraction from a photo, eight presets, PNG export with a color legend, JSON import and export, color history strip, click-to-copy hex badge.</p></div>
-        </li>
-        <li class="row">
-          <div class="row__left"><p class="row__label">V3 · June 2026</p><h3 class="row__title">Visual fidelity</h3></div>
-          <div class="row__right"><p>Keycap profile shading, auto-contrast legends, comparison mode, scale-to-fit app shell, frame-ring selection, sixteen presets.</p></div>
-        </li>
-        <li class="row">
-          <div class="row__left"><p class="row__label">3.1 · Sep – Oct 2026</p><h3 class="row__title">Launch readiness</h3></div>
-          <div class="row__right"><p>Share links, ISO, HHKB, 96% and Planck layouts, undo and redo, SVG export, keyboard navigation, storage safety, 46 tests, CI, GitHub Pages, mobile UI.</p></div>
-        </li>
-      </ol>
-
-      <p>The commit log is the honest version of this timeline: the V3 step for keycap realism was pushed with the message “looks bad though”. Three months later the renderer was rewritten so walls are always darker than the top, the front face is lit separately, and every cap casts a contact shadow.</p>
-    </section>
-
-    <!-- ===== 05 Interface ===== -->
-    <section class="sec" id="s05" aria-labelledby="s05-title">
-      <h2 class="h2" id="s05-title">The board in the middle, everything else in the margins</h2>
-      <p class="sec__tag slashes"><span>05</span> <span><span class="sl" aria-hidden="true"></span>Interface</span></p>
-      <p>A fixed-height shell. The toolbar scrolls on its own; the keyboard stays centered and shrinks to fit, never enlarged past 1×. On narrow screens the editor becomes a sheet under the board.</p>
+      <p>In the third release I moved the selection mark to the edge. A 2 px outline keeps the fill visible. It can be hard to see on a pale keycap, so I gave it a contrasting halo. Hovering shows a faint ring and pressing the key moves it slightly.</p>
+      <p id="s05"><span id="s05-title">Here’s the same choice at the scale of a whole board.</span> I switched to a tenkeyless layout and applied the Nord preset. Selecting the modifier group picks out 14 keys at once (Figure 4).</p>
 
       <figure class="fig fig--full" id="fig2">
         <div class="mat">
-          <div class="card plate">
+          <div class="card plate kp-editor">
             <img src="/assets/keypalette/03-editor-nord-modifiers-1248.webp"
                  srcset="/assets/keypalette/03-editor-nord-modifiers-1248.webp 1248w, /assets/keypalette/03-editor-nord-modifiers-2496.webp 2496w"
-                 sizes="(max-width: 1232px) calc(100vw - 112px), 1120px"
+                 sizes="(max-width: 640px) 196vw, (max-width: 1128px) calc(100vw - 48px), 1080px"
                  width="1248" height="780" loading="lazy" decoding="async"
                  alt="KeyPalette editor: toolbar on the left, a keyboard in the Nord preset in the center with the modifier keys outlined as selected.">
           </div>
         </div>
         <figcaption class="caption">
-          <span class="caption__label">Figure 2</span>
-          <span class="caption__text">Zone selection. Fourteen modifiers selected in the Nord preset; the picker reads back their shared color, and every selected key wears a 2px frame ring instead of a tint.</span>
+          <span class="caption__label">Figure 4</span>
+          <span class="caption__text">The Nord preset with 14 modifiers selected. Compare the blue in the picker with the fill on Shift. <a href="/assets/keypalette/03-editor-nord-modifiers-2496.webp">Full editor</a></span>
         </figcaption>
       </figure>
+
+      <p>I grouped keys by their jobs. You can paint the typing keys, modifiers, arrows, navigation cluster or number pad together. You can also Alt-click a key to select everything that shares its color, even across groups.</p>
+
+      <h3 class="h3">How do you compare two colorways?</h3>
+      <p>With Undo and Redo, you have to remember one shade while you look at the other. I wanted both boards in view while I edited one of them (Figure 5).</p>
 
       <figure class="fig fig--full" id="fig3">
-        <div class="mat plates">
-          <div class="card plate">
+        <div class="mat plates kp-presets">
+          <a href="/assets/keypalette/02-presets-dialog-1224.webp" aria-label="Preset picker, full-size screenshot" class="kp-zoom">
             <img src="/assets/keypalette/02-presets-dialog-612.webp"
                  srcset="/assets/keypalette/02-presets-dialog-612.webp 612w, /assets/keypalette/02-presets-dialog-1224.webp 1224w"
-                 sizes="(max-width: 720px) calc(100vw - 96px), (max-width: 1232px) calc(50vw - 72px), 536px"
+                 sizes="(max-width: 720px) calc(100vw - 40px), (max-width: 1128px) calc(50vw - 32px), 532px"
                  width="612" height="382" loading="lazy" decoding="async"
                  alt="Presets dialog showing a grid of preset cards, each with a miniature keyboard preview.">
-          </div>
-          <div class="card plate">
+          </a>
+          <a href="/assets/keypalette/06-compare-1224.webp" aria-label="Comparison view, full-size screenshot" class="kp-zoom">
             <img src="/assets/keypalette/06-compare-612.webp"
                  srcset="/assets/keypalette/06-compare-612.webp 612w, /assets/keypalette/06-compare-1224.webp 1224w"
-                 sizes="(max-width: 720px) calc(100vw - 96px), (max-width: 1232px) calc(50vw - 72px), 536px"
+                 sizes="(max-width: 720px) calc(100vw - 40px), (max-width: 1128px) calc(50vw - 32px), 532px"
                  width="612" height="382" loading="lazy" decoding="async"
-                 alt="Comparison mode with two keyboards stacked, labeled A and B.">
-          </div>
-        </div>
-        <figcaption class="caption">
-          <span class="caption__label">Figure 3</span>
-          <span class="caption__text">Left: sixteen zone-based presets, each with a mini board preview. Applying one is a single undoable step. Right: comparison mode. A is the live design; B is a snapshot, a preset or a saved design, read-only.</span>
-        </figcaption>
-      </figure>
-
-      <figure class="fig fig--full" id="fig4">
-        <div class="mat plates">
-          <div class="card plate">
-            <img src="/assets/keypalette/04-profile-sa-612.webp"
-                 srcset="/assets/keypalette/04-profile-sa-612.webp 612w, /assets/keypalette/04-profile-sa-1224.webp 1224w"
-                 sizes="(max-width: 720px) calc(100vw - 96px), (max-width: 1232px) calc(50vw - 72px), 536px"
-                 width="612" height="382" loading="lazy" decoding="async"
-                 alt="Keyboard rendered with SA profile shading on a light workspace.">
-          </div>
-          <div class="card plate">
-            <img src="/assets/keypalette/05-dark-cherry-612.webp"
-                 srcset="/assets/keypalette/05-dark-cherry-612.webp 612w, /assets/keypalette/05-dark-cherry-1224.webp 1224w"
-                 sizes="(max-width: 720px) calc(100vw - 96px), (max-width: 1232px) calc(50vw - 72px), 536px"
-                 width="612" height="382" loading="lazy" decoding="async"
-                 alt="Keyboard rendered with Cherry profile shading on a dark workspace, with legends in contrasting colors.">
-          </div>
-        </div>
-        <figcaption class="caption">
-          <span class="caption__label">Figure 4</span>
-          <span class="caption__text">Left: SA profile shading on the light workspace: shaded sidewalls, inset top, dish gradient, per-row sculpt. Right: Cherry profile on the dark workspace. Legends auto-contrast per key, so lettering never disappears on dark caps.</span>
-        </figcaption>
-      </figure>
-
-      <figure class="fig fig--full" id="fig5">
-        <div class="mat plates">
-          <div class="card plate">
-            <img src="/assets/keypalette/09-layout-full-iso-612.webp"
-                 srcset="/assets/keypalette/09-layout-full-iso-612.webp 612w, /assets/keypalette/09-layout-full-iso-1224.webp 1224w"
-                 sizes="(max-width: 720px) calc(100vw - 96px), (max-width: 1232px) calc(50vw - 72px), 536px"
-                 width="612" height="382" loading="lazy" decoding="async"
-                 alt="Full-size ISO keyboard layout with a numpad, colored in the same design.">
-          </div>
-          <div class="card plate">
-            <img src="/assets/keypalette/10-layout-planck-612.webp"
-                 srcset="/assets/keypalette/10-layout-planck-612.webp 612w, /assets/keypalette/10-layout-planck-1224.webp 1224w"
-                 sizes="(max-width: 720px) calc(100vw - 96px), (max-width: 1232px) calc(50vw - 72px), 536px"
-                 width="612" height="382" loading="lazy" decoding="async"
-                 alt="Compact Planck ortholinear keyboard with a grid of square keys in the same colors.">
-          </div>
+                 alt="Comparison view with the editable Nord board beside a fixed orange reference.">
+          </a>
         </div>
         <figcaption class="caption">
           <span class="caption__label">Figure 5</span>
-          <span class="caption__text">Left: full-size ISO. Key ids are shared across layouts, so a colorway survives switching boards. Right: Planck 40% ortholinear with the same design applied. Zones map even when the physical keys do not.</span>
+          <span class="caption__text">Preset thumbnails show how the colors fall across a board. The comparison view pairs the current blue design with a fixed orange reference.</span>
         </figcaption>
       </figure>
 
-      <figure class="fig fig--full" id="fig6">
-        <div class="mat plates">
-          <div class="card plate">
-            <img src="/assets/keypalette/07-share-dialog-612.webp"
-                 srcset="/assets/keypalette/07-share-dialog-612.webp 612w, /assets/keypalette/07-share-dialog-1224.webp 1224w"
-                 sizes="(max-width: 720px) calc(100vw - 96px), (max-width: 1232px) calc(50vw - 72px), 536px"
+      <p>Each of the 16 presets previews the whole board and applies in one undoable step. In comparison mode the reference can be a preset, a saved design or a snapshot of the board you’re editing. It stays fixed while you change the other board.</p>
+
+      <h3 class="h3">How much depth helps?</h3>
+      <p>I’d planned to open the app with the sculpted Cherry profile. Shadows made dark caps hard to judge, so I made flat color the default. The first view looks less like a photograph, but you can see exactly which keys share a color.</p>
+      <p>The first attempt at realistic shading went into Git with the message “looks bad though”. Three months later I rewrote the renderer (Figure 6).</p>
+
+      <figure class="fig fig--full" id="fig4">
+        <div class="mat plates kp-profiles">
+          <a href="/assets/keypalette/04-profile-sa-1224.webp" aria-label="SA profile, full-size screenshot" class="kp-zoom">
+            <img src="/assets/keypalette/04-profile-sa-612.webp"
+                 srcset="/assets/keypalette/04-profile-sa-612.webp 612w, /assets/keypalette/04-profile-sa-1224.webp 1224w"
+                 sizes="(max-width: 720px) calc(100vw - 40px), (max-width: 1128px) calc(50vw - 32px), 532px"
                  width="612" height="382" loading="lazy" decoding="async"
-                 alt="Share dialog with a copyable link and download buttons for PNG, SVG and JSON.">
-          </div>
-          <div class="card plate">
-            <img src="/assets/keypalette/08-image-modal-612.webp"
-                 srcset="/assets/keypalette/08-image-modal-612.webp 612w, /assets/keypalette/08-image-modal-1224.webp 1224w"
-                 sizes="(max-width: 720px) calc(100vw - 96px), (max-width: 1232px) calc(50vw - 72px), 536px"
+                 alt="Keyboard rendered with SA profile shading on a light workspace.">
+          </a>
+          <a href="/assets/keypalette/05-dark-cherry-1224.webp" aria-label="Cherry profile, full-size screenshot" class="kp-zoom">
+            <img src="/assets/keypalette/05-dark-cherry-612.webp"
+                 srcset="/assets/keypalette/05-dark-cherry-612.webp 612w, /assets/keypalette/05-dark-cherry-1224.webp 1224w"
+                 sizes="(max-width: 720px) calc(100vw - 40px), (max-width: 1128px) calc(50vw - 32px), 532px"
                  width="612" height="382" loading="lazy" decoding="async"
-                 alt="Dialog for adding colors from an uploaded photo, showing the extracted color swatches.">
-          </div>
+                 alt="Keyboard rendered with Cherry profile shading on a dark workspace, with legends in contrasting colors.">
+          </a>
         </div>
         <figcaption class="caption">
           <span class="caption__label">Figure 6</span>
-          <span class="caption__text">Left: share or download. The link encodes the whole design; PNG, SVG and editable JSON are one click each. Right: add colors from an image. The photo is a color source, never a layout detector.</span>
+          <span class="caption__text">The SA profile in a light workspace and Cherry in a dark one. Look at the front edge of the space bar. OEM and DSA are available too.</span>
         </figcaption>
       </figure>
 
-      <h3 class="h3">Narrow screens: board first, controls second</h3>
-      <p>On phones the toolbar becomes a bottom sheet with a drag handle, the header actions collapse into a menu, and the board keeps a tappable minimum size with a Zoom control. The design flow stays identical: pick a group, pick a color, share.</p>
+      <p>Each keycap’s walls are darker than its top. The front face gets its own light, and the back rows show more of that face on sculpted profiles. I lifted the darkest tops slightly, added a contact shadow below each cap and let a darker plate show through the gaps.</p>
+      <p>The lettering switches between black and white based on each key’s brightness. You can override the color or move the lettering to the front. I put those settings in the SVG itself so the exported board keeps them.</p>
+
+      <h3 class="h3">Keeping the keyboard in view</h3>
+      <p>On a desktop the toolbar scrolls independently. The board stays centered and scales down to fit, up to its original size. A phone needs a different compromise. Shrink a full-size keyboard too far and it gets hard to tap just one key (Figure 7).</p>
 
       <figure class="fig" id="fig7">
-        <div class="mat plates plates--keep">
+        <div class="mat plates plates--keep kp-phones">
           <div class="card plate">
             <img src="/assets/keypalette/15-mobile-280.webp"
                  srcset="/assets/keypalette/15-mobile-280.webp 280w, /assets/keypalette/15-mobile-560.webp 560w"
@@ -374,128 +307,104 @@
         </div>
         <figcaption class="caption">
           <span class="caption__label">Figure 7</span>
-          <span class="caption__text">Left: the editor on a 390px viewport. Right: header actions as a menu.</span>
+          <span class="caption__text">The editor and the actions menu on a 390 px screen. The board stays above the controls.</span>
         </figcaption>
       </figure>
+
+      <p>The phone editor slides up from below, and Zoom lets you get closer to a key. With a physical keyboard, one Tab stop enters the board. Arrows move between keys, Home and End go to row edges, Enter or Space selects, and Shift adds to the selection. Native dialogs handle Escape and return focus to the control that opened them.</p>
     </section>
 
-    <!-- ===== 06 Decisions ===== -->
-    <section class="sec" id="s06" aria-labelledby="s06-title">
-      <h2 class="h2" id="s06-title">Six calls worth explaining</h2>
-      <p class="sec__tag slashes"><span>06</span> <span><span class="sl" aria-hidden="true"></span>Decisions</span></p>
-      <p>Most of these reversed something the original spec asked for. Each one is logged in the changelog with the reason.</p>
-
-      <ol class="rows" role="list">
-        <li class="row">
-          <div class="row__left"><h3 class="row__title">Selection is a frame, not a fill.</h3></div>
-          <div class="row__right">
-            <p>V1 and V2 tinted selected keys with a white overlay, so a key never showed its true color while you were editing it. V3 decoupled feedback from fill: a 2px accent ring with a contrasting halo, a faint ring on hover, a geometric press. The fill only ever shows the real color.</p>
-            <p class="row__label">Trade-off</p>
-            <p>Costs a little subtlety on very light caps; worth it for honesty.</p>
-          </div>
-        </li>
-        <li class="row">
-          <div class="row__left"><h3 class="row__title">A palette, not an eyedropper.</h3></div>
-          <div class="row__right">
-            <p>The roadmap called for a point-sample cursor over an uploaded photo. Extracting six to eight dominant colors as swatches was simpler to build and more useful in practice: people want the photo’s palette, not one pixel of it.</p>
-            <p class="row__label">Trade-off</p>
-            <p>The point-sample cursor stays on the list for people who do want one pixel.</p>
-          </div>
-        </li>
-        <li class="row">
-          <div class="row__left"><h3 class="row__title">Flat by default.</h3></div>
-          <div class="row__right">
-            <p>The V3 spec said the Cherry profile should ship as the default. Flat won: it reads faster, it has no shading artifacts on black caps, and the sculpted look is one click away for anyone who wants it.</p>
-            <p class="row__label">Trade-off</p>
-            <p>Screenshots look less “real” at first glance. The export is the truth anyway.</p>
-          </div>
-        </li>
-        <li class="row">
-          <div class="row__left"><h3 class="row__title">The share link is the database.</h3></div>
-          <div class="row__right">
-            <p>Instead of a backend, the design is serialized, deflated and written into the URL hash: about 600 characters for a TKL. Opening a link adds a new saved design, or replaces the current one undoably when all five slots are full.</p>
-            <p class="row__label">Trade-off</p>
-            <p>Long URLs. Designs on a new domain do not follow you, so the About dialog offers a backup download.</p>
-          </div>
-        </li>
-        <li class="row">
-          <div class="row__left"><h3 class="row__title">Drop html2canvas.</h3></div>
-          <div class="row__right">
-            <p>DOM capture was roughly 200 KB of unmaintained code and produced soft output. The board is already an SVG, so the exporter rasterizes it at 2× and paints the legend onto a canvas. The production bundle went from 473 KB to 300 KB.</p>
-            <p class="row__label">Trade-off</p>
-            <p>Legend layout had to be reimplemented by hand, and is now covered by tests.</p>
-          </div>
-        </li>
-        <li class="row">
-          <div class="row__left"><h3 class="row__title">Never destroy data you cannot read.</h3></div>
-          <div class="row__right">
-            <p>Unreadable saved data is moved to a timestamped backup key and offered for download instead of being overwritten; invalid fields are repaired one at a time. The error boundary and every error screen offer the same backup.</p>
-            <p class="row__label">Trade-off</p>
-            <p>More code paths to test. The alternative was silently losing someone’s five designs.</p>
-          </div>
-        </li>
-      </ol>
-    </section>
-
-    <!-- ===== 07 Craft ===== -->
+    <!-- ===== 03 Layouts and sharing ===== -->
     <section class="sec" id="s07" aria-labelledby="s07-title">
-      <h2 class="h2" id="s07-title">Details that took longer than the features</h2>
-      <p class="sec__tag slashes"><span>07</span> <span><span class="sl" aria-hidden="true"></span>Craft</span></p>
+      <h2 class="h2" id="s07-title">How does a design travel between boards?</h2>
+      <p>Take the Nord colorway from a full-size ISO board to a Planck. The tall Enter key becomes a small square and the number pad disappears. I wanted the colors to follow the keys that remain (Figure 8).</p>
 
-      <ul class="topics topics--2" role="list">
-        <li class="topic"><h3 class="topic__title">Keycap rendering</h3><p>Walls are always darker than the top. The front face is lit separately, the top is lifted slightly so black caps still show depth, sculpted profiles show more front face toward the back rows, each cap has a contact shadow, and a darker plate shows between keys.</p></li>
-        <li class="topic"><h3 class="topic__title">Legends that stay readable</h3><p>Legend color is computed per key from the cap’s luminance: white on dark, black on light. A fixed custom color and top or front placement are optional. Legends moved out of CSS into SVG attributes so the export matches the screen.</p></li>
-        <li class="topic"><h3 class="topic__title">Keyboard first</h3><p>One tab stop for the whole board. Arrow keys move between keys, Home and End jump to row ends, Enter or Space selects, Shift adds. Dialogs are native &lt;dialog&gt; elements with focus return and Escape handling even where browsers skip the cancel event.</p></li>
-        <li class="topic"><h3 class="topic__title">Layouts that share ids</h3><p>ISO boards are derived from their ANSI counterparts by a function, not copied. HHKB, 96% and Planck are hand-built. A test validates every layout for overlapping keys and consistent ids, so a JSON file made on one board opens on another.</p></li>
-      </ul>
+      <figure class="fig fig--full" id="fig5">
+        <div class="mat plates kp-layouts">
+          <a href="/assets/keypalette/09-layout-full-iso-1224.webp" aria-label="ISO layout, full-size screenshot" class="kp-zoom">
+            <img src="/assets/keypalette/09-layout-full-iso-612.webp"
+                 srcset="/assets/keypalette/09-layout-full-iso-612.webp 612w, /assets/keypalette/09-layout-full-iso-1224.webp 1224w"
+                 sizes="(max-width: 720px) calc(100vw - 40px), (max-width: 1128px) calc(50vw - 32px), 532px"
+                 width="612" height="382" loading="lazy" decoding="async"
+                 alt="Full-size ISO keyboard layout with a numpad, colored in the same design.">
+          </a>
+          <a href="/assets/keypalette/10-layout-planck-1224.webp" aria-label="Planck layout, full-size screenshot" class="kp-zoom">
+            <img src="/assets/keypalette/10-layout-planck-612.webp"
+                 srcset="/assets/keypalette/10-layout-planck-612.webp 612w, /assets/keypalette/10-layout-planck-1224.webp 1224w"
+                 sizes="(max-width: 720px) calc(100vw - 40px), (max-width: 1128px) calc(50vw - 32px), 532px"
+                 width="612" height="382" loading="lazy" decoding="async"
+                 alt="Compact Planck ortholinear keyboard with a grid of square keys in the same colors.">
+          </a>
+        </div>
+        <figcaption class="caption">
+          <span class="caption__label">Figure 8</span>
+          <span class="caption__text">The same design on full-size ISO and a 40% Planck. The Planck arranges its keys in a grid. The arrows keep their blue.</span>
+        </figcaption>
+      </figure>
 
-      <figure class="fig fig--full" id="fig8">
+      <p>The layouts give corresponding keys the same ID. Presets work by group, so the arrows can keep their accent even when they move. I derive ISO layouts from their ANSI counterparts and draw HHKB, 96% and Planck separately. Tests check all 13 for overlapping keys and inconsistent IDs.</p>
+      <p>I also wanted to send a design to someone who could edit it. A screenshot would lose the key IDs. I put the whole design in the link (Figure 9).</p>
+
+      <figure class="fig" id="fig6">
         <div class="mat">
-          <div class="card plate plate--roomy scroll-x" style="--min: 640px" tabindex="0" role="region" aria-label="Vector keyboard, scrolls sideways on small screens">
+          <div class="card plate kp-dialog kp-dialog--share">
+            <img src="/assets/keypalette/07-share-dialog-612.webp"
+                 srcset="/assets/keypalette/07-share-dialog-612.webp 612w, /assets/keypalette/07-share-dialog-1224.webp 1224w"
+                 sizes="(max-width: 640px) 175vw, 1224px"
+                 width="612" height="382" loading="lazy" decoding="async"
+                 alt="Share dialog with a copyable link and download buttons for PNG, SVG and JSON.">
+          </div>
+        </div>
+        <figcaption class="caption">
+          <span class="caption__label">Figure 9</span>
+          <span class="caption__text">A link opens an editable copy. You can also save an image as PNG or SVG, or download the design as JSON. <a href="/assets/keypalette/07-share-dialog-1224.webp">Full editor</a></span>
+        </figcaption>
+      </figure>
+
+      <p>The app compresses the design and stores it after the <code>#</code> in the URL. A tenkeyless board takes about 600 characters. That’s a long link, but neither person needs an account. The photo stays on the device. The app uses no backend, analytics or cookies.</p>
+      <p>The browser has five named save slots. Opening a link creates a new design. If all five slots are full, the new design replaces the current one and Undo brings it back. Storage belongs to the site’s domain, so the About dialog offers a backup you can take elsewhere.</p>
+      <p>That made error handling part of the design. If a saved field is invalid, I repair that field alone. If the app can’t read the data at all, it keeps a timestamped backup and offers a download on the error screen. That adds failure cases to test, but protects the work in all five slots.</p>
+
+      <h3 class="h3">Exporting the board you see</h3>
+      <p>My first PNG exporter took a screenshot of the page with <code>html2canvas</code>. The result looked soft. The board was already a vector drawing, so I could use it directly (Figure 10).</p>
+
+      <figure class="fig fig--wide" id="fig8">
+        <div class="mat">
+          <div class="card plate plate--roomy">
             <img src="/assets/keypalette/board-nord-flat.svg" width="1152" height="417" loading="lazy" decoding="async"
                  alt="Vector tenkeyless keyboard, 87 keys: pale grey alphas and numbers, blue-grey modifiers, function row, navigation cluster and arrows.">
           </div>
         </div>
         <figcaption class="caption">
-          <span class="caption__label">Figure 8</span>
-          <span class="caption__text">The board exactly as the app draws it: 87 keys, one inline SVG, exported with a transparent background and imported here as editable vectors.</span>
+          <span class="caption__label">Figure 10</span>
+          <span class="caption__text">All 87 keys of the tenkeyless board in one SVG. The background is transparent and the keys remain editable as vectors. <a href="/assets/keypalette/board-nord-flat.svg">View the SVG</a></span>
         </figcaption>
       </figure>
+
+      <p>For a PNG, I render the SVG at twice its size and draw the color legend on a canvas. I had to write and test that legend layout myself. Removing the screenshot library brought the production bundle from <strong>473 KB to 300 KB</strong>.</p>
     </section>
 
-    <!-- ===== 08 Outcomes ===== -->
-    <section class="sec" id="s08" aria-labelledby="s08-title">
-      <h2 class="h2" id="s08-title">Live, tested, and still a side project</h2>
-      <p class="sec__tag slashes"><span>08</span> <span><span class="sl" aria-hidden="true"></span>Outcomes</span></p>
-
-      <h3 class="h3">Where it stands</h3>
-      <ul class="bullets" role="list">
-        <li>Public at <a class="inline-link" href="https://friedfishzyr.github.io/KeyPalette/">friedfishzyr.github.io/KeyPalette</a> since 24 October 2026</li>
-        <li>Every push to main runs lint, 46 tests and the build before deploying</li>
-        <li>300 KB production bundle, three runtime dependencies, MIT license</li>
-        <li>Works offline after first load; nothing is sent anywhere, ever</li>
-      </ul>
-
-      <h3 class="h3">What is next</h3>
-      <ul class="bullets" role="list">
-        <li>KLE import for arbitrary boards and rotated layouts such as Alice</li>
-        <li>Per-key and per-zone legend colors for double-shot simulation</li>
-        <li>A community gallery and vendor color matching, both of which need a backend</li>
-        <li>Analytics, deliberately left out of the launch</li>
-      </ul>
-
-      <figure class="callout callout--quote">
-        <blockquote><p class="callout__text">“The keyboard is the hero. Everything else steps back.”</p></blockquote>
-        <figcaption class="note">From the original proposal, April 2026. Still the only line in it that never changed.</figcaption>
-      </figure>
+    <!-- ===== 04 Releases and next steps ===== -->
+    <section class="sec" id="s04" aria-labelledby="s04-title">
+      <h2 class="h2" id="s04-title">What shipped, and what remains?</h2>
+      <p>I wanted someone to be able to finish a design with the first release. The later releases added ways to find colors, compare them and take the result elsewhere without changing how the app stores a board.</p>
+      <ol class="numbered" role="list">
+        <li><strong>April 2026, version 1.</strong> Pick a layout, paint keys or groups, set the case color and finish, then save locally. The workspace supported light and dark modes.</li>
+        <li><strong>May, version 2.</strong> I added photo palettes, eight presets, a color history, click-to-copy hex values, PNG with a legend and editable JSON import and export.</li>
+        <li><strong>June, version 3.</strong> I added the outline, comparison mode, keycap profiles, automatic lettering contrast and a board that scales to fit. The preset library grew to 16.</li>
+        <li><strong>September and October, version 3.1.</strong> I added ISO, HHKB, 96% and Planck layouts, share links, undo and redo, SVG export, keyboard navigation, safer storage and the phone editor. I set up continuous integration and launched on GitHub Pages on October 24.</li>
+      </ol>
+      <p id="s08"><span id="s08-title">Every push to the main branch runs lint, 46 automated tests and a production build before deployment.</span> The app has three runtime dependencies, works offline after the first load and is available under the MIT license. I left analytics out of the launch, so I can report what the software checks, but I don’t know how many buyers used it to choose a set.</p>
+      <p>I’d like to import custom boards from Keyboard Layout Editor, including rotated layouts like Alice, and let people set legend colors per key or group to preview double-shot caps. A community gallery and vendor color matching would mean revisiting the choice to keep everything local.</p>
+      <p>One line from my April proposal still guides those decisions. <strong>“The keyboard is the hero. Everything else steps back.”</strong></p>
     </section>
 
-    <!-- ===== Links ===== -->
+    <!-- ===== Sources and links ===== -->
     <aside class="sources" aria-labelledby="sources-label">
       <h2 class="small-label" id="sources-label">Links</h2>
       <ul role="list">
-        <li>The app: <a class="inline-link" href="https://friedfishzyr.github.io/KeyPalette/">friedfishzyr.github.io/KeyPalette</a></li>
-        <li>The code: <a class="inline-link" href="https://github.com/FriedFishZYr/KeyPalette">github.com/FriedFishZYr/KeyPalette</a></li>
+        <li><a class="inline-link" href="https://friedfishzyr.github.io/KeyPalette/">Open KeyPalette →</a></li>
+        <li><a class="inline-link" href="https://github.com/FriedFishZYr/KeyPalette">Source on GitHub →</a></li>
       </ul>
     </aside>
     <!-- ===== Next piece =====

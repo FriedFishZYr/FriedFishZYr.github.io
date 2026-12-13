@@ -1,33 +1,7 @@
-/* ==========================================================================
-   mufin.css — MuFIN Pathway Analysis only (work/mufin/).
-   The page shell is in article.css and the modules it shares with the
-   other case studies (stat row, topic grids, steps, rows, callouts,
-   figure cards) are in case-study.css. Both are linked first.
-
-   This file adds what only this page has: Figure 1, the team-versus-me
-   process figure, the two study conditions, the pathway legend, the case
-   review and the concept sketches.
-   ========================================================================== */
-
+/* MuFIN pathway analysis. The article layout comes from article.css. */
 :root {
   --slate: #46515c;
-  --team: #9ea3a9;
-  /* The red the charts use for the 32 mismatch cases. Only for labels
-     that point at that red inside a chart. */
   --hi: #c41230;
-}
-
-
-.gallery {
-  font-family: var(--sans);
-}
-
-.accent {
-  color: var(--accent);
-}
-
-.note {
-  max-width: 78ch;
 }
 
 /* The branch from the cover, sized to the observed counts. The labels
@@ -97,133 +71,360 @@
   }
 }
 
-/* ---------- Figure 1: the feedback and the headline numbers ---------- */
-
-.lede-fig {
-  display: flex;
-  gap: 16px;
-  align-items: stretch;
-}
-
-.lede-fig__ui {
-  flex: 1 1 0;
-  min-width: 0;
-  align-content: center;
-}
-
-.pull {
-  flex: 0 0 300px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 18px;
-  padding: 24px;
-}
-
-.pull__numbers {
-  display: flex;
-  gap: 16px;
-}
-
-.pull__col {
-  flex: 1 1 0;
-  min-width: 0;
+/* Split the two panels of the manuscript illustration for small screens. */
+.feedback-example {
   display: grid;
-  row-gap: 8px;
+  gap: 16px;
+  grid-template-columns: minmax(0, 1fr);
 }
 
-/* Two answer groups, with equal emphasis. */
-.pull__col + .pull__col {
-  border-left: 1px solid var(--rule);
-  padding-left: 16px;
+.feedback-example > div {
+  overflow: hidden;
 }
 
-.pull__num {
-  font-weight: 600;
-  font-size: 46px;
-  line-height: 1;
-  letter-spacing: -0.03em;
+.feedback-example > div + div {
+  display: none;
+}
+
+.feedback-example img {
+  width: 100%;
+}
+
+@container (max-width: 680px) {
+  .feedback-example > div + div {
+    display: block;
+  }
+
+  .feedback-example img {
+    width: 200%;
+    max-width: none;
+  }
+
+  .feedback-example > div + div img {
+    margin-left: -100%;
+  }
+}
+
+.estimate__note {
+  font: 14px/1.55 var(--sans);
+  color: var(--secondary);
+}
+
+.estimate__note {
+  margin-top: 4px;
+}
+
+.estimate {
+  --label: 112px;
+  --result: 132px;
+  --gap: 24px;
+  margin-top: 24px;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
   color: var(--ink);
+}
+
+.estimate li {
+  display: grid;
+  grid-template-columns: var(--label) minmax(0, 1fr) var(--result);
+  column-gap: var(--gap);
+  align-items: center;
+  line-height: 1.4;
+}
+
+.estimate__line {
+  position: relative;
+  height: 54px;
+  background: linear-gradient(to right, var(--group-stroke) 1px, transparent 1px) 0 0 / 50% 100%;
+  border-right: 1px solid var(--group-stroke);
+}
+
+.estimate__line::before,
+.estimate__line::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  background: var(--teal);
+}
+
+.estimate__line::before {
+  left: var(--low);
+  width: calc(var(--high) - var(--low));
+  height: 3px;
+  transform: translateY(-50%);
+}
+
+.estimate__line::after {
+  left: var(--value);
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.estimate__value {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.estimate__value span {
+  font-size: 13px;
+  color: var(--secondary);
+  white-space: nowrap;
+}
+
+.estimate__axis {
+  display: grid;
+  grid-template-columns: 0 1fr 0;
+  justify-items: center;
+  margin: 8px calc(var(--result) + var(--gap)) 0 calc(var(--label) + var(--gap));
+  color: var(--secondary);
+  font: 12px/1.4 var(--mono);
+}
+
+@media (max-width: 640px) {
+  .estimate {
+    --label: 84px;
+    --result: 58px;
+    --gap: 14px;
+    font-size: 13px;
+  }
+
+  .estimate__value {
+    display: grid;
+    justify-content: end;
+    text-align: right;
+  }
+
+  .estimate__value span {
+    font-size: 12px;
+  }
+
+  .estimate__axis {
+    font-size: 11px;
+  }
+}
+
+.example-links {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 16px;
+}
+
+/* The same interval scale reads across all eight model specifications. */
+.checks {
+  --label: 232px;
+  --result: 128px;
+  font-size: 14px;
+}
+
+.checks__name span {
+  font-size: 13px;
+  color: var(--secondary);
+}
+
+.checks .estimate__line::before,
+.checks .estimate__line::after {
+  background: var(--slate);
+}
+
+.checks li:first-child .estimate__line::before,
+.checks li:first-child .estimate__line::after {
+  background: var(--hi);
+}
+
+.sample {
+  display: grid;
+  gap: 14px;
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+.sample li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 240px;
+  gap: 8px 24px;
+  align-items: center;
+}
+
+.sample small {
+  display: block;
+  color: var(--secondary);
+  font-size: 13px;
+}
+
+.sample__bar {
+  width: calc(100% * var(--count) / 510);
+  padding: 8px 12px;
+  background: var(--slate);
+  color: white;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 
-.pull__note {
-  font-size: 14px;
-  line-height: 1.45;
-  color: var(--secondary);
+.sample li:last-child .sample__bar {
+  background: var(--dg-text);
 }
 
-.pull__sub {
-  font-size: 14px;
-  line-height: 1.4;
-  color: var(--muted);
+/* On phones, keep the labels in view alongside the values. */
+.condition__short,
+.session__parts,
+.pathways__title,
+.outcomes__counts,
+.errors__paths {
+  display: none;
 }
 
-.prob {
-  display: grid;
-  row-gap: 8px;
-  align-content: start;
+@media (max-width: 856px) {
+  .outcomes .scroll-x,
+  .pathways .scroll-x,
+  .session .scroll-x {
+    display: none;
+  }
+
+  .session__parts,
+  .pathways__title,
+  .outcomes__counts {
+    display: block;
+  }
+
+  .session__parts li {
+    display: flex;
+    gap: 12px;
+    justify-content: space-between;
+    font-size: 14px;
+    line-height: 1.4;
+    padding-block: 9px;
+    border-top: 1px solid var(--rule);
+  }
+
+  .session__parts li span:last-child {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    color: var(--secondary);
+  }
+
+  .pathways .path-legend {
+    display: grid;
+    gap: 10px;
+    font-size: 14px;
+  }
+
+  .pathways .path-legend b {
+    width: 20px;
+    flex: none;
+  }
+
+  .outcomes table {
+    width: 100%;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    font-size: clamp(12px, 3.6vw, 15px);
+    line-height: 1.45;
+  }
+
+  .outcomes caption {
+    padding-block: 4px 16px;
+    text-align: left;
+  }
+
+  .outcomes :is(th, td) {
+    padding: 10px 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .outcomes th:first-child {
+    text-align: left;
+  }
+
+  .outcomes th {
+    font-weight: 500;
+  }
+
+  .outcomes__exceptions {
+    font-weight: 600;
+    color: var(--hi);
+  }
+
+  .checks {
+    --label: 0px;
+    --gap: 16px;
+    --result: 128px;
+    font-size: 14px;
+  }
+
+  .checks li {
+    grid-template-columns: minmax(0, 1fr) var(--result);
+    padding-block: 8px;
+    border-top: 1px solid var(--rule);
+  }
+
+  .checks__name {
+    grid-column: 1 / -1;
+    margin-bottom: 4px;
+  }
+
+  .checks .estimate__line {
+    height: 36px;
+    margin-left: var(--gap);
+  }
 }
 
-.prob__num {
-  font-weight: 600;
-  font-size: 40px;
-  line-height: 1;
-  letter-spacing: -0.025em;
-  color: var(--ink);
+@media (max-width: 680px) {
+  .condition__flow .scroll-x,
+  .errors .scroll-x {
+    display: none;
+  }
+
+  .condition__flow .condition__short {
+    display: block;
+    padding-block: 12px;
+    border-block: 1px solid var(--rule);
+    color: var(--ink);
+  }
+
+  .errors__paths {
+    display: grid;
+    font-size: 15px;
+    line-height: 1.55;
+  }
+
+  .errors__paths p + p {
+    padding-top: 12px;
+    border-top: 1px solid var(--rule);
+  }
+
+  .sample li {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: start;
+  }
+
+  .sample small {
+    display: inline;
+    margin-left: 4px;
+  }
+
+  .sample__bar {
+    padding-block: 5px;
+  }
+
+  .checks {
+    --result: 70px;
+    --gap: 12px;
+  }
+
+  .checks .estimate__value {
+    display: grid;
+    justify-content: end;
+    text-align: right;
+  }
 }
 
-.prob__text {
-  font-size: 14px;
-  line-height: 1.5;
-  color: var(--secondary);
-}
-
-/* Figure 2: grey for the team's step, ink for mine. */
-.steps--process .step {
-  border-top-color: var(--accent);
-}
-
-.steps--process .step__num {
-  color: var(--accent);
-}
-
-.steps--process .step--team {
-  border-top-color: var(--team);
-}
-
-.steps--process .step--team .step__num {
-  color: var(--muted);
-}
-
-.legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 24px;
-  padding-top: 24px;
-  font-size: 12px;
-  line-height: normal;
-  color: var(--secondary);
-}
-
-.legend li {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.legend li::before {
-  content: "";
-  width: 20px;
-  height: 3px;
-  background: var(--accent);
-}
-
-.legend .is-team::before {
-  background: var(--team);
-}
-
-/* ---------- 01 The two conditions ---------- */
+/* The original study and the follow-up analysis. */
 
 .condition {
   display: flex;
@@ -272,7 +473,7 @@
   color: var(--secondary);
 }
 
-/* ---------- 02 Path legend under the pathways diagram ---------- */
+/* Pathway legend. */
 
 .path-legend {
   display: flex;
@@ -310,15 +511,7 @@
   color: var(--muted);
 }
 
-/* ---------- 04 Adjusted probabilities ---------- */
-
-.probs {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px 32px;
-}
-
-/* ---------- 05 Case review ---------- */
+/* Case review. */
 
 .cases__strip {
   width: 100%;
@@ -404,7 +597,7 @@
   color: var(--slate);
 }
 
-/* ---------- 06 Concept sketches ---------- */
+/* Concept sketches. */
 
 .concept {
   display: flex;
@@ -509,7 +702,7 @@
   align-self: center;
 }
 
-/* ---------- 07 Next study ---------- */
+/* Next study. */
 
 .arms {
   display: grid;
@@ -545,7 +738,7 @@
   color: var(--secondary);
 }
 
-/* ---------- 08 What I delivered ---------- */
+/* Supporting documents. */
 
 .gallery {
   display: grid;
@@ -574,7 +767,7 @@
   color: var(--ink);
 }
 
-.artifact p {
+.artifact p:last-child {
   font-size: 14px;
   line-height: 1.5;
   color: var(--secondary);
@@ -584,28 +777,12 @@
    Responsive
    ========================================================================== */
 
-/* Figure 1 sits between the two rails, so it stacks by its own width,
-   not the window's. */
-@container (max-width: 699px) {
-  .lede-fig {
-    flex-direction: column;
-  }
-
-  .lede-fig__ui,
-  .pull {
-    flex: none;
-  }
-}
-
 @media (max-width: 900px) {
-  .lede-fig,
   .concept {
     flex-direction: column;
   }
 
   /* Stacked, so nothing may shrink to zero height. */
-  .lede-fig__ui,
-  .pull,
   .concept__text,
   .mock,
   .concept__flow {
@@ -657,19 +834,23 @@
   .concept {
     padding: 18px;
   }
-
-  .prob__num {
-    font-size: 34px;
-  }
 }
 
 @media (max-width: 480px) {
-  .probs,
   .case-steps {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .pull__num {
-    font-size: 40px;
+  .case {
+    grid-template-columns: 18px 26px minmax(0, 1fr);
+    column-gap: 10px;
+  }
+
+  .case__text {
+    padding-top: 5px;
+  }
+
+  .gallery {
+    gap: 20px 12px;
   }
 }
