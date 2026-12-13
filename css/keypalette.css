@@ -1,0 +1,157 @@
+/* KeyPalette opening figure. The rest of the case study uses article.css. */
+.kp-inline .lead {
+  gap: 24px;
+}
+
+.kp-inline .lead__head {
+  gap: 12px;
+}
+
+.kp-intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.kp-intro .lead__deck {
+  margin: 0;
+  line-height: 1.4;
+}
+
+.kp-intro .text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  white-space: nowrap;
+}
+
+.kp-inline .lead__fig {
+  padding-bottom: 0;
+}
+
+.kp-film {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  isolation: isolate;
+  background: #100f23;
+  border-radius: 10px;
+  box-shadow: 0 0 0 1px #0b0f1c0e;
+}
+
+.kp-film video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.kp-film button:not([hidden]) {
+  position: absolute;
+  bottom: 1.9%;
+  display: grid;
+  place-items: center;
+  width: clamp(28px, 6cqi, 42px);
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(11 12 22 / 81%);
+  color: white;
+  box-shadow: 0 0 0 1px #ffffff38;
+  backdrop-filter: blur(10px);
+  cursor: pointer;
+}
+
+.kp-film button::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+}
+
+.kp-film button:hover {
+  background: #202030;
+}
+
+.kp-film button:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 1px;
+}
+
+.kp-film button svg {
+  width: 48%;
+  height: 48%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.kp-play {
+  left: 1.5%;
+}
+
+.kp-sound {
+  right: 1.5%;
+}
+
+.kp-cap {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.kp-cap .caption__label {
+  width: auto;
+}
+
+.kp-cap time {
+  margin-left: auto;
+  font: 12px var(--mono);
+  color: var(--secondary);
+  white-space: nowrap;
+}
+
+.kp-notes {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+  padding-bottom: 4px;
+}
+
+.kp-notes .lead__links {
+  margin-block: -4px;
+}
+
+/* Reserve room for the header and introduction on short laptop screens. */
+@media (min-width: 961px) and (max-height: 830px) {
+  .article.kp-inline { padding-top: 22px; }
+  .kp-inline .lead__head { gap: 6px; }
+  .kp-inline .lead {
+    width: clamp(680px, (100vh - 262px) * 16 / 9, 100%);
+    justify-self: center;
+    gap: 16px;
+  }
+}
+
+@media (max-width: 900px) {
+  .kp-cap time { display: none; }
+}
+
+@media (max-width: 720px) {
+  .article.kp-inline { padding-top: 26px; }
+  .kp-inline .lead { gap: 16px; }
+  .kp-intro { display: grid; gap: 4px; }
+  .kp-intro .text-link { justify-self: start; }
+  .kp-inline .lead__fig { row-gap: 9px; }
+  .kp-cap { font-size: 13px; gap: 9px; }
+  .kp-cap .caption__label { font-size: 11px; }
+}
+
+@media (max-width: 431px) {
+  .kp-cap .caption__text { line-height: 1.45; }
+}
