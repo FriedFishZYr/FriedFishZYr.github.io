@@ -458,14 +458,6 @@ body {
   text-decoration-color: currentColor;
 }
 
-/* The closing line: what I'm looking for. */
-.about__body .about__open {
-  margin-top: 24px;
-  font: 500 16px/1.5 var(--sans);
-  color: var(--ink);
-  text-wrap: balance;
-}
-
 /* ---------- Cover motion ----------
    Each cover is a still diagram of what its piece is about; pointing at
    the card (or tabbing to its title) plays it. js/home.js draws the cover

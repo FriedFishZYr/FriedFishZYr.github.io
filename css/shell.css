@@ -542,9 +542,7 @@
 
 .ftr__base {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 12px 24px;
+  justify-content: flex-end;
   margin-top: 56px;
   padding-top: 24px;
   border-top: 1px solid var(--dark-rule);
