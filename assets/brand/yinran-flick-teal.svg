@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" shape-rendering="crispEdges">
+  <title>Flick</title>
+  <desc>A little teal comet with cream eyes and a coral spark above one hand.</desc>
+  <path id="flick" fill="#086d61" d="M11 2H21V5H25V9H15V16H28V19H32V22H35V39H32V43H28V46H24V43H17V45H10V41H14V38H8V34H11V29H8V26H4V23H1V12H4V9H8V5H11Z"/>
+  <path id="eyes" fill="#f6f0e3" d="M18 26h3v3h-3ZM28 26h3v3h-3Z"/>
+  <!-- Overlap the body by one pixel so that the arm stays attached as it lifts. -->
+  <path id="hand" fill="#086d61" d="M34 32H38V29H42V33H39V36H34Z"/>
+  <path id="spark" fill="#e15836" d="M41 18h3v3h3v3h-3v3h-3v-3h-3v-3h3Z"/>
+</svg>

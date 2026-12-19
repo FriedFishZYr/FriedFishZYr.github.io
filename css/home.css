@@ -25,12 +25,11 @@ body {
 
 /* ---------- Statement ---------- */
 
-/* Left-aligned and large. The first screen ends inside the work grid, with
-   the first two titles showing, so the three marked words visibly act on
-   something. */
+/* Centre the introduction above the two columns of work. */
 .hero {
   container-type: inline-size;
   padding-block: 18px 22px;
+  text-align: center;
 }
 
 .statement {
@@ -41,25 +40,9 @@ body {
   letter-spacing: -0.037em;
 }
 
-/* The two thoughts break at the comma. Balance each one separately so
-   the three verbs stay with their phrases on a phone. */
 .statement__line {
   display: block;
   text-wrap: balance;
-}
-
-/* The translation of the motto, set like a gloss in the margin of a page:
-   small mono, hung from the top of the capitals. Not a label, so lower
-   case. */
-.statement__gloss {
-  display: inline-block;
-  vertical-align: text-top;
-  margin-left: 0.4em;
-  padding-top: 0.32em;
-  font: 400 max(12px, 0.22em)/1 var(--mono);
-  letter-spacing: 0;
-  color: var(--muted);
-  white-space: nowrap;
 }
 
 /* Keep the same typesetting before and after home.js adds the buttons. */
@@ -190,12 +173,29 @@ body {
   opacity: 0.6;
 }
 
-/* The line under the statement (a .slashes line, shell.css). */
+/* TRIAL 1. One sentence under the motto that says what the work is
+   about, in the reading serif of the captions. */
+.hero__lede {
+  max-width: 34em;
+  margin-top: 20px;
+  margin-inline: auto;
+  font-family: var(--serif);
+  font-size: clamp(18px, 1.6vw, 21px);
+  line-height: 1.45;
+  color: var(--body);
+  text-wrap: balance;
+}
+
+.hero__lede + .hero__by {
+  margin-top: 8px;
+}
+
 .hero__by {
   margin-top: 22px;
   font-size: 16px;
   line-height: 1.65;
   color: var(--secondary);
+  text-wrap: balance;
 }
 
 /* ---------- Work ---------- */
@@ -351,9 +351,16 @@ body {
   color: var(--muted);
 }
 
-.piece__meta > span:first-child {
+/* TRIAL 2. The piece's number comes first, as in a case study's section
+   tags ("01 / The team study"); the project keeps its ink. */
+.piece__meta > span:first-child,
+.piece__meta > .piece__no + span {
   font-weight: 500;
   color: var(--ink);
+}
+
+.piece__no {
+  font-variant-numeric: tabular-nums;
 }
 
 .piece__img {

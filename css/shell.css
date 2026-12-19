@@ -4,8 +4,8 @@
    Home, the 404 page and the four pieces under work/ all use them, so the
    site reads as one place. js/shell.js adds the behaviour.
 
-   The interface is ink and grey. Colour comes from the covers on Home and
-   from the figures in the pieces.
+   Flick shares the home page verbs' teal and coral. The rest of the
+   header is ink and grey on white.
    ========================================================================== */
 
 :root {
@@ -37,8 +37,7 @@
 
   /* Motion. Colour changes use the browser's plain "ease". Things that
      appear, or answer a press, use --ease-out: a quick start and a soft
-     stop. Things that travel across the screen (the bar tightening,
-     the mark being drawn, the cover drawings) use --ease-move. */
+     stop. The bar tightening and cover drawings use --ease-move. */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-move: cubic-bezier(0.5, 0, 0.2, 1);
   --t-fast: 0.15s; /* hover colours, a press */
@@ -47,9 +46,8 @@
 }
 
 /* ---------- Header ----------
-   The mark and name at the left, plain links at the right. Once the page
-   scrolls, the bar tightens, a hairline appears under it and the name
-   folds into the mark (js/shell.js). The bar stays white.
+   Flick and the name link home on the left, with plain links on the right.
+   On scroll the white bar tightens and gains a hairline (js/shell.js).
 
    --hdr-h      bar height at the top of the page
    --hdr-h-on   bar height once scrolled
@@ -100,25 +98,19 @@
   box-shadow: 0 1px 0 var(--rule);
 }
 
-/* Brand: the YZ mark, then the name.
-   The mark is one pen line: the Y's stem rises, its right arm runs into
-   the Z's top bar, then come the Z's diagonal and base; the Y's left arm
-   is the only lift of the pen. The Y's arm and the Z's diagonal lean 42°,
-   the angle of the slash used across the site. It is drawn 26 x 14 with a
-   stroke of about 1.6px, the stem weight of Geist 500 at 17px, and sits
-   on the name's baseline. The SVG's own box trims the stroke ends flat.
-   The 13.5px padding makes the link a 44px-tall target. */
+/* The first column of the 48px sprite is transparent. Align the first
+   visible pixel with the content and keep the full link still on hover. */
 .brand {
   display: inline-flex;
-  align-items: baseline;
+  align-items: center;
   gap: 11px;
   flex: none;
-  padding-block: 13.5px;
-  color: inherit;
-  font-family: var(--sans);
-  font-weight: 500;
-  font-size: 17px;
-  line-height: 17px;
+  margin-inline-start: -1px;
+  border-radius: var(--r-s);
+}
+
+.brand__name {
+  font: 500 17px/1.2 var(--sans);
   letter-spacing: -0.01em;
   white-space: nowrap;
 }
@@ -127,74 +119,77 @@
   opacity: 0.6;
 }
 
-.brand__mark {
-  flex: none;
-  width: 26px;
-  height: 14px;
+.brand svg {
+  pointer-events: none;
 }
 
-.brand__mark path {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2.2;
-  stroke-linejoin: miter;
-  stroke-miterlimit: 8;
-}
+/* One clock for all three parts. Each 1% is a 72ms sprite frame.
+   Flick looks over, tosses the spark, catches it and rests between turns. */
+@media (prefers-reduced-motion: no-preference) {
+  .brand {
+    --flick-loop: 7.2s step-end infinite;
+  }
 
-/* Scrolled: the name folds back into the mark, right to left, and comes
-   back a little slower than it went. The link keeps its label
-   (aria-label), so nothing changes for a screen reader. */
-.brand__name {
-  display: inline-block;
-  clip-path: inset(0 0 0 0);
-  transition: clip-path 0.36s var(--ease-out), opacity var(--t-shell) ease 0.05s;
-}
+  .brand__eyes {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: flick-look var(--flick-loop);
+  }
 
-.hdr.is-scrolled .brand__name {
-  clip-path: inset(0 100% 0 0);
-  opacity: 0;
-  transition: clip-path var(--t-ui) var(--ease-out), opacity var(--t-fast) ease;
-}
+  .brand__hand {
+    animation: flick-hand var(--flick-loop);
+  }
 
-/* Once a visit, the mark is plotted in pen order and the name fades in
-   after it. The plot class is set on <html> in each page's <head>
-   (once per session, never under reduced motion) and taken off by
-   js/shell.js when the drawing ends. */
-.plot .brand__stroke {
-  stroke-dasharray: 1;
-  animation: brand-plot 0.62s var(--ease-move) 0.15s both;
-}
+  .brand__spark {
+    animation: flick-toss var(--flick-loop);
+  }
 
-.plot .brand__tick {
-  stroke-dasharray: 1;
-  animation: brand-plot 0.16s var(--ease-out) 0.8s both;
-}
-
-.plot .brand__name {
-  animation: brand-fade 0.32s ease 0.6s both;
-}
-
-/* Pointing at the brand re-marks the Y's left arm, like a tick on a page. */
-@media (hover: hover) and (pointer: fine) {
-  .brand:hover .brand__tick {
-    stroke-dasharray: 1;
-    animation: brand-plot 0.22s var(--ease-out) both;
+  /* Return to the original pose while reading or using the mobile menu. */
+  .hdr:is(.is-scrolled, .is-open) .brand use {
+    animation: none;
   }
 }
 
-@keyframes brand-plot {
-  from {
-    stroke-dashoffset: 1;
-  }
-  to {
-    stroke-dashoffset: 0;
+@keyframes flick-look {
+  11%, 21% { transform: translateX(1px); }
+  15% { transform: translate(1px, -2px); }
+  24%, 68% { transform: scaleY(0.3333); }
+  25.5%, 69.5% { transform: none; }
+}
+
+@keyframes flick-hand {
+  13%, 23% { transform: translateY(1px); }
+  14% { transform: translateY(-2px); }
+  15% { transform: translateY(-1px); }
+  16%, 24% { transform: none; }
+}
+
+@keyframes flick-toss {
+  12% { transform: translate(-1px, 1px); }
+  13%, 23% { transform: translate(-2px, 3px); }
+  14%, 22% { transform: translate(-2px, 0); }
+  15%, 21% { transform: translate(-1px, -4px); }
+  16%, 20% { transform: translateY(-7px); }
+  17%, 19% { transform: translateY(-9px); }
+  18% { transform: translateY(-10px); }
+  24% { transform: translate(-1px, 1px); }
+  25% { transform: translateY(-1px); }
+  26% { transform: none; }
+}
+
+/* Hop the whole sprite without moving the link or interrupting a toss. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .brand:hover svg {
+    animation: flick-hop 280ms step-end;
   }
 }
 
-@keyframes brand-fade {
-  from {
-    opacity: 0;
-  }
+@keyframes flick-hop {
+  0%  { transform: translateY(1px); }
+  20% { transform: translateY(-2px); }
+  40% { transform: translateY(-4px); }
+  60% { transform: translateY(-3px); }
+  80% { transform: translateY(-1px); }
 }
 
 /* Links: plain text on the right. */
@@ -565,7 +560,7 @@
     overflow: hidden;
   }
 
-  /* No JavaScript: the links wrap under the name. */
+  /* Without JavaScript, the links wrap under Flick. */
   .hdr__bar {
     flex-wrap: wrap;
     row-gap: 0;

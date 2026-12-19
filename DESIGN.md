@@ -71,11 +71,6 @@ typography:
     fontSize: "12px"
     fontWeight: 500
     letterSpacing: "0.08em"
-  name:
-    fontFamily: "Geist, system-ui, sans-serif"
-    fontSize: "17px"
-    fontWeight: 500
-    letterSpacing: "-0.01em"
   numerals-404:
     fontFamily: "Archivo, Geist, sans-serif"
     fontWeight: 600
@@ -123,19 +118,20 @@ or data figure between them was tried and removed (see Decisions).
 - Keep the interface in ink and grey on white paper. The three verbs on
   Home pick up the first cover's teal and coral. Reserve the coral point
   for interaction and keep the selected verb and its trace teal.
-- Elsewhere, colour belongs to the covers and article figures.
+- Flick borrows the same teal and coral in the header, with cream eyes.
+  Elsewhere, colour belongs to the covers and article figures.
 - `quiet` meets 3:1 on white and is for marks and separators, not running
   text. `muted` and darker meet 4.5:1 and are for text.
 
 ## Typography
 
-- Geist for the interface, headings and the name in the header, Geist
-  Mono for labels and counts, Source Serif 4 for personal captions,
-  introductions and reading text. Archivo (expanded) survives only in the "404" numerals and is
-  loaded on that page alone.
-- Set the statement in Geist 500 with the three verbs in Source Serif 4
-  italic. Break at the comma and balance each thought independently on
-  phones. Leave room below the y and g for the drawings.
+- Use Geist for the interface and headings, Geist Mono for labels and
+  counts, and Source Serif 4 for personal captions, introductions and
+  reading text. Only the 404 page loads Archivo for its numerals.
+- The statement is the three verbs alone, in Source Serif 4 italic at
+  1.12 times the statement size, separated by commas in Geist 500. Leave
+  room below the y and g for the drawings. One sentence in Source Serif 4
+  follows it.
 - Small labels in mono capitals are kept for things that are labels in a
   paper too: figure numbers, counts, section tags.
 
@@ -158,7 +154,8 @@ or data figure between them was tried and removed (see Decisions).
   actual interface first for each product. Follow the visual with
   expandable contents and details, including the research question
   for studies. Keep the full set of keywords on Home.
-- Everything is left-aligned to the same two edges.
+- Centre the three verbs, introductory sentence and degree line above
+  the work. Keep the project grid and About aligned to the column edges.
 
 ## Shapes
 
@@ -170,13 +167,14 @@ or data figure between them was tried and removed (see Decisions).
 
 ## Components
 
-- **Header and mark.** The YZ mark, drawn as one pen line (the Y's stem
-  rises into its right arm, which runs into the Z; the Y's left arm is
-  the one lift of the pen), then "Yinran Zhu" in Geist 500. The links sit
-  at the right. On scroll the bar stays white, tightens from 88 to 64px,
-  gains a hairline, and the name folds back into the mark. Once a visit
-  the mark plots itself in pen order; pointing at it re-marks the Y's
-  left arm. The favicon and touch icon are the same mark on ink.
+- **Header and mark.** Flick and “Yinran Zhu” share one home link on the
+  left. Keep the 48px sprite beside the name, set in Geist 500 at 17px.
+  Both stay visible as the header tightens. Flick blinks and
+  tosses a coral spark at the top of the page. Scrolling down or opening
+  the mobile menu stops the idle loop. Flick hops once on hover. Reduced
+  motion keeps the pose still. The links sit at the right. On desktop Home
+  the white bar tightens from 88 to 64px on scroll and gains a hairline.
+  The favicon and touch icon keep the YZ mark.
 - **Statement filter.** The point follows the arc under *study*, bends the
   curve under *design* and settles on each step under *build*. Hover and
   keyboard focus keep the work at full contrast. Activate a verb to filter
@@ -187,7 +185,7 @@ or data figure between them was tried and removed (see Decisions).
   dot per case. The article gives the measured proportions.
 - **Motion.** Use the shared timings in `shell.css` for the interface.
   Allow up to 0.8s for a drawing to show a change. Retain the original
-  still illustrations on touchscreens and with reduced motion.
+  still covers on touchscreens and with reduced motion.
 
 ## Do's and Don'ts
 
@@ -202,7 +200,7 @@ Do:
 
 Don't:
 
-- Extend the verb colours to the rest of the interface or add gradients,
+- Extend the verb colours beyond Flick and the verbs or add gradients,
   card shadows or decoration for its own sake. In the owner's words,
   "Avoid introducing novelty without purpose."
 - Copy a reference's marks or layout. Extract the principle.
@@ -217,6 +215,19 @@ Don't:
 A record of what the owner has decided, newest first. Quotes are the
 owner's; anything marked "reading" is the designer's interpretation.
 
+- **19 December 2026.** The owner chose teal and coral for low-fi Flick
+  and asked to animate the earlier pose with the wide curl and level eyes.
+- **19 December 2026.** The owner chose Flick for the header in place of
+  the YZ monogram and name. The cyan curl and diamond spark come from
+  the personal logo. The home link keeps the name for screen readers.
+- **19 December 2026, later.** The owner dropped the motto the same day
+  ("replace the motto and just keep study, design, build") and asked for
+  the line underneath to be "more generic on the 3 key words". The
+  statement is now the three verbs alone, with one serif sentence below:
+  "I study how people learn, design what could help them, and build it to
+  find out." The meta descriptions use the same sentence. Numbered pieces
+  and titles written as findings remain on trial. The owner removed the
+  small cover above each article title.
 - **19 December 2026.** The statement became a two-line header: "Sapere
   aude" (Latin, marked lang="la") with "dare to know" as a small mono gloss,
   then "study, design, build" carrying the three verbs and their marks.

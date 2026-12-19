@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Yinran Zhu — Portfolio</title>
-  <meta name="description" content="I study what learners do with AI feedback, then design and build what they need next. Explore my work with Carnegie Mellon’s MuFIN group, KeyPalette and MeArm.">
+  <meta name="description" content="I study how people learn, design what could help them, and build it to find out. Explore my work with Carnegie Mellon’s MuFIN group, KeyPalette and MeArm.">
   <link rel="canonical" href="https://friedfishzyr.github.io/">
 
   <!-- Link previews (Slack, LinkedIn, iMessage…) -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Yinran Zhu">
   <meta property="og:title" content="Yinran Zhu — Portfolio">
-  <meta property="og:description" content="I study what learners do with AI feedback, then design and build what they need next.">
+  <meta property="og:description" content="I study how people learn, design what could help them, and build it to find out.">
   <meta property="og:url" content="https://friedfishzyr.github.io/">
   <meta property="og:image" content="https://friedfishzyr.github.io/assets/og/home.png">
   <meta property="og:image:width" content="1200">
@@ -29,16 +29,7 @@
   <link rel="stylesheet" href="/css/base.css">
   <link rel="stylesheet" href="/css/shell.css">
   <link rel="stylesheet" href="/css/home.css">
-  <script>
-    document.documentElement.classList.add("js");
-    // Once a visit, the YZ mark in the header draws itself (css/shell.css, .plot).
-    try {
-      if (!sessionStorage.getItem("yz-plotted") && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        document.documentElement.classList.add("plot");
-        sessionStorage.setItem("yz-plotted", "1");
-      }
-    } catch (e) {}
-  </script>
+  <script>document.documentElement.classList.add("js");</script>
   <script src="/js/shell.js" defer></script>
   <script src="/js/home.js" defer></script>
 </head>
@@ -46,13 +37,16 @@
   <a class="skip-link" href="#main">Skip to content</a>
 
   <!-- ===== Header (the same on every page) =====
-       The YZ mark and name at the left, links at the right. js/shell.js turns Work and
-       Contact into menus, runs the menu button on small screens, and
-       folds the name into the YZ mark once you scroll. -->
+       Flick links home. js/shell.js handles the menus and the bar on scroll. -->
   <header class="hdr" data-hdr>
     <div class="hdr__bar wrap">
       <a class="brand" href="/" aria-label="Yinran Zhu, home">
-        <svg class="brand__mark" viewBox="0 0 37 20" aria-hidden="true" focusable="false"><path class="brand__stroke" pathLength="1" d="M9.5 21V10.6L18.05 1.1H35.5L19.48 18.9H38"/><path class="brand__tick" pathLength="1" d="M9.5 10.6L-0.94-1"/></svg>
+        <svg width="48" height="48" viewBox="0 0 48 48" shape-rendering="crispEdges" aria-hidden="true" focusable="false">
+          <use href="/assets/brand/yinran-flick-teal.svg#flick"/>
+          <use class="brand__eyes" href="/assets/brand/yinran-flick-teal.svg#eyes"/>
+          <use class="brand__hand" href="/assets/brand/yinran-flick-teal.svg#hand"/>
+          <use class="brand__spark" href="/assets/brand/yinran-flick-teal.svg#spark"/>
+        </svg>
         <span class="brand__name" aria-hidden="true">Yinran Zhu</span>
       </a>
 
@@ -82,10 +76,9 @@
          The three marked words are the page's filter: js/home.js turns each
          into a button that shows the pieces tagged with that word (see
          data-skills on the cards below). Without JavaScript they are plain
-         words. Line one is the motto with its translation set as a gloss;
-         line two holds the three verbs. -->
+         words. The line below says what each verb means here. -->
     <section class="hero wrap" aria-labelledby="statement-title">
-      <h1 class="statement" id="statement-title" data-statement><span class="statement__line"><span lang="la">Sapere aude</span> <span class="statement__gloss">dare to know</span></span> <span class="statement__line"><span data-skill="study">study</span>, <span data-skill="design">design</span>, <span data-skill="build">build</span></span></h1>
+      <h1 class="statement" id="statement-title" data-statement><span class="statement__line"><span data-skill="study">study</span>, <span data-skill="design">design</span>, <span data-skill="build">build</span></span></h1>
       <!-- One drawing per button, anchored to the word's baseline. -->
       <template id="verb-mark">
         <span class="verb__origin" aria-hidden="true">
@@ -97,6 +90,8 @@
           </svg>
         </span>
       </template>
+      <!-- TRIAL 1: what the motto is about, in one sentence. -->
+      <p class="hero__lede">I study how people learn, design what could help them, and build it to find out.</p>
       <p class="hero__by">MS Learning Engineering, Carnegie Mellon HCII</p>
     </section>
 
@@ -117,8 +112,8 @@
            detail shown by the drawing on hover or keyboard focus. -->
       <ul class="canvas" id="work-grid" role="list" data-canvas>
         <li class="piece" data-skills="study build">
-          <h3 class="piece__title"><a href="/work/mufin-generation/">How we built and tested <span class="phrase">AI feedback</span> for calculus learners</a></h3>
-          <p class="piece__meta slashes"><span>MuFIN</span> <span><span class="sl" aria-hidden="true"></span>Feedback generation</span> <span><span class="sl" aria-hidden="true"></span>November 2026</span></p>
+          <h3 class="piece__title"><a href="/work/mufin-generation/">Letting learners retry before the full explanation led to more practice</a><!-- TRIAL 3. Was: How we built and tested AI feedback for calculus learners --></h3>
+          <p class="piece__meta slashes"><span class="piece__no">01</span> <span><span class="sl" aria-hidden="true"></span>MuFIN</span> <span><span class="sl" aria-hidden="true"></span>Feedback generation</span> <span><span class="sl" aria-hidden="true"></span>November 2026</span></p>
           <div class="piece__img">
             <img src="/assets/covers/mufin-generation.svg" width="1600" height="900" decoding="async" data-cover="mufin-generation"
                  alt="Cover art: a teal curve on a sand background, with a solid coral point on one arm and a dashed coral ring mirrored on the other.">
@@ -127,8 +122,8 @@
           <p class="piece__proof slashes"><span>GPT-5.5 pipeline</span> <span><span class="sl" aria-hidden="true"></span>138 learners</span> <span><span class="sl" aria-hidden="true"></span>randomized study</span></p>
         </li>
         <li class="piece" data-skills="study">
-          <h3 class="piece__title"><a href="/work/mufin/">What predicts a successful retry after AI feedback?</a></h3>
-          <p class="piece__meta slashes"><span>MuFIN</span> <span><span class="sl" aria-hidden="true"></span>Pathway analysis</span> <span><span class="sl" aria-hidden="true"></span>August 2026 to present</span></p>
+          <h3 class="piece__title"><a href="/work/mufin/">Full credit during feedback made a correct retry more likely, with 32 exceptions</a><!-- TRIAL 3. Was: What predicts a successful retry after AI feedback? --></h3>
+          <p class="piece__meta slashes"><span class="piece__no">02</span> <span><span class="sl" aria-hidden="true"></span>MuFIN</span> <span><span class="sl" aria-hidden="true"></span>Pathway analysis</span> <span><span class="sl" aria-hidden="true"></span>August 2026 to present</span></p>
           <div class="piece__img">
             <img src="/assets/covers/mufin-pathway.svg" width="1600" height="900" decoding="async" data-cover="mufin-pathway"
                  alt="A narrow red branch separates from the main band, representing 32 incorrect retries after full credit.">
@@ -137,8 +132,8 @@
           <p class="piece__proof slashes"><span>63 learners</span> <span><span class="sl" aria-hidden="true"></span>Bayesian multilevel model</span> <span><span class="sl" aria-hidden="true"></span>32 cases read one by one</span></p>
         </li>
         <li class="piece" data-skills="design build">
-          <h3 class="piece__title"><a href="/work/keypalette/">Design a keycap colorway before you buy it</a></h3>
-          <p class="piece__meta slashes"><span>KeyPalette</span> <span><span class="sl" aria-hidden="true"></span>Product design + engineering</span> <span><span class="sl" aria-hidden="true"></span>April to October 2026</span></p>
+          <h3 class="piece__title"><a href="/work/keypalette/">A selection highlight changes the color you are trying to judge</a><!-- TRIAL 3. Was: Design a keycap colorway before you buy it --></h3>
+          <p class="piece__meta slashes"><span class="piece__no">03</span> <span><span class="sl" aria-hidden="true"></span>KeyPalette</span> <span><span class="sl" aria-hidden="true"></span>Product design + engineering</span> <span><span class="sl" aria-hidden="true"></span>April to October 2026</span></p>
           <div class="piece__img">
             <img src="/assets/covers/keypalette.svg" width="1600" height="900" loading="lazy" decoding="async" data-cover="keypalette"
                  alt="Cover art: three keycaps in blue, cream and coral, fanned out like paint swatches on a lavender background.">
@@ -147,8 +142,8 @@
           <p class="piece__proof slashes"><span>React app</span> <span><span class="sl" aria-hidden="true"></span>13 layouts</span> <span><span class="sl" aria-hidden="true"></span>46 tests</span> <span><span class="sl" aria-hidden="true"></span>live since October 2026</span></p>
         </li>
         <li class="piece" data-skills="design build">
-          <h3 class="piece__title"><a href="/work/mearm/">Making robot code visible to beginners</a></h3>
-          <p class="piece__meta slashes"><span>MeArm</span> <span><span class="sl" aria-hidden="true"></span>Learning product</span> <span><span class="sl" aria-hidden="true"></span>July 2026</span></p>
+          <h3 class="piece__title"><a href="/work/mearm/">Students could pause on a line of code and see where the claw would go</a><!-- TRIAL 3. Was: Making robot code visible to beginners --></h3>
+          <p class="piece__meta slashes"><span class="piece__no">04</span> <span><span class="sl" aria-hidden="true"></span>MeArm</span> <span><span class="sl" aria-hidden="true"></span>Learning product</span> <span><span class="sl" aria-hidden="true"></span>July 2026</span></p>
           <div class="piece__img">
             <img src="/assets/covers/mearm.svg" width="1600" height="900" loading="lazy" decoding="async" data-cover="mearm"
                  alt="Cover art: a dark robot arm with a coral joint beside an ochre wedge showing its sweep, on a pale green background.">

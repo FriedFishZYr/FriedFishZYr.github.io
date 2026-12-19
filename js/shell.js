@@ -2,14 +2,12 @@
    shell.js — on every page, loaded with `defer`. No libraries, no network
    requests. It runs the parts all pages share (css/shell.css):
 
-   1. Header: the bar tightens and the name folds into the YZ mark once
-      the page scrolls; the mark draws itself once a visit.
+   1. Header: the bar tightens on scroll.
    2. The Work and Contact menus, and the menu button on small screens.
    3. The list of work in the footer.
    4. The link to the next piece at the end of each piece.
 
-   Without JavaScript every page still works: the mark and the full name
-   stay in the header, Work / About / Contact / Resume are plain links,
+   Without JavaScript, Flick still links home, the menus stay plain links
    and the footer and the end of each piece link to all work.
 
    THE LIST OF PIECES is right below. It is the one place that feeds the
@@ -93,20 +91,6 @@
   function initHeader() {
     var hdr = document.querySelector("[data-hdr]");
     if (!hdr) return;
-
-    // The mark draws itself once a visit (the "plot" class is set in each
-    // page's <head>). When the last stroke is down, take the class off, so
-    // pointing at the mark later replays only its own small tick.
-    var root = document.documentElement;
-    var tick = hdr.querySelector(".brand__tick");
-    if (root.classList.contains("plot")) {
-      var done = function () {
-        root.classList.remove("plot");
-      };
-      if (tick) tick.addEventListener("animationend", done, { once: true });
-      // In case the drawing ended before this script ran.
-      setTimeout(done, 1200);
-    }
 
     // A marker at the very top of the page: once it has scrolled out of
     // view, the header switches to its scrolled look.

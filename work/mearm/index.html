@@ -30,16 +30,7 @@
   <link rel="stylesheet" href="/css/article.css?v=20261211-4">
   <link rel="stylesheet" href="/css/case-study.css?v=20261213-1">
   <link rel="stylesheet" href="/css/mearm.css?v=20261213-1">
-  <script>
-    document.documentElement.classList.add("js");
-    // Once a visit, the YZ mark in the header draws itself (css/shell.css, .plot).
-    try {
-      if (!sessionStorage.getItem("yz-plotted") && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        document.documentElement.classList.add("plot");
-        sessionStorage.setItem("yz-plotted", "1");
-      }
-    } catch (e) {}
-  </script>
+  <script>document.documentElement.classList.add("js");</script>
   <script src="/js/shell.js" defer></script>
   <script src="/js/article.js?v=20261211-4" defer></script>
 </head>
@@ -47,13 +38,16 @@
   <a class="skip-link" href="#main">Skip to content</a>
 
   <!-- ===== Header (the same on every page) =====
-       The YZ mark and name at the left, links at the right. js/shell.js turns Work and
-       Contact into menus, runs the menu button on small screens, and
-       folds the name into the YZ mark once you scroll. -->
+       Flick links home. js/shell.js handles the menus and the bar on scroll. -->
   <header class="hdr" data-hdr>
     <div class="hdr__bar wrap">
       <a class="brand" href="/" aria-label="Yinran Zhu, home">
-        <svg class="brand__mark" viewBox="0 0 37 20" aria-hidden="true" focusable="false"><path class="brand__stroke" pathLength="1" d="M9.5 21V10.6L18.05 1.1H35.5L19.48 18.9H38"/><path class="brand__tick" pathLength="1" d="M9.5 10.6L-0.94-1"/></svg>
+        <svg width="48" height="48" viewBox="0 0 48 48" shape-rendering="crispEdges" aria-hidden="true" focusable="false">
+          <use href="/assets/brand/yinran-flick-teal.svg#flick"/>
+          <use class="brand__eyes" href="/assets/brand/yinran-flick-teal.svg#eyes"/>
+          <use class="brand__hand" href="/assets/brand/yinran-flick-teal.svg#hand"/>
+          <use class="brand__spark" href="/assets/brand/yinran-flick-teal.svg#spark"/>
+        </svg>
         <span class="brand__name" aria-hidden="true">Yinran Zhu</span>
       </a>
 

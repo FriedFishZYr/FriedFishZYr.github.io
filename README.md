@@ -44,10 +44,11 @@ css/case-study.css         Shared by the three case studies (MuFIN Pathway, KeyP
 css/mufin.css              MuFIN Pathway Analysis only: its own figures and modules
 css/mearm.css              MeArm only: the sketch figure and the three diagnostic states
 css/mufin-generation.css   MuFIN Generation only: its figures and the walkthrough demo
-js/shell.js                Every page: header name-to-monogram on scroll, Work and Contact menus, mobile menu, the footer's work list, the next-piece link. Holds the one list of pieces
+js/shell.js                Every page: header scroll state, Work and Contact menus, mobile menu, the footer's work list, the next-piece link. Holds the one list of pieces
 js/home.js                 Home only: the three illustrated verbs, work filter and cover motion
 js/article.js              All four pieces: overview controls and the contents bar that appears after the reader passes Contents
 js/mufin-generation.js     MuFIN Generation only: the scripted walkthrough demo
+assets/brand/              Flick, the home link in the header (yinran-flick-teal.svg)
 assets/covers/             The four cover illustrations shown in Home's work grid (SVG, 16:9)
 assets/mufin/              MuFIN charts, diagrams and artifact thumbnails (SVG)
 assets/keypalette/         KeyPalette screenshots (WebP) and keyboard art (SVG)
@@ -57,7 +58,7 @@ favicon.svg, favicon-32.png, apple-touch-icon.png
 .nojekyll                  Tells GitHub Pages to serve the files as-is
 ```
 
-The interface is ink and grey on white. The three verbs on Home borrow teal and coral from the first cover. Elsewhere colour belongs to the covers, screenshots and figures. In the Generation figures, teal is the correct distance and red the mistaken one. In the Pathway charts, red marks the 32 mismatch cases. In the MeArm diagnostics, amber is a caution and red a stop.
+The interface is ink and grey on white. Flick and the three verbs on Home borrow teal and coral from the first cover. Elsewhere colour belongs to the covers, screenshots and figures. In the Generation figures, teal is the correct distance and red the mistaken one. In the Pathway charts, red marks the 32 mismatch cases. In the MeArm diagnostics, amber is a caution and red a stop.
 
 The four pieces under `work/` share one layout. Stylesheets stack in this order, and each page links only the ones it needs:
 
@@ -72,7 +73,9 @@ The four pieces under `work/` share one layout. Stylesheets stack in this order,
 3. `case-study.css` (the three case studies): the modules a case study is built from. Each section starts with its `<h2>`, then a slashed line (`<p class="sec__tag slashes">`) with the section number and its short name from the contents list. The text modules share one look (a rule on top, an 18px title, 16px text); the top of the file says which get an ink rule and which a grey one.
 4. The page's own file, only for what no other page has. KeyPalette needs none.
 
-Every page has the same header and footer (`shell.css`, with the behaviour in `shell.js`). The YZ mark and the name sit on the left and plain text links on the right; once you scroll, the bar tightens, a hairline appears under it and the name folds back into the mark. The mark is an inline SVG drawn as one pen line, its Y's arm and Z's diagonal at the site's 42° slash angle (see `.brand` in `shell.css`); once a visit it draws itself (the `plot` class, set by the small script in each page's `<head>`). The favicons are the same mark. On the four pieces the bar is slimmer (64px, set in `article.css`) because the contents bar sits right under it, and each piece ends with a link to the next one.
+Every page shares a header and footer in `shell.css` and `shell.js`. The 48px Flick avatar and “Yinran Zhu” share one home link on the left. Each header references four paths in `assets/brand/yinran-flick-teal.svg`. CSS coordinates the eyes, hand and spark, and moves the whole sprite on hover. Keep the link’s accessible name “Yinran Zhu, home” when editing the artwork. The favicon and touch icon keep the YZ mark.
+
+On scroll the white header gains a hairline and tightens on larger screens. The four pieces use a 64px bar from the start (`article.css`) because the contents bar sits right under it. Each piece ends with a link to the next one.
 
 The header and footer markup is the same block in all six HTML files, marked "the same on every page". It holds no list of pieces: `shell.js` has that list once, at the top of the file, and fills the Work menu, the footer's Work column and the next-piece link from it. The Contact menu is copied from the Contact column of the footer on the same page.
 
