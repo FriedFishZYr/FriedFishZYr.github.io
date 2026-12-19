@@ -48,6 +48,20 @@ body {
   text-wrap: balance;
 }
 
+/* The translation of the motto, set like a gloss in the margin of a page:
+   small mono, hung from the top of the capitals. Not a label, so lower
+   case. */
+.statement__gloss {
+  display: inline-block;
+  vertical-align: text-top;
+  margin-left: 0.4em;
+  padding-top: 0.32em;
+  font: 400 max(12px, 0.22em)/1 var(--mono);
+  letter-spacing: 0;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
 /* Keep the same typesetting before and after home.js adds the buttons. */
 .statement [data-skill] {
   display: inline-block;

@@ -217,6 +217,11 @@ Don't:
 A record of what the owner has decided, newest first. Quotes are the
 owner's; anything marked "reading" is the designer's interpretation.
 
+- **19 December 2026.** The statement became a two-line header: "Sapere
+  aude" (Latin, marked lang="la") with "dare to know" as a small mono gloss,
+  then "study, design, build" carrying the three verbs and their marks.
+  The owner's hard requirement: keep the three words and their animations.
+  The sentence about AI feedback now lives only in the meta description.
 - **11 December 2026, evening.** The owner chose the pointer-following
   version of the three verbs. Keep the arc, curve and steps visible at
   rest. Hovering leaves the statement and all the projects readable.
