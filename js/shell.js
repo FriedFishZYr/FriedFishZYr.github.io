@@ -7,7 +7,7 @@
    3. The list of work in the footer.
    4. The link to the next piece at the end of each piece.
 
-   Without JavaScript, Flick still links home, the menus stay plain links
+   Without JavaScript, the avatar still links home, the menus stay plain links
    and the footer and the end of each piece link to all work.
 
    THE LIST OF PIECES is right below. It is the one place that feeds the
@@ -26,31 +26,38 @@
      cover    its cover drawing (assets/covers/) */
   var PIECES = [
     {
+      href: "/work/constellation-unfold/",
+      project: "Constellation Unfold",
+      short: "Constellation Unfold",
+      title: "3D star atlas extension",
+      cover: "/assets/covers/constellation-unfold.svg"
+    },
+    {
       href: "/work/mufin-generation/",
       project: "MuFIN",
       short: "MuFIN: feedback generation",
-      title: "How we built and tested AI feedback for calculus learners",
+      title: "AI-generated multimodal feedback",
       cover: "/assets/covers/mufin-generation.svg"
     },
     {
       href: "/work/mufin/",
       project: "MuFIN",
       short: "MuFIN: pathway analysis",
-      title: "What predicts a successful retry after AI feedback?",
+      title: "Embedded practice and error correction",
       cover: "/assets/covers/mufin-pathway.svg"
     },
     {
       href: "/work/keypalette/",
       project: "KeyPalette",
       short: "KeyPalette",
-      title: "Design a keycap colorway before you buy it",
+      title: "Keyboard color planner",
       cover: "/assets/covers/keypalette.svg"
     },
     {
       href: "/work/mearm/",
       project: "MeArm",
       short: "MeArm",
-      title: "Making robot code visible to beginners",
+      title: "3D robot arm preview",
       cover: "/assets/covers/mearm.svg"
     }
   ];

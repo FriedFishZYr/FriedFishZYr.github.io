@@ -2,7 +2,7 @@
    home.js — Home page only, loaded with `defer` after js/shell.js (which
    runs the header and menus). No libraries. Without JavaScript the page
    still works: the statement is a plain sentence and every piece of work
-   is listed with a still cover.
+   is listed, with native video controls for the featured film.
 
    1. The statement is the filter: study / design / build.
    2. Covers: drawn inline so their parts can move on hover (css/home.css).
@@ -395,7 +395,46 @@
     });
   }
 
+  // The film is independent of the project link. Keep the native player
+  // for playback and for browsers with scripting turned off.
+  function initFilm() {
+    var feature = document.querySelector(".feature__film");
+    if (!feature) return;
+    var video = feature.querySelector("video");
+    var play = feature.querySelector("button");
+    if (!video.canPlayType("video/mp4")) return;
+
+    function poster() {
+      video.controls = false;
+      play.hidden = false;
+    }
+    play.addEventListener("click", function (event) {
+      video.controls = true;
+      play.hidden = true;
+      if (event.detail === 0) video.focus({ preventScroll: true });
+      video.play().catch(function () {
+        // Leave the native controls available if playback is blocked.
+      });
+    });
+    video.addEventListener("ended", function () {
+      var hadFocus = document.activeElement === video;
+      poster();
+      video.load();
+      if (hadFocus) play.focus({ preventScroll: true });
+    });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        if (!entries[0].isIntersecting && !document.fullscreenElement) video.pause();
+      }).observe(video);
+    }
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) video.pause();
+    });
+    poster();
+  }
+
   function init() {
+    initFilm();
     initSkills();
     initCovers();
   }

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Yinran Zhu — Portfolio</title>
-  <meta name="description" content="I study how people learn, design what could help them, and build it to find out. Explore my work with Carnegie Mellon’s MuFIN group, KeyPalette and MeArm.">
+  <meta name="description" content="I study how people learn, design what could help them, and build it to find out. Explore my work with Carnegie Mellon’s MuFIN group, KeyPalette, MeArm and Constellation Unfold.">
   <link rel="canonical" href="https://friedfishzyr.github.io/">
 
   <!-- Link previews (Slack, LinkedIn, iMessage…) -->
@@ -25,27 +25,26 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,60,600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,60,400&display=swap">
   <link rel="stylesheet" href="/css/base.css">
   <link rel="stylesheet" href="/css/shell.css">
-  <link rel="stylesheet" href="/css/home.css">
+  <link rel="stylesheet" href="/css/home.css?v=20261220-8">
   <script>document.documentElement.classList.add("js");</script>
-  <script src="/js/shell.js" defer></script>
-  <script src="/js/home.js" defer></script>
+  <script src="/js/shell.js?v=20261220-7" defer></script>
+  <script src="/js/home.js?v=20261220-5" defer></script>
 </head>
 <body class="home" id="top">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <!-- ===== Header (the same on every page) =====
-       Flick links home. js/shell.js handles the menus and the bar on scroll. -->
+       The hourglass and the name link home. js/shell.js handles the menus and the bar on scroll. -->
   <header class="hdr" data-hdr>
     <div class="hdr__bar wrap">
       <a class="brand" href="/" aria-label="Yinran Zhu, home">
-        <svg width="48" height="48" viewBox="0 0 48 48" shape-rendering="crispEdges" aria-hidden="true" focusable="false">
-          <use href="/assets/brand/yinran-flick-teal.svg#flick"/>
-          <use class="brand__eyes" href="/assets/brand/yinran-flick-teal.svg#eyes"/>
-          <use class="brand__hand" href="/assets/brand/yinran-flick-teal.svg#hand"/>
-          <use class="brand__spark" href="/assets/brand/yinran-flick-teal.svg#spark"/>
+        <svg class="brand__mark" width="40" height="40" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+          <filter id="brand-cut" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.4" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="0.7"/></filter>
+          <circle cx="24" cy="24" r="24" fill="#f2b227"/>
+          <g class="brand__glass"><path filter="url(#brand-cut)" d="M12.5 11.5H35.5L26.8 24L35.5 36.5H12.5L21.2 24Z" fill="#3d2925" stroke="#3d2925" stroke-width="2.4" stroke-linejoin="round"/></g>
         </svg>
         <span class="brand__name" aria-hidden="true">Yinran Zhu</span>
       </a>
@@ -101,54 +100,94 @@
       <!-- Count at the left. While a word in the statement is picked, the
            bar also names it and offers a way back to everything. -->
       <div class="work__bar">
-        <p class="work__count" aria-live="polite"><span data-work-count>4</span> <span class="work__count-label" data-work-label>pieces</span><span class="work__showing" data-work-showing hidden><span class="visually-hidden">, showing </span><span class="sl" aria-hidden="true"></span><span data-work-skill></span></span></p>
+        <p class="work__count" aria-live="polite"><span data-work-count>5</span> <span class="work__count-label" data-work-label>pieces</span><span class="work__showing" data-work-showing hidden><span class="visually-hidden">, showing </span><span class="sl" aria-hidden="true"></span><span data-work-skill></span></span></p>
         <button class="work__all" type="button" data-work-all hidden>Show all</button>
       </div>
 
-      <!-- Work grid: two equal columns, with the MuFIN pieces together.
-           Title, project and date, cover, personal caption, supporting facts.
+      <!-- The feature spans the grid. The other projects follow in pairs.
+           Title, project and date, cover, short summary, supporting facts.
            data-skills lists which of study / design / build the piece shows.
            data-cover names the cover. The em in each caption marks the
            detail shown by the drawing on hover or keyboard focus. -->
       <ul class="canvas" id="work-grid" role="list" data-canvas>
+        <li class="piece piece--feature" data-skills="design build">
+          <section class="feature" id="featured" aria-labelledby="feature-title">
+            <div class="feature__copy">
+              <p class="feature__label">
+                <svg viewBox="0 0 30 30" width="26" height="26" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14 3C13 11 10 13 2 15c9 .5 11 4 13 12 1-8 4-11 12-13-9-1-11-4-13-11Z" stroke="#3d2925" fill="#f2b227" stroke-width="2"/>
+                  <path d="m22 7 3-4m-1 6 4-1" stroke="#3d2925" stroke-width="1.8"/>
+                </svg>
+                Featured project
+                <span class="sl" aria-hidden="true"></span>
+                <span class="feature__project">Constellation Unfold</span>
+              </p>
+              <a class="feature__story" href="/work/constellation-unfold/">
+                <h3 id="feature-title">3D star atlas extension</h3>
+              </a>
+              <p class="feature__summary">Turn any of the 88 constellations sideways in <a href="https://stellarium.com/sky/">Stellarium Web</a> to see how far apart its stars really are.</p>
+              <a class="feature__read" href="/work/constellation-unfold/">View project
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg>
+              </a>
+            </div>
+            <div class="feature__film">
+              <video width="1760" height="1100" controls playsinline muted preload="none"
+                     poster="/assets/covers/constellation-unfold.svg" src="/assets/constellation-unfold/film.mp4?v=20261220-60b"
+                     aria-label="Constellation Unfold, a silent 37-second demonstration" aria-describedby="feature-film-description">
+                <a href="/assets/constellation-unfold/film.mp4?v=20261220-60b">Watch the Constellation Unfold film</a>
+              </video>
+              <p class="visually-hidden" id="feature-film-description">Cassiopeia’s W stretches as you turn it. Searching for Betelgeuse reveals the distance to Orion’s belt. Two views of Cygnus show the same stars at different scales.</p>
+              <button class="feature__play" type="button" hidden aria-label="Play Constellation Unfold, 37 seconds">
+                <span class="feature__cover" aria-hidden="true">
+                  <img src="/assets/covers/constellation-unfold.svg" width="1600" height="900" data-cover="constellation-unfold" alt="">
+                </span>
+                <span class="feature__play-icon">
+                  <svg viewBox="0 0 22 22" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4.8q0-1.2 1.1-.5l10 6q1 .7 0 1.4l-10 6Q7 18.4 7 17Z"/></svg>
+                </span>
+                <span class="feature__watch">Watch the film</span>
+                <span class="feature__length">0:37</span>
+              </button>
+            </div>
+          </section>
+        </li>
         <li class="piece" data-skills="study build">
-          <h3 class="piece__title"><a href="/work/mufin-generation/">Letting learners retry before the full explanation led to more practice</a><!-- TRIAL 3. Was: How we built and tested AI feedback for calculus learners --></h3>
-          <p class="piece__meta slashes"><span class="piece__no">01</span> <span><span class="sl" aria-hidden="true"></span>MuFIN</span> <span><span class="sl" aria-hidden="true"></span>Feedback generation</span> <span><span class="sl" aria-hidden="true"></span>November 2026</span></p>
+          <h3 class="piece__title"><a href="/work/mufin-generation/">AI-generated multimodal feedback</a></h3>
+          <p class="piece__meta slashes"><span class="piece__no">01</span> <span><span class="sl" aria-hidden="true"></span>MuFIN</span> <span><span class="sl" aria-hidden="true"></span>Design + evaluation</span></p>
           <div class="piece__img">
             <img src="/assets/covers/mufin-generation.svg" width="1600" height="900" decoding="async" data-cover="mufin-generation"
                  alt="Cover art: a teal curve on a sand background, with a solid coral point on one arm and a dashed coral ring mirrored on the other.">
           </div>
-          <p class="piece__desc">We let the model do its slowest work before class. By the time a learner <em>makes a mistake</em>, the explanation is ready.</p>
+          <p class="piece__desc">We built a tool that explains <em>common calculus mistakes</em> with interactive graphs, narration and practice questions.</p>
           <p class="piece__proof slashes"><span>GPT-5.5 pipeline</span> <span><span class="sl" aria-hidden="true"></span>138 learners</span> <span><span class="sl" aria-hidden="true"></span>randomized study</span></p>
         </li>
         <li class="piece" data-skills="study">
-          <h3 class="piece__title"><a href="/work/mufin/">Full credit during feedback made a correct retry more likely, with 32 exceptions</a><!-- TRIAL 3. Was: What predicts a successful retry after AI feedback? --></h3>
-          <p class="piece__meta slashes"><span class="piece__no">02</span> <span><span class="sl" aria-hidden="true"></span>MuFIN</span> <span><span class="sl" aria-hidden="true"></span>Pathway analysis</span> <span><span class="sl" aria-hidden="true"></span>August 2026 to present</span></p>
+          <h3 class="piece__title"><a href="/work/mufin/">Embedded practice and error correction</a></h3>
+          <p class="piece__meta slashes"><span class="piece__no">02</span> <span><span class="sl" aria-hidden="true"></span>MuFIN</span> <span><span class="sl" aria-hidden="true"></span>Pathway analysis</span></p>
           <div class="piece__img">
             <img src="/assets/covers/mufin-pathway.svg" width="1600" height="900" decoding="async" data-cover="mufin-pathway"
                  alt="A narrow red branch separates from the main band, representing 32 incorrect retries after full credit.">
           </div>
-          <p class="piece__desc">I read all <em>32 cases</em> where learners got full credit during feedback and still missed the original problem. One had typed “HELP.”</p>
+          <p class="piece__desc">I studied whether students who earned <em>full credit on a practice question</em> could then solve the original calculus problem.</p>
           <p class="piece__proof slashes"><span>63 learners</span> <span><span class="sl" aria-hidden="true"></span>Bayesian multilevel model</span> <span><span class="sl" aria-hidden="true"></span>32 cases read one by one</span></p>
         </li>
         <li class="piece" data-skills="design build">
-          <h3 class="piece__title"><a href="/work/keypalette/">A selection highlight changes the color you are trying to judge</a><!-- TRIAL 3. Was: Design a keycap colorway before you buy it --></h3>
-          <p class="piece__meta slashes"><span class="piece__no">03</span> <span><span class="sl" aria-hidden="true"></span>KeyPalette</span> <span><span class="sl" aria-hidden="true"></span>Product design + engineering</span> <span><span class="sl" aria-hidden="true"></span>April to October 2026</span></p>
+          <h3 class="piece__title"><a href="/work/keypalette/">Keyboard color planner</a></h3>
+          <p class="piece__meta slashes"><span class="piece__no">03</span> <span><span class="sl" aria-hidden="true"></span>KeyPalette</span> <span><span class="sl" aria-hidden="true"></span>Product design + engineering</span></p>
           <div class="piece__img">
             <img src="/assets/covers/keypalette.svg" width="1600" height="900" loading="lazy" decoding="async" data-cover="keypalette"
                  alt="Cover art: three keycaps in blue, cream and coral, fanned out like paint swatches on a lavender background.">
           </div>
-          <p class="piece__desc">Every time I selected a key, the highlight changed the color I was trying to judge. I switched to <em>a thin outline</em>.</p>
+          <p class="piece__desc">Pick colors from a photo, try them on <em>individual keys</em> and share your keyboard design with a link.</p>
           <p class="piece__proof slashes"><span>React app</span> <span><span class="sl" aria-hidden="true"></span>13 layouts</span> <span><span class="sl" aria-hidden="true"></span>46 tests</span> <span><span class="sl" aria-hidden="true"></span>live since October 2026</span></p>
         </li>
         <li class="piece" data-skills="design build">
-          <h3 class="piece__title"><a href="/work/mearm/">Students could pause on a line of code and see where the claw would go</a><!-- TRIAL 3. Was: Making robot code visible to beginners --></h3>
-          <p class="piece__meta slashes"><span class="piece__no">04</span> <span><span class="sl" aria-hidden="true"></span>MeArm</span> <span><span class="sl" aria-hidden="true"></span>Learning product</span> <span><span class="sl" aria-hidden="true"></span>July 2026</span></p>
+          <h3 class="piece__title"><a href="/work/mearm/">3D robot arm preview</a></h3>
+          <p class="piece__meta slashes"><span class="piece__no">04</span> <span><span class="sl" aria-hidden="true"></span>MeArm</span> <span><span class="sl" aria-hidden="true"></span>Learning product</span></p>
           <div class="piece__img">
             <img src="/assets/covers/mearm.svg" width="1600" height="900" loading="lazy" decoding="async" data-cover="mearm"
                  alt="Cover art: a dark robot arm with a coral joint beside an ochre wedge showing its sweep, on a pale green background.">
           </div>
-          <p class="piece__desc">A 10 mm move was easy to miss on the robot. I designed a preview students could step through <em>one command at a time</em>.</p>
+          <p class="piece__desc">Students can step through their code <em>one command at a time</em> and see how each line moves a virtual robot arm.</p>
           <p class="piece__proof slashes"><span>TypeScript prototype</span> <span><span class="sl" aria-hidden="true"></span>57 automated tests</span> <span><span class="sl" aria-hidden="true"></span>6 learners in one cohort</span></p>
         </li>
       </ul>
@@ -157,10 +196,11 @@
     <!-- ===== About ===== -->
     <section class="about wrap" id="about" aria-labelledby="about-title">
       <h2 class="about__title" id="about-title">About</h2>
-      <p class="about__lead">I’m Yinran. I studied Education and Human Development at Boston University, and I’m currently pursuing a master’s in Learning Engineering at Carnegie Mellon.</p>
+      <p class="about__lead">I’m Yinran Zhu, a master’s student in Learning Engineering at Carnegie Mellon. I’m curious about the moment after a mistake, when you’re deciding <span class="phrase">what to try next.</span></p>
       <div class="about__body">
-        <p>I’ve worked on a robotics curriculum, taught high school students how to program <a href="/work/mearm/#s06">robot arms</a>, and more recently joined a research team studying <a href="/work/mufin/#s05">AI feedback</a> in calculus.</p>
-        <p>I also enjoy building small tools. One of them is <a href="/work/keypalette/">KeyPalette</a>, a web app for trying out different keyboard color combinations.</p>
+        <p>At Boston University, I studied Education and Human Development and taught high school robotics. When one group struggled to spot a 10 mm movement of the robot’s claw, I designed a <a href="/work/mearm/#s01">3D preview</a> so they could see how each line of code moved the arm.</p>
+        <p>With the <a href="/work/mufin-generation/">MuFIN team</a>, I help design AI feedback for calculus students and study whether they can <a href="/work/mufin/#s05">correct a mistake</a> on their next try.</p>
+        <p>For fun, I built <a href="/work/keypalette/">KeyPalette</a> and <a href="/work/constellation-unfold/#orion">Constellation Unfold</a>. One lets me try a sunset’s colors on my keyboard. The other lets me turn Orion sideways.</p>
       </div>
     </section>
   </main>

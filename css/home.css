@@ -2,7 +2,7 @@
    home.css — Home (index.html) and 404, on top of base.css and shell.css
    (colours, fonts, header, slash and footer come from shell.css).
    The three verbs in the statement filter the work. Their marks borrow
-   the teal and coral of the first cover.
+   the brown and yellow of the header avatar.
    ========================================================================== */
 
 body {
@@ -33,7 +33,8 @@ body {
 }
 
 .statement {
-  font-weight: 500;
+  font-family: var(--serif);
+  font-weight: 400;
   font-size: clamp(30px, 4.45vw, 60px);
   font-size: clamp(30px, 4.9cqw, 60px);
   line-height: max(45px, 1.44em);
@@ -49,12 +50,12 @@ body {
 .statement [data-skill] {
   display: inline-block;
   vertical-align: baseline;
-  font: italic 600 1.12em/0.9 var(--serif);
-  letter-spacing: -0.038em;
+  font: italic 400 1.12em/0.9 var(--serif);
+  letter-spacing: -0.03em;
 }
 
 .verb {
-  --verb-teal: #086d61;
+  --verb-ink: #3d2925;
   /* Include the drawing in the hit area. Cancel the extra height in
      layout so a 44px target never pushes the other words around. */
   --above: max(0px, 44.5px - 1.28em);
@@ -85,12 +86,12 @@ body {
   position: absolute;
   inset: 0 -0.07em;
   border-radius: inherit;
-  outline: 2px solid var(--verb-teal);
+  outline: 2px solid var(--verb-ink);
   pointer-events: none;
 }
 
 .verb[aria-pressed="true"] {
-  color: var(--verb-teal);
+  color: var(--verb-ink);
 }
 
 /* A zero-size inline box puts (0, 0) at the start of the word, on its
@@ -115,23 +116,23 @@ body {
 }
 
 .verb__guide {
-  stroke: #61766f;
+  stroke: #8a7f7b;
   stroke-opacity: 0.94;
 }
 
 .verb__trace {
-  stroke: var(--verb-teal);
+  stroke: var(--verb-ink);
   stroke-dasharray: 1 1;
   stroke-dashoffset: 1;
 }
 
 .verb__anchors {
   fill: var(--bg);
-  stroke: var(--verb-teal);
+  stroke: var(--verb-ink);
 }
 
 .verb__point {
-  fill: #e15836;
+  fill: #f2b227;
   stroke: var(--bg);
   stroke-width: 0.85;
   transform-box: fill-box;
@@ -316,10 +317,11 @@ body {
 .piece__title {
   align-self: end;
   max-width: 22em;
-  font-weight: 600;
-  font-size: 24px;
-  line-height: 1.2;
-  letter-spacing: -0.015em;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 27px;
+  line-height: 1.18;
+  letter-spacing: -0.014em;
   text-wrap: balance;
 }
 
@@ -425,6 +427,208 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
+/* Keep the project, Stellarium and the film independently accessible. */
+.piece--feature {
+  grid-column: 1 / -1;
+  grid-row: auto;
+  grid-template-rows: auto;
+  padding-bottom: clamp(28px, 3.4vw, 48px);
+  margin-bottom: clamp(28px, 3.4vw, 48px);
+  border-bottom: 1px solid var(--rule);
+}
+
+.feature {
+  scroll-margin-top: 100px;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: center;
+  gap: clamp(32px, 5.3vw, 76px);
+}
+
+.feature__label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 500 12px/1.4 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: .075em;
+}
+
+.feature__label .sl { margin-inline: 2px; }
+
+.feature__project {
+  font: 400 14px/1.5 var(--sans);
+  color: var(--secondary);
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+.feature__story {
+  display: block;
+  margin-top: clamp(14px, 1.5vw, 22px);
+  border-radius: var(--r-s);
+}
+
+.feature__story:focus-visible { outline-offset: 7px; }
+
+.feature__story h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(34px, min(3.8vw, 5.8svh), 50px);
+  line-height: 1.07;
+  letter-spacing: -.024em;
+  text-wrap: balance;
+}
+
+.feature__summary {
+  font: 400 clamp(18px, 1.55vw, 21px)/1.45 var(--serif);
+  color: var(--body);
+  max-width: 43ch;
+  margin-top: clamp(13px, 1.35vw, 20px);
+  text-wrap: pretty;
+}
+
+.feature__summary a {
+  color: var(--ink);
+  text-decoration: underline var(--quiet) 1px;
+  text-underline-offset: .16em;
+  white-space: nowrap;
+}
+
+.feature__summary a:is(:hover, :focus-visible) {
+  text-decoration-color: currentColor;
+}
+
+.feature__read {
+  display: inline-flex;
+  gap: 9px;
+  align-items: center;
+  margin: 15px 0 -10px;
+  min-height: 44px;
+  font: 500 16px/1.3 var(--sans);
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-thickness: 1px;
+}
+
+.feature__read svg, .feature__play-icon {
+  transition: transform var(--t-shell) var(--ease-out);
+}
+
+.feature__story:is(:hover, :focus-visible) ~ .feature__read svg,
+.feature__read:is(:hover, :focus-visible) svg {
+  transform: translateX(5px);
+}
+
+.feature__film {
+  position: relative;
+  container-type: inline-size;
+  border-radius: var(--r-s);
+  overflow: hidden;
+  background: #d6dff1;
+}
+
+.feature__film video {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+}
+
+/* Use the same 16:9 artwork as the work grid, centered in the film’s frame. */
+.feature__cover {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #d6dff1;
+}
+
+.feature__cover img, .feature__cover .cover {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.feature__play:not([hidden]) {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  padding: clamp(14px, 1.8vw, 26px);
+  isolation: isolate;
+  background: transparent;
+  border: 1px solid var(--rule);
+  font: 500 15px/44px var(--sans);
+  cursor: pointer;
+  color: #193449;
+}
+
+.feature__play:focus-visible { outline-offset: -5px; }
+
+.feature__film video:focus-visible {
+  outline-offset: -5px;
+  outline-color: #fff;
+}
+
+.feature__play-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #193449;
+  color: #fff;
+}
+
+.feature__play:is(:hover, :focus-visible) .feature__play-icon {
+  transform: scale(1.08);
+}
+
+.feature__length {
+  font: 400 13px/44px var(--mono);
+  color: #40556b;
+}
+
+/* Build shows the featured project and three others. Give those three equal space. */
+@media (min-width: 1024px) {
+  main:has(.verb[data-skill="build"][aria-pressed="true"]) .canvas {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .feature {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    gap: 24px;
+  }
+
+  .feature__label { gap: 7px; font-size: 11px; }
+  .feature__project { font-size: 13px; }
+  .feature__read { margin-top: 6px; }
+}
+
+@media (max-width: 740px) {
+  .feature { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .feature__story h3 { font-size: clamp(30px, 8.6vw, 40px); }
+  .feature__summary { max-width: 54ch; }
+}
+
+@media (max-width: 355px) {
+  .feature__label { gap: 4px; letter-spacing: .025em; }
+  .feature__project { font-size: 12px; }
+  .feature__label svg { width: 20px; }
+}
+
+@container (max-width: 500px) {
+  .feature__play:not([hidden]) { gap: 9px; padding: 13px; font-size: 14px; line-height: 36px; }
+  .feature__play-icon { width: 36px; height: 36px; }
+  .feature__length { line-height: 36px; }
+}
+
+@container (max-width: 399px) {
+  .feature__watch { display: none; }
+}
+
 /* ---------- About ---------- */
 
 .about {
@@ -439,11 +643,10 @@ body {
   grid-column: 1 / -1;
   display: flex;
   align-items: center;
-  gap: 20px;
-  font-weight: 600;
-  font-size: clamp(20px, 2.8vw, 24px);
-  line-height: 1.2;
-  letter-spacing: -0.015em;
+  gap: 16px;
+  font: 400 13px/20px var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .about__lead {
@@ -495,6 +698,15 @@ body {
 }
 
 @media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  /* Trace the line of sight from the observer to Betelgeuse. */
+  .cover--constellation-unfold [data-part="sightline"] {
+    transition: stroke-dashoffset .7s var(--ease-move);
+  }
+
+  .feature__play:is(:hover, :focus-visible) [data-part="sightline"] {
+    stroke-dashoffset: 0;
+  }
+
   /* Feedback generation: the point slides down the curve and settles in
      the dashed ring, back at the mistake. The curve is
      x = 330 + 940t, y = 150 + 2400t(1 - t) in the cover's 1600×900 frame. */
@@ -584,6 +796,8 @@ body {
   .piece:is(:hover, :focus-within) .cover--mearm [data-part="start-pose"] {
     stroke-opacity: 0.55;
   }
+
+
 }
 
 /* ---------- 404 ---------- */
@@ -684,7 +898,7 @@ body {
 
 @media (max-width: 900px) {
   .piece__title {
-    font-size: clamp(20px, 2.8vw, 24px);
+    font-size: clamp(22px, 3.1vw, 27px);
   }
 
   .hero {

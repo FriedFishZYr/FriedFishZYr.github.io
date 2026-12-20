@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>KeyPalette case study — Yinran Zhu</title>
-  <meta name="description" content="KeyPalette is a free, browser-only planner for mechanical keyboard enthusiasts. Pick a layout, paint keys by zone, pull a palette from a photo, and share the result as a link. No account, no install, nothing uploaded.">
+  <title>Keyboard color planner — KeyPalette — Yinran Zhu</title>
+  <meta name="description" content="Pick colors from a photo, try them on individual keys and share your keyboard design with a link.">
   <link rel="canonical" href="https://friedfishzyr.github.io/work/keypalette/">
 
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Yinran Zhu">
-  <meta property="og:title" content="Design a keycap colorway before you buy it — KeyPalette case study">
-  <meta property="og:description" content="KeyPalette is a free, browser-only planner for mechanical keyboard enthusiasts. Pick a layout, paint keys by zone, and share the result as a link.">
+  <meta property="og:title" content="Keyboard color planner — KeyPalette">
+  <meta property="og:description" content="Pick colors from a photo, try them on individual keys and share your keyboard design with a link.">
   <meta property="og:url" content="https://friedfishzyr.github.io/work/keypalette/">
   <meta property="og:image" content="https://friedfishzyr.github.io/assets/og/keypalette.png">
   <meta property="og:image:width" content="1200">
@@ -32,7 +32,7 @@
   <link rel="stylesheet" href="/css/keypalette.css?v=20261213-1">
   <link rel="preload" as="image" href="/assets/keypalette/demo-poster.webp">
   <script>document.documentElement.classList.add("js");</script>
-  <script src="/js/shell.js" defer></script>
+  <script src="/js/shell.js?v=20261220-7" defer></script>
   <script src="/js/article.js?v=20261211-4" defer></script>
   <script src="/js/keypalette-video.js" defer></script>
 </head>
@@ -40,15 +40,14 @@
   <a class="skip-link" href="#main">Skip to content</a>
 
   <!-- ===== Header (the same on every page) =====
-       Flick links home. js/shell.js handles the menus and the bar on scroll. -->
+       The hourglass and the name link home. js/shell.js handles the menus and the bar on scroll. -->
   <header class="hdr" data-hdr>
     <div class="hdr__bar wrap">
       <a class="brand" href="/" aria-label="Yinran Zhu, home">
-        <svg width="48" height="48" viewBox="0 0 48 48" shape-rendering="crispEdges" aria-hidden="true" focusable="false">
-          <use href="/assets/brand/yinran-flick-teal.svg#flick"/>
-          <use class="brand__eyes" href="/assets/brand/yinran-flick-teal.svg#eyes"/>
-          <use class="brand__hand" href="/assets/brand/yinran-flick-teal.svg#hand"/>
-          <use class="brand__spark" href="/assets/brand/yinran-flick-teal.svg#spark"/>
+        <svg class="brand__mark" width="40" height="40" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+          <filter id="brand-cut" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.4" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="0.7"/></filter>
+          <circle cx="24" cy="24" r="24" fill="#f2b227"/>
+          <g class="brand__glass"><path filter="url(#brand-cut)" d="M12.5 11.5H35.5L26.8 24L35.5 36.5H12.5L21.2 24Z" fill="#3d2925" stroke="#3d2925" stroke-width="2.4" stroke-linejoin="round"/></g>
         </svg>
         <span class="brand__name" aria-hidden="true">Yinran Zhu</span>
       </a>
@@ -78,9 +77,9 @@
     <!-- Opening example and article guide. -->
     <div class="lead" id="lead">
       <header class="lead__head">
-        <h1 class="h1">Design a keycap colorway before you buy it</h1>
+        <h1 class="h1">Keyboard color planner</h1>
         <div class="kp-intro">
-          <p class="lead__deck">Pick colors from an image and try them on your keyboard.</p>
+          <p class="lead__deck">Pick colors from a photo, try them on individual keys and share your keyboard design with a link.</p>
           <a class="text-link" href="https://friedfishzyr.github.io/KeyPalette/">Open KeyPalette</a>
         </div>
       </header>

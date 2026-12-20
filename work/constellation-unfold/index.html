@@ -1,0 +1,649 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3D star atlas extension — Constellation Unfold — Yinran Zhu</title>
+  <meta name="description" content="Turn any of the 88 constellations sideways in Stellarium Web to see how far apart its stars really are.">
+  <link rel="canonical" href="https://friedfishzyr.github.io/work/constellation-unfold/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Yinran Zhu">
+  <meta property="og:title" content="3D star atlas extension — Constellation Unfold">
+  <meta property="og:description" content="Turn any of the 88 constellations sideways in Stellarium Web to see how far apart its stars really are.">
+  <meta property="og:url" content="https://friedfishzyr.github.io/work/constellation-unfold/">
+  <meta property="og:image" content="https://friedfishzyr.github.io/assets/og/constellation-unfold.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Orion drawn across a night sky with a handwritten arrow pointing to Betelgeuse.">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/shell.css">
+  <link rel="stylesheet" href="/css/article.css?v=20261211-4">
+  <link rel="stylesheet" href="/css/constellation-unfold.css?v=20261220-5">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/constellation-unfold/mansalva.woff2">
+  <link rel="preload" as="image" href="/assets/constellation-unfold/sky.webp">
+  <script>document.documentElement.classList.add("js");</script>
+  <script src="/js/shell.js?v=20261220-7" defer></script>
+  <script src="/js/article.js?v=20261211-4" defer></script>
+  <script src="/js/constellation-unfold.js?v=20261220-3" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ===== Header (the same on every page) =====
+       The hourglass and the name link home. js/shell.js handles the menus and the bar on scroll. -->
+  <header class="hdr" data-hdr>
+    <div class="hdr__bar wrap">
+      <a class="brand" href="/" aria-label="Yinran Zhu, home">
+        <svg class="brand__mark" width="40" height="40" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+          <filter id="brand-cut" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.4" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="0.7"/></filter>
+          <circle cx="24" cy="24" r="24" fill="#f2b227"/>
+          <g class="brand__glass"><path filter="url(#brand-cut)" d="M12.5 11.5H35.5L26.8 24L35.5 36.5H12.5L21.2 24Z" fill="#3d2925" stroke="#3d2925" stroke-width="2.4" stroke-linejoin="round"/></g>
+        </svg>
+        <span class="brand__name" aria-hidden="true">Yinran Zhu</span>
+      </a>
+
+      <!-- Menu button (small screens). It comes before the links so that
+           Tab moves from the button into the open menu. -->
+      <button class="hdr__toggle" type="button" aria-expanded="false" aria-controls="hdr-links" data-hdr-toggle hidden>
+        <span class="visually-hidden">Menu</span>
+        <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="ico-open" d="M4 6h12M4 10h12M4 14h8"/><path class="ico-close" d="M5 5l10 10M15 5L5 15"/></svg>
+      </button>
+
+      <div class="hdr__links" id="hdr-links" data-hdr-links>
+        <nav class="hdr__nav" aria-label="Main">
+          <ul role="list">
+            <li class="dd"><a class="nav__link" href="/#work" data-dd="work" aria-current="true">Work</a></li>
+            <li><a class="nav__link" href="/#about">About</a></li>
+            <li class="dd"><a class="nav__link" href="#contact" data-dd="contact">Contact</a></li>
+            <li><a class="nav__link" href="https://drive.google.com/file/d/1l5Z5rIMV2v2IKHI8S34vDG504DHgXbMt/view?usp=drive_link">Resume<svg class="nav__ext" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M3 7l4-4M3.5 3H7v3.5"/></svg></a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="article unfold">
+    <div class="lead" id="lead">
+      <header class="lead__head">
+        <h1 class="h1">3D star atlas extension</h1>
+        <p class="lead__kind slashes"><span>Constellation Unfold</span> <span><span class="sl" aria-hidden="true"></span>Stellarium Web extension</span> <span><span class="sl" aria-hidden="true"></span><time datetime="2026-12">December 2026</time></span></p>
+        <p class="lead__deck">Turn any of the 88 constellations sideways in Stellarium Web to see how far apart its stars really are.</p>
+      </header>
+
+      <figure class="fig lead__fig" id="orion">
+        <div class="sky">
+          <canvas class="sky__drawing" role="img" aria-label="Eight stars in Orion. A line joins Betelgeuse at the shoulder to Alnitak in the belt. Viewed from the side, Alnitak is much farther from Earth." aria-describedby="sky-caption" hidden></canvas>
+          <div class="sky__controls" hidden>
+            <button type="button" class="sky__turn">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M6 14c-2.6-.7-4-2-4-3.6C2 7.9 5.6 6 10 6s8 1.9 8 4.4c0 2.3-3.5 4.3-8 4.3m3-3-3 3 3 3"/>
+              </svg>
+              <span>Turn Orion</span>
+            </button>
+            <div class="sky__orbit">
+              <button type="button" data-angle="0" aria-label="View Orion from Earth">Earth</button>
+              <input type="range" min="0" max="90" value="0" aria-label="Rotate Orion from Earth to a side view">
+              <button type="button" data-angle="90" aria-label="View Orion from the side">Side</button>
+            </div>
+            <span class="sky__degrees" aria-hidden="true">0°</span>
+          </div>
+          <noscript>
+            <img src="/assets/og/constellation-unfold.png" width="1200" height="630" alt="Orion as seen from Earth. The amber line links Betelgeuse at the shoulder to Alnitak in the belt.">
+          </noscript>
+        </div>
+        <figcaption class="caption" id="sky-caption">
+          <span class="caption__label">Figure 1</span>
+          <span class="caption__text"><span class="sky__hint" hidden>Drag the sky to turn Orion. </span>The amber line to Alnitak spans about 261 light-years.</span>
+          <a class="atlas-link text-link" href="/assets/constellation-unfold/atlas.html">Try the full atlas</a>
+        </figcaption>
+      </figure>
+
+      <div class="lead__guide">
+        <details class="toc toc-mini" name="guide">
+          <summary>Contents</summary>
+          <nav aria-label="Contents">
+            <ol class="toc__list" role="list">
+              <li><a href="#s01"><span class="toc__num">01</span><span class="toc__title">My dad’s computer</span></a></li>
+              <li><a href="#s02"><span class="toc__num">02</span><span class="toc__title">Oh, I know this sky</span></a></li>
+              <li><a href="#s03"><span class="toc__num">03</span><span class="toc__title">Where did the W go?</span></a></li>
+              <li><a href="#s04"><span class="toc__num">04</span><span class="toc__title">How I built the turn</span></a></li>
+              <li><a href="#s05"><span class="toc__num">05</span><span class="toc__title">Three turns around the sky</span></a></li>
+            </ol>
+          </nav>
+        </details>
+        <details class="facts" name="guide">
+          <summary>Project details</summary>
+          <dl class="meta">
+            <div class="meta__item"><dt>My role</dt><dd>I designed and built Constellation Unfold, an independent browser extension for Stellarium Web.</dd></div>
+            <div class="meta__item"><dt>Version 1.0</dt><dd>December 2026. Tested in Chrome and Edge on macOS.</dd></div>
+            <div class="meta__item"><dt>Atlas</dt><dd>88 Western constellations and 691 stars. The Big Dipper and 34 constellations can open directly from a matching sky view.</dd></div>
+            <div class="meta__item"><dt>Built with</dt><dd>JavaScript, Canvas 2D and Three.js for the camera and geometry.</dd></div>
+            <div class="meta__item meta__item--topics"><dt>Explore</dt><dd><a href="/assets/constellation-unfold/atlas.html">Try the full atlas</a> <a href="https://github.com/FriedFishZYr/Constellation-Unfold">View on GitHub</a></dd></div>
+          </dl>
+        </details>
+      </div>
+    </div>
+
+    <section class="sec" id="s01" aria-labelledby="s01-title">
+      <h2 class="h2" id="s01-title">My dad’s computer</h2>
+      <p>When I was little, my dad had a program on his computer that let me watch the stars move. I’d sit there looking for constellations, following them across the screen. I wish I could remember what the program was called. It might even have been an early version of Stellarium.</p>
+      <p>I do remember the name of the first star I got really curious about. Betelgeuse.</p>
+
+      <figure class="fig" id="memory">
+        <svg class="desk-doodle" viewBox="0 0 620 282" role="img" aria-labelledby="desk-title">
+          <title id="desk-title">Little me watching stars on my dad’s computer. A looping arrow points back to the screen. Wait, was this Stellarium?</title>
+          <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.8">
+            <!-- The big monitor on Dad’s desk -->
+            <path d="M142 202Q224 197 304 201T398 199M156 248C212 250 292 242 359 245L402 242M370 252l19 -1"/>
+            <path d="M183 168C184 146 179 113 183 68Q182 56 192 56C238 57 261 51 304 54Q316 53 317 66C316 103 321 132 317 169Q318 179 309 178C266 180 216 177 191 181Q181 181 183 168Z"/>
+            <path d="M312 55Q348 59 356 75C362 92 358 126 358 149Q357 163 318 176M212 181L208 193Q250 195 298 191L293 180M299 190l18 -9"/>
+            <path stroke-width="3.1" d="M197 68C224 69 273 62 302 67Q307 106 303 149C282 153 223 150 196 154Q190 111 197 68ZM330 84l-1 25M338 87q1 10 -1 20M346 90l-1 14M198 167l17 -1m8 0h2M299 163q-6 -2 -5 4t7 1q4 -4 -2 -5"/>
+            <!-- A bright point in a slowly turning sky -->
+            <path stroke-width="3" d="M214 89l-1 12m-5 -6 11 -1M282 124l2 11m-7 -5 12 -2M275 80h1m-43 1h1m-20 55 .5 .5M289 100h.1M246 125h1M258 110h.3"/>
+            <path d="M213 120Q239 115 262 82" stroke-width="2.5" stroke-dasharray="2 7"/>
+            <path fill="#ffcfaa" stroke="#bf492e" stroke-width="3" d="M242 92Q245 106 258 105Q245 107 244 121Q240 108 229 107Q241 104 242 92Z"/>
+            <!-- Keyboard and wired mouse -->
+            <path stroke-width="3.2" d="M161 214Q207 211 261 212L275 232Q233 236 143 234L159 214M146 235l2 4q77 2 126 -2l1 -4"/>
+            <path stroke-width="3" d="M171 220l3 0m9 -1h4m8 0 4 -.3m8 0h4m8 0h4m7 0h4m8 0 7 .5M165 227h6m10 0 7 -.3m9 .2 34 -.4m11 -.4 14 .2"/>
+            <path stroke-width="3.3" d="M315 216C306 194 372 202 342 174M309 214Q320 207 328 218L336 231Q319 237 303 233Q301 221 309 214ZM316 216l1 4"/>
+            <!-- Me, leaning in -->
+            <path fill="#fff" d="M39 267C40 225 47 203 76 188L76 170L102 176L105 191Q129 193 141 217L119 232L112 267"/>
+            <path stroke-width="3" d="M68 196Q91 217 112 194M90 224Q99 235 116 238M54 251l1 9"/>
+            <path fill="#fff" d="M103 231C114 246 123 246 140 244L180 241Q188 241 187 235Q191 228 184 228Q180 224 171 226C179 219 173 216 167 220L154 228L133 226L130 222"/>
+            <path stroke-width="2.5" d="M187 235l-7 .2M184 229l-6 .7"/>
+            <path fill="#fff" d="M74 178C47 169 39 144 45 118C48 85 87 68 118 83C139 93 143 110 145 128L155 140Q156 144 144 146C143 165 137 181 104 182"/>
+            <path fill="#fff" d="M75 173Q62 183 49 171L54 166Q32 160 30 135L39 138Q21 115 43 91Q50 81 71 78L62 69Q86 62 103 74Q108 66 122 69L115 76Q144 74 151 102Q139 109 123 98L126 110Q106 107 100 97Q99 117 87 131C75 115 59 131 71 145Q76 150 82 147"/>
+            <path stroke-width="3.2" d="M50 97q-14 9 -8 26M62 90q-18 21 -11 45M73 88Q49 115 62 154M85 90q-13 11 -15 26M93 93l-10 20M45 144q5 13 18 16M76 134l4 4M117 120q6 -5 12 -1M132 156q-5 7 -14 4"/>
+            <path stroke-width="7" d="M128 133l.1 .7"/>
+            <path stroke="#bf492e" stroke-width="2.7" d="M110 145l-2 5m9 -5 -2 5"/>
+            <path stroke-width="3.3" d="M133 61l2 -14m8 20 10 -15m-2 24 12 -4"/>
+            <!-- A memory, with a question mark -->
+            <path stroke-width="3.3" d="M477 102C476 61 448 28 424 41C400 55 424 84 437 54C451 17 362 7 306 39M318 24L302 41Q310 43 325 42"/>
+            <path stroke="#bf492e" stroke-width="3" d="M425 205Q491 192 563 192M507 201l33 -3"/>
+          </g>
+          <text class="hand" text-anchor="middle" fill="#161719" transform="translate(491 143) rotate(-5)">
+            <tspan x="0">wait, was this</tspan>
+            <tspan x="0" dy="38">Stellarium?</tspan>
+          </text>
+        </svg>
+        <figcaption class="caption">
+          <span class="caption__label">Figure 2</span>
+          <span class="caption__text">My first planetarium fit on my dad’s desk.</span>
+        </figcaption>
+      </figure>
+
+      <p>Years later, during my undergrad, I got to observe Orion for a class. I found the three stars of the belt first. Then, up at the shoulder, there was Betelgeuse. Seeing it in the night sky felt a little like running into someone I knew from home.</p>
+
+      <figure class="fig orbit-photo" id="orion-photo">
+        <div class="orbit-photo__frame">
+          <img src="/assets/constellation-unfold/orion-nyberg.jpg" width="1024" height="1544" loading="lazy" decoding="async"
+               alt="Orion above Earth’s glowing horizon and city lights. Three blue stars form a steep diagonal near the center. Betelgeuse shines orange to their lower left.">
+          <svg class="orbit-photo__notes" viewBox="0 0 1024 1544" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <g stroke="#b1d6ff" stroke-width="5">
+              <path d="M470 464C488 451 520 501 541 534Q582 599 548 602C528 608 500 564 481 534Q446 482 472 460"/>
+              <path d="M666 384Q650 430 613 436C579 439 578 402 603 411Q622 422 599 451L550 491M552 468Q550 484 545 496L571 492"/>
+            </g>
+            <text x="425" y="376" transform="rotate(-5 425 376)" fill="#c2e1ff">Orion’s belt</text>
+            <g stroke="#ffd092" stroke-width="5">
+              <path d="M162 658C200 646 218 699 194 716C171 735 135 708 143 681Q147 664 169 660"/>
+              <path d="M429 817C379 855 302 840 285 811C271 786 310 774 307 801C300 839 241 782 206 736M231 742L202 730L208 756"/>
+            </g>
+            <text x="385" y="795" transform="rotate(-4 385 795)" fill="#ffd092">Betelgeuse!</text>
+          </svg>
+        </div>
+        <figcaption class="caption">
+          <span class="caption__label">Figure 3</span>
+          <span class="hand">See the belt?</span>
+          <span class="caption__text">Orion is lying on its side here. Follow the three blue stars down the middle, then look to the left for the warm glow of Betelgeuse.</span>
+          <label class="orbit-photo__switch">
+            <input type="checkbox" checked> Show my notes
+          </label>
+          <span class="orbit-photo__credit">Photo by NASA astronaut Karen Nyberg aboard the International Space Station, via <a href="https://www.universetoday.com/articles/the-stars-of-orion-seen-blazing-from-orbit">Universe Today</a>.</span>
+        </figcaption>
+      </figure>
+
+      <p>The universe is amazing, right? I can spend a long time thinking about how big it is, and even longer thinking about how much of it is empty. Where does that leave us? What makes a life meaningful on a scale like that?</p>
+      <p>It’s funny. Give me a whole universe to think about and I’ll still go looking for the same star.</p>
+    </section>
+
+    <section class="sec" id="s02" aria-labelledby="s02-title">
+      <h2 class="h2" id="s02-title">Oh, I know this sky</h2>
+      <p>One day, quite by accident, I stumbled across <a href="https://stellarium.com/sky/">Stellarium Web</a>. I clicked through, and for a second I was back at my dad’s computer.</p>
+      <p>I went straight to Orion. There was Betelgeuse, right where I’d left it.</p>
+
+      <figure class="fig" id="rediscovery">
+        <svg class="doodle" viewBox="0 -25 620 261" role="img" aria-labelledby="sketch-title">
+          <title id="sketch-title">A scribbled computer with Orion on the screen. An arrow loops out to a big, red, pencil-shaded Betelgeuse. Hello again!</title>
+          <g transform="rotate(-3 149 116)" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <g stroke-width="4.3">
+              <path d="M44 165Q39 147 44 98T48 33Q50 23 61 28C103 30 147 22 189 27S259 21 259 34C264 59 254 101 259 128L261 158Q263 170 247 167C201 166 183 170 110 167Q76 165 49 169"/>
+              <path d="M143 171Q146 185 141 198M165 168L167 197M109 202C143 198 152 204 193 198"/>
+              <path d="M59 143Q102 138 140 142T244 142M229 154l3 -1"/>
+            </g>
+            <path stroke-width="2" d="M118 54L136 94L127 121M136 94L147 90L156 85L183 119M156 85L168 61L149 44L118 54"/>
+            <path stroke-width="6.8" d="M136 94h1M147 90h.4M156 85l.1 -.2M183 119h.4M127 121h.1M168 61h1M149 44h.1"/>
+            <path stroke-width="2.8" d="M78 54l1 10m-4 -5 8 -1m-10 51h.5m20 -21 1 1m12 39h.5m100 -76h1m19 42 1 11m-6 -6 11 -1m-28 -19h1m-9 43h.7"/>
+            <path stroke="#bf492e" stroke-width="10" d="M118 54l.4 .2"/>
+            <path stroke="#bf492e" stroke-width="2.6" d="M113 41C97 49 103 70 119 67S139 40 115 42"/>
+            <path stroke-width="2.9" d="M261 124C303 133 239 212 301 193Q324 183 326 168M306 163Q313 145 328 153Q337 156 342 174C325 181 309 179 303 175ZM321 158l2 5"/>
+          </g>
+          <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <path stroke-width="3.2" d="M123 37C143 -36 333 -19 310 70C299 108 258 71 305 56Q333 48 373 70M354 52Q382 68 373 73L353 79"/>
+            <g transform="rotate(-12 445 80)">
+              <path fill="#ffcfaa" stroke-width="4.2" d="M416 32C381 51 379 116 420 132C457 148 503 119 500 78C500 46 472 20 429 24"/>
+              <path stroke="#c65336" stroke-width="5.5" d="M405 62Q410 82 409 101M420 43C423 67 418 92 425 115M440 43Q440 117 445 119M456 45C462 75 455 89 463 111M475 59Q474 72 479 93"/>
+              <path stroke-width="3.8" d="M507 45l17 -15m-7 36 24 -4m-26 27 12 5"/>
+            </g>
+            <path stroke="#bf492e" stroke-width="2.7" d="M421 213Q453 202 536 197M489 209l28 -4"/>
+          </g>
+          <text class="hand" x="367" y="201" transform="rotate(-6 367 201)">hello again!</text>
+        </svg>
+        <figcaption class="caption">
+          <span class="caption__label">Figure 4</span>
+          <span class="caption__text">Betelgeuse, drawn roughly in proportion to how happy I was to see it.</span>
+        </figcaption>
+      </figure>
+
+      <p>This time I got stuck on the little line from Betelgeuse down to Orion’s belt. I could cover it with my finger. How much space was I covering up?</p>
+      <p>I wanted to reach into the screen, grab Orion by the shoulder and turn it sideways. That’s how I started building Constellation Unfold.</p>
+    </section>
+
+    <section class="sec" id="s03" aria-labelledby="s03-title">
+      <h2 class="h2" id="s03-title">Where did the W go?</h2>
+      <p>I got the Big Dipper turning first. Then I tried Cassiopeia. I figured I’d know right away if something was off. How hard could it be to keep track of five stars in the shape of a W?</p>
+      <p>I turned it a little, and the W fell apart.</p>
+      <p>Try this. Hold your thumb out at arm’s length. Line it up with a doorframe and close one eye. Now switch eyes. Your thumb jumps sideways against the doorframe. Bring it closer to your nose and try again. It jumps even farther.</p>
+      <p>That apparent shift is called <a href="https://blogs.esa.int/rocketscience/2013/06/19/charting-the-heavens-with-gaia/">parallax</a>. Your two eyes see the world from slightly different places. The closer something is, the bigger the shift.</p>
+      <p>The same thing happens with Cassiopeia. Turning your head won’t change the shape of the W. You have to change where you’re looking from. Keep looking in the same direction, freeze all five stars and slide ten light-years to the left. A light-year is the distance light travels in a year. We’re taking a very big step.</p>
+
+      <figure class="fig" id="parallax">
+        <div class="experiment">
+          <svg viewBox="0 0 520 204" role="img" aria-labelledby="shift-title">
+            <title id="shift-title">Cassiopeia. When you move left, nearby Caph shifts about ten times as far to the right as distant HIP 4427.</title>
+            <g stroke-linejoin="round" stroke-linecap="round" fill="none">
+              <polyline class="experiment__trace" points="48,81 117,130 174,105 235,160 280,86" stroke="#838d98" stroke-width="2" stroke-dasharray="4 6" opacity="0"/>
+              <polyline class="experiment__w" points="48,81 117,130 174,105 235,160 280,86" stroke="#25292d" stroke-width="2.8"/>
+              <g class="experiment__stars" fill="none">
+                <circle fill="#25292d" r="5.5" transform="translate(48 81)"/>
+                <circle fill="#25292d" r="5.5" transform="translate(117 130)"/>
+                <g transform="translate(174 105)" color="#25589a">
+                  <circle r="8" stroke="currentColor" stroke-width="2.2" fill="#abcef4"/>
+                  <path stroke="currentColor" stroke-width="2" d="M-4 -3l2 8M0 -5l2 8M-8 -16q-21 -15 -13 -38m8 25 5 13 -14 -3"/>
+                  <text fill="currentColor" x="-29" y="-64" text-anchor="middle" transform="rotate(-3 -29 -64)">HIP 4427</text>
+                </g>
+                <circle fill="#25292d" r="5.5" transform="translate(235 160)"/>
+                <g transform="translate(280 86)" color="#ad3d1f">
+                  <path fill="#ffbd8c" stroke="currentColor" stroke-width="2.3" d="M-5 -8C-18 1 -3 17 7 7S5 -12 -4 -9Z"/>
+                  <path stroke="currentColor" stroke-width="2" d="M-6 -2l2 7M-2 -6l3 12M3 -5l3 7M12 -14q17 -9 10 -22m2 21 -13 2 3 -12"/>
+                  <text fill="currentColor" x="13" y="-45" text-anchor="middle" transform="rotate(4 13 -45)">Caph</text>
+                </g>
+              </g>
+            </g>
+          </svg>
+          <div class="experiment__controls" hidden>
+            <button type="button" data-offset="0">Earth</button>
+            <input type="range" min="0" max="10" step="0.1" value="0" aria-label="Distance traveled from Earth in light-years">
+            <button type="button" data-offset="10">10 light-years</button>
+          </div>
+        </div>
+        <figcaption class="caption">
+          <span class="caption__label">Figure 5</span>
+          <span class="caption__text">Caph is about 55 light-years from Earth. HIP 4427 is about 549. <span class="experiment__hint" hidden>Drag to the right or tap either end. The dashed W marks the view from Earth.</span></span>
+        </figcaption>
+      </figure>
+
+      <p>Caph is our thumb. It slides about ten times as far across the drawing as HIP 4427 does. Imagine pointing one finger at Caph and another at HIP 4427 as you move. Your fingers would have to spread apart to keep pointing at them. That changing angle is what pulls the W apart.</p>
+      <p>Astronomers can work backwards from that shift to estimate a star’s distance. As Earth goes around the Sun, we get two different vantage points six months apart. The shift is tiny. Measuring it was one of the jobs of <a href="https://www.esa.int/Science_Exploration/Space_Science/Hipparcos_science_highlights">ESA’s Hipparcos satellite</a>, the source of the measurements I used.</p>
+      <p>So where did the W go? We left it back on Earth. <a href="https://science.nasa.gov/universe/stories/quick-reads/discovering-the-universe-through-the-constellation-orion/">NASA’s guide to Orion</a> makes the same point. From elsewhere in our galaxy, “you might see an entirely different pattern!”</p>
+    </section>
+
+    <section class="sec" id="s04" aria-labelledby="s04-title">
+      <h2 class="h2" id="s04-title">How I built the turn</h2>
+      <p>I needed two things for each star. Which way do I look, and how far do I go? Imagine stretching a thread from Earth toward each point of light. The catalog tells me where along each thread to tie a knot. Connect the knots and I have a constellation I can turn.</p>
+      <p>The trick was getting the turn to start on <em>your</em> sky. A screenshot can tell me where the dots are on your screen. The distances have to come from somewhere else.</p>
+
+      <figure class="fig fig--wide" id="pipeline">
+        <div class="pipeline">
+          <div class="pipeline__row">
+            <h3>Building the atlas <span>Before installation</span></h3>
+            <ol role="list">
+              <li>
+                <svg viewBox="0 0 112 78" aria-hidden="true">
+                  <path fill="#fffefa" d="M13 18L39 10 66 19 94 9Q96 32 97 57L69 67 42 59 15 68Q12 46 13 18Z"/>
+                  <path d="M39 12Q42 32 42 59M66 19L69 65"/>
+                  <path class="ink-blue" d="M23 31L35 48 53 33 73 47 83 25"/>
+                  <path stroke-width="5.8" d="M23 31h.5M35 48h.1M53 33h.3M73 47h.2M83 25h.2"/>
+                  <path class="ink-amber" d="M24 48l1 9m-5-4 9-1m49 5h.6m-24-9h.2M90 38h.2M46 23h.5"/>
+                </svg>
+                <strong>Read the sky maps</strong>
+                <span>Stellarium’s lines and star names</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 112 78" aria-hidden="true">
+                  <path fill="#fffefa" d="M17 20Q36 16 53 16L56 58 20 63Z"/>
+                  <path d="M22 24L47 21M25 49l20-3M26 55l12-2"/>
+                  <path fill="#ffe1ba" d="M35 27C34 34 32 36 25 37Q34 38 36 44Q38 36 44 35Q36 35 35 27Z"/>
+                  <path fill="#fffefa" d="M62 13L96 17 91 62Q75 59 57 59Z"/>
+                  <path d="M68 22l21 2M67 30l14 1M66 38l20 2M67 53l12 1"/>
+                  <path class="ink-blue" d="M42 11C50 1 64 3 72 9m-1-6 2 7-8 1M74 63Q58 77 38 66m5 6-6-7 9-1"/>
+                  <path class="ink-amber" d="M65 46l20 2"/>
+                </svg>
+                <strong>Match star IDs</strong>
+                <span>Add Hipparcos distance estimates</span>
+              </li>
+              <li class="pipeline__data">
+                <svg viewBox="0 0 112 78" aria-hidden="true">
+                  <g id="catalog-sketch">
+                    <path fill="#fefcf7" d="M27 15Q22 16 24 23L30 62Q31 69 39 67L86 60 79 9Z"/>
+                    <path d="M31 62Q45 58 83 55M34 63L81 58"/>
+                    <path fill="#d9eaff" d="M25 19Q24 16 30 15L79 8 85 54 35 60Q31 60 30 63Z"/>
+                    <path d="M33 17L39 58M47 46l20-3"/>
+                    <path d="M45 31L56 37 62 26 72 34"/>
+                    <path stroke-width="5" d="M45 31h.2M56 37h.2M62 26h.2M72 34h.2"/>
+                    <path class="ink-amber" d="M71 61l1 9 4-4 5 3-1-9"/>
+                  </g>
+                  <path d="M90 16l6-6m-5 14 9-2M19 35l-6-2"/>
+                </svg>
+                <strong>Save the catalog</strong>
+                <span>691 stars in 88 constellations</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 112 78" aria-hidden="true">
+                  <path fill="#fffefa" d="M25 30L54 21 85 30 84 55 56 68 26 57Z"/>
+                  <path d="M26 30L56 40 85 30M56 40Q57 54 56 67"/>
+                  <path fill="#ffebd2" d="M56 40L69 49 98 40 85 30ZM56 40L43 49 14 40 25 30Z"/>
+                  <path d="M56 21L43 13 14 19 25 30M55 21L68 13 96 20 85 30M35 51l12 4"/>
+                  <path class="ink-blue" d="M51 5Q50 10 45 10Q51 11 51 17Q52 11 57 10Q52 10 51 5ZM61 4l1 3M35 8l3 2"/>
+                </svg>
+                <strong>Bundle the viewer</strong>
+                <span>Extension and standalone atlas</span>
+              </li>
+            </ol>
+          </div>
+          <div class="pipeline__row">
+            <h3>Unfolding a constellation <span>In your browser</span></h3>
+            <ol role="list">
+              <li>
+                <svg viewBox="0 0 112 78" aria-hidden="true">
+                  <path d="M17 30L18 15 34 14M76 14L94 15 93 29M93 48L94 62 77 63M36 63L17 62 17 47"/>
+                  <path stroke-width="6.5" d="M29 32h.2M41 45h.3M56 37h.2M69 49h.2M82 28h.2"/>
+                  <path class="ink-blue" d="M41 22h.4M56 54h.4M78 56h.2M33 51h.2M65 23l1 6m-4-3h7"/>
+                  <path class="ink-amber" d="M24 28l-3-3m9 0v-5m5 6 3-3"/>
+                </svg>
+                <strong>Read one frame</strong>
+                <span>Find points of light on screen</span>
+              </li>
+              <li class="pipeline__data">
+                <svg viewBox="0 0 112 78" aria-hidden="true">
+                  <use href="#catalog-sketch" transform="translate(-8 0)"/>
+                  <path stroke-width="7" d="M86 48L99 64"/>
+                  <path fill="#fffefa" d="M73 16C48 16 45 54 72 55C100 56 99 15 73 16Z"/>
+                  <path d="M60 32L66 39 73 35 79 42 86 31"/>
+                  <path stroke-width="4.4" d="M60 32h.1M66 39h.1M73 35h.1M79 42h.1M86 31h.1"/>
+                  <path class="ink-amber" d="M90 15l4-5m1 12 6-2"/>
+                </svg>
+                <strong>Match the pattern</strong>
+                <span>Check the dots against the catalog</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 112 78" aria-hidden="true">
+                  <path class="ink-blue" stroke-width="1.7" stroke-dasharray="4 4" d="M24 57L40 16M25 58L70 31M26 59L96 55"/>
+                  <path d="M41 16L70 31 96 55"/>
+                  <path stroke-width="7" d="M40 16h.2M70 31h.3M96 55h.2"/>
+                  <path fill="#d9eaff" d="M21 46C6 45 7 69 21 69C35 69 36 46 21 46Z"/>
+                  <path d="M17 48L21 53 18 57 13 55M30 55L24 55 21 60 25 64 23 68"/>
+                  <path class="ink-amber" d="M79 18l5-6m-11 4 1-8m10 17 7-2"/>
+                </svg>
+                <strong>Place the stars</strong>
+                <span>Use direction and distance</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 112 78" aria-hidden="true">
+                  <path class="ink-blue" d="M35 28L44 40 58 26 66 40 79 22"/>
+                  <path stroke-width="6" d="M35 28h.3M44 40h.2M58 26h.3M66 40h.2M79 22h.3"/>
+                  <path class="ink-blue" d="M22 46C-7 17 98 3 99 32Q100 44 77 51m6-9-8 10 12 2"/>
+                  <path fill="#fffefa" d="M22 47L29 46 31 40 42 39 45 44 53 44 56 62 24 66Z"/>
+                  <path d="M39 48C30 47 30 63 40 61C49 60 48 47 39 48ZM48 49h2"/>
+                  <path class="ink-amber" d="M60 57l10-3M61 62h5"/>
+                </svg>
+                <strong>Turn the view</strong>
+                <span>Move the camera and redraw</span>
+              </li>
+            </ol>
+          </div>
+        </div>
+        <figcaption class="caption">
+          <span class="caption__label">Figure 6</span>
+          <span class="caption__text">The blue books represent the same catalog. In Stellarium, <strong>Unfold in 3D</strong> can match 34 constellations and the Big Dipper to the stars on your screen. You can also open all 88 constellations directly from the atlas without a screen capture.</span>
+        </figcaption>
+      </figure>
+
+      <p>I used a Python script to pair Stellarium’s line drawings with the Hipparcos measurements. Each star has a catalog number, so I could find the right star even if it didn’t have a familiar name. I bundled the result with the extension. All the matching happens locally.</p>
+      <p>Once the stars are in place, I use Three.js to move a virtual camera around them. For each frame, I work out where the stars would appear from there and draw the dots and lines on a flat canvas. The slider controls the camera’s angle.</p>
+      <p>Which brings me back to my missing W. In the first version I dropped lines from each star to a grid. I’d learned how high the stars were above an imaginary floor. I still couldn’t tell which bit of the W I was looking at.</p>
+      <p>So I drew Cassiopeia twice. In the second copy I put all five stars at the same distance from Earth. The two drawings line up from home. As you turn, a fine line connects each real star to its place on the faint W.</p>
+
+      <figure class="fig fig--wide" id="cassiopeia">
+        <fieldset class="comparison">
+          <legend class="visually-hidden">Compare two versions of Cassiopeia at 48 degrees</legend>
+          <label><input type="radio" name="cassiopeia" value="early">Early view</label>
+          <label><input type="radio" name="cassiopeia" value="revised" checked>Revised view</label>
+          <div class="comparison__panels">
+            <a href="/assets/constellation-unfold/cas-04.webp">
+              <img src="/assets/constellation-unfold/cas-04.webp" width="1760" height="1100" decoding="async" loading="lazy"
+                   alt="Version 0.4. Cassiopeia seen at 48 degrees looks like a long narrow line above a grid. Enlarge the early view.">
+              <svg class="comparison__ink" viewBox="0 0 880 550" fill="none" aria-hidden="true">
+                <text x="250" y="398" transform="rotate(-5 250 398)">my imaginary floor</text>
+                <path d="M298 358Q254 319 214 325m11 -8 -12 8 12 4"/>
+              </svg>
+            </a>
+            <a href="/assets/constellation-unfold/cas-06.webp">
+              <img src="/assets/constellation-unfold/cas-06.webp" width="1760" height="1100" decoding="async" loading="lazy"
+                   alt="Version 0.6. A faint W in the blue oval gives each star a place in the original drawing. Enlarge the revised view.">
+              <svg class="comparison__ink" viewBox="0 0 880 550" fill="none" aria-hidden="true">
+                <text x="522" y="175" transform="rotate(-4 522 175)">there’s the W</text>
+                <path d="M571 192Q555 235 471 257m10 -10 -11 10 15 2"/>
+                <path d="M379 273L399 294 419 280 438 303 456 270" stroke-dasharray="4 4"/>
+              </svg>
+            </a>
+          </div>
+        </fieldset>
+        <figcaption class="caption">
+          <span class="caption__label">Figure 7</span>
+          <span class="caption__text">Cassiopeia at 48° in versions 0.4 and 0.6. I’ve traced the faint W in the revised view. Select either image to see the original.</span>
+        </figcaption>
+      </figure>
+
+      <p>I spent a surprising amount of time slowing the animation down and watching those last few pixels. Here are a few things I caught along the way.</p>
+
+      <table class="decisions">
+        <caption class="visually-hidden">Problems I noticed while testing and the changes I made</caption>
+        <thead>
+          <tr><th scope="col">What I saw</th><th scope="col">What I changed</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>A satellite icon nudged the apparent center of Caph by two pixels.</td>
+            <td>If I can’t match every star with confidence, the viewer opens a separate model and tells you it couldn’t match your sky.</td>
+          </tr>
+          <tr>
+            <td>At one-eighth speed, the sky faded back in while some stars were still 120 pixels from home.</td>
+            <td>I held the fade until the stars landed back on their original dots.</td>
+          </tr>
+          <tr>
+            <td>My window for looking at the sky covered most of the sky.</td>
+            <td>I made the viewer movable and resizable, with a compact starting size of 440 × 400 pixels.</td>
+          </tr>
+          <tr>
+            <td>I typed “Betel” and got Orion with a lovely ring around Rigel.</td>
+            <td>When a few letters identify just one star, pressing Enter takes you straight to it.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="sec" id="s05" aria-labelledby="s05-title">
+      <h2 class="h2" id="s05-title">Three turns around the sky</h2>
+      <p>If we were sitting at the same computer, I’d start with the W. Then I’d hand you the mouse.</p>
+
+      <figure class="fig fig--wide" id="atlas">
+        <div class="tour">
+          <div class="tour__nav" hidden>
+            <div role="tablist" aria-label="Constellation demos">
+              <button type="button" role="tab" id="cas-tab" aria-controls="cas-view" aria-selected="true">Cassiopeia</button>
+              <button type="button" role="tab" id="ori-tab" aria-controls="ori-view" aria-selected="false" tabindex="-1">Orion</button>
+              <button type="button" role="tab" id="cyg-tab" aria-controls="cyg-view" aria-selected="false" tabindex="-1">Cygnus</button>
+            </div>
+            <div class="tour__paging">
+              <span aria-hidden="true" class="tour__count">01 / 03</span>
+              <button type="button" aria-label="Previous constellation" data-step="-1">
+                <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M17 10H3m6-6-6 6 6 6"/></svg>
+              </button>
+              <button type="button" aria-label="Next constellation" data-step="1">
+                <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg>
+              </button>
+            </div>
+            <span class="tour__status visually-hidden" aria-live="polite"></span>
+          </div>
+
+          <template id="film-controls">
+            <div class="film__bar">
+              <button type="button" class="film__play" aria-label="Play video">
+                <svg viewBox="0 0 20 20" aria-hidden="true">
+                  <path class="film__start" d="M6 3l11 7-11 7Z" fill="currentColor"/>
+                  <path class="film__pause" d="M7 4v12m6-12v12" stroke="currentColor" stroke-width="3"/>
+                </svg>
+              </button>
+              <input type="range" min="0" max="1" value="0" step="any" aria-label="Video position" disabled>
+              <span class="film__time" aria-hidden="true">0:00</span>
+              <button type="button" class="film__expand" aria-label="Enter fullscreen">
+                <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+                  <path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/>
+                </svg>
+              </button>
+            </div>
+          </template>
+          <div class="tour__views">
+            <div class="tour__view" id="cas-view">
+              <div class="film">
+                <video controls playsinline muted preload="none" width="1760" height="1100"
+                       aria-label="Cassiopeia demo" aria-describedby="cas-description"
+                       poster="/assets/constellation-unfold/cassiopeia.webp?v=live60" src="/assets/constellation-unfold/cassiopeia.mp4?v=live60">
+                  <a href="/assets/constellation-unfold/cassiopeia.mp4?v=live60">Watch the Cassiopeia demo</a>
+                </video>
+              </div>
+              <div class="tour__copy">
+                <h3>Cassiopeia <span>From the sky to 90°</span></h3>
+                <p id="cas-description">I search for Schedar in Stellarium, zoom in once and click <strong>Unfold in 3D</strong>. Watch the short amber stroke of the W as I turn it sideways. Its two stars are about 322 light-years apart. When I close the viewer, all five stars settle back into the sky.</p>
+              </div>
+            </div>
+            <div class="tour__view" id="ori-view">
+              <div class="film">
+                <video controls playsinline muted preload="none" width="1760" height="1100"
+                       aria-label="Orion demo" aria-describedby="ori-description"
+                       poster="/assets/constellation-unfold/orion.webp?v=live60" src="/assets/constellation-unfold/orion.mp4?v=live60">
+                  <a href="/assets/constellation-unfold/orion.mp4?v=live60">Watch the Orion demo</a>
+                </video>
+              </div>
+              <div class="tour__copy">
+                <h3>Orion <span>Back to Betelgeuse</span></h3>
+                <p id="ori-description">I open <strong>3D Atlas</strong> and type five letters, <strong>Betel</strong>. There’s Orion. As it turns, I follow the line from Betelgeuse to Alnitak, about 261 light-years long. I return to <strong>Earth</strong> and click <strong>Show in Stellarium</strong>. There’s my old friend, just above the horizon.</p>
+              </div>
+            </div>
+            <div class="tour__view" id="cyg-view">
+              <div class="film">
+                <video controls playsinline muted preload="none" width="1760" height="1100"
+                       aria-label="Cygnus demo" aria-describedby="cyg-description"
+                       poster="/assets/constellation-unfold/cygnus.webp?v=live60" src="/assets/constellation-unfold/cygnus.mp4?v=live60">
+                  <a href="/assets/constellation-unfold/cygnus.mp4?v=live60">Watch the Cygnus demo</a>
+                </video>
+              </div>
+              <div class="tour__copy">
+                <h3>Cygnus <span>One pair, two scales</span></h3>
+                <p id="cyg-description">On Deneb’s star card I choose <strong>View in 3D</strong>. I expand the window, drag Cygnus to 90° and switch from <strong>True scale</strong> to <strong>Compressed</strong>. Deneb and Sadr move closer on screen. The distance between them still reads 454.3 light-years.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <figcaption class="caption">
+          <span class="caption__label">Figure 8</span>
+          <span class="caption__text">I recorded these three demos on <a href="https://stellarium.com/sky/">Stellarium Web</a> with Constellation Unfold 1.0 installed. The atlas uses Hipparcos distance estimates, so a star’s distance from Earth can differ from the one on its Stellarium card.</span>
+        </figcaption>
+      </figure>
+
+      <p>My favorite part is still the trip back. I like watching those three dots settle into a belt and seeing Betelgeuse take its place at the shoulder.</p>
+      <p>I still wonder where we fit in all that space. When I drag the slider back to Earth, I can see one small part of the answer. Where we’re standing is part of the drawing.</p>
+
+      <aside class="try-project" id="try" aria-labelledby="try-title">
+        <img src="/assets/constellation-unfold/icon-128.png" alt="" width="64" height="64" loading="lazy">
+        <h3 id="try-title">Try Constellation Unfold</h3>
+        <p>Start where I did. Search for <strong>Betelgeuse</strong> in the atlas and press <strong>Enter</strong>. Choose <strong>Earth</strong>, then slide toward <strong>Side</strong> to see Orion unfold. You can explore all 88 constellations without installing anything.</p>
+        <div class="try-project__actions">
+          <a class="plate-link" href="/assets/constellation-unfold/atlas.html">Open the atlas
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg>
+          </a>
+          <a href="https://github.com/FriedFishZYr/Constellation-Unfold">View on GitHub
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg>
+          </a>
+        </div>
+        <p class="try-project__install">Want it in Stellarium Web? <a href="https://github.com/FriedFishZYr/Constellation-Unfold/releases/tag/v1.0.0">Get the extension and setup guide</a> for Chrome or Edge on desktop.</p>
+      </aside>
+      <p class="return"><a href="#orion">Back to Orion</a></p>
+    </section>
+
+    <aside class="sources" aria-labelledby="sources-label">
+      <h2 class="small-label" id="sources-label">Project and data</h2>
+      <p>Constellation Unfold is an independent extension for <a href="https://stellarium.com/sky/">Stellarium Web</a>.</p>
+      <p>Figure 1 uses eight stars from Orion against an illustrated sky. The hollow marker has uncertain depth. Figure 5 is my drawing of Cassiopeia, using the same catalog. Positions and distance estimates come from F. van Leeuwen’s Hipparcos-2 catalog via VizieR. Lines follow the Western constellation drawing and don’t imply a physical connection.</p>
+      <p>Figure lines and names adapted from the Stellarium team’s Western and Modern sky cultures, shared under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. See <a href="https://github.com/FriedFishZYr/Constellation-Unfold/blob/main/data/CREDITS.md">catalog credits and limitations</a>.</p>
+    </aside>
+
+    <!-- ===== Next piece =====
+         js/shell.js replaces this link with the piece that follows this
+         one in its list of pieces. -->
+    <nav class="next" aria-label="More work" data-next>
+      <a class="text-link text-link--16" href="/#work">All work</a>
+    </nav>
+  </main>
+
+  <!-- ===== Footer (the same on every page) =====
+       js/shell.js fills the Work list from its list of pieces, and copies
+       the Contact list into the header's Contact menu (all but Resume). -->
+  <footer class="ftr" id="contact">
+    <div class="wrap ftr__grid">
+      <div class="ftr__id">
+        <p class="ftr__name">Yinran Zhu</p>
+        <p class="ftr__sub">MS in Learning Engineering, Human-Computer Interaction Institute, Carnegie Mellon University</p>
+      </div>
+      <div class="ftr__col">
+        <p class="ftr__head">Work</p>
+        <ul role="list" data-work-links>
+          <li><a href="/#work">All work</a></li>
+        </ul>
+      </div>
+      <div class="ftr__col">
+        <p class="ftr__head">Contact</p>
+        <ul role="list" data-contact>
+          <li><span class="ftr__label">Jobs</span> <a href="mailto:zhuyinran1231@gmail.com">zhuyinran1231@gmail.com</a></li>
+          <li><span class="ftr__label">School</span> <a href="mailto:yinranz@andrew.cmu.edu">yinranz@andrew.cmu.edu</a></li>
+          <li><a href="https://www.linkedin.com/in/yinranzhu">LinkedIn</a></li>
+          <li><a href="https://github.com/FriedFishZYr">GitHub</a></li>
+          <li data-footer-only><a href="https://drive.google.com/file/d/1l5Z5rIMV2v2IKHI8S34vDG504DHgXbMt/view?usp=drive_link">Resume</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap ftr__base">
+      <a class="ftr__top" href="#top">Back to top</a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" shape-rendering="crispEdges">
+  <title>Flick, low-fi</title>
+  <desc>A turquoise comet taking a running step toward a coral spark.</desc>
+  <!-- Three pixels per cell at the header's 48px size. -->
+  <g id="flick">
+    <path transform="translate(-2 0) scale(3)" fill="#09b6c6" d="M4 1H7V2H5V4H6V5H7V4H10V5H11V6H12V10H13V9H15V11H12V12H10V15H8V13H6V14H3V12H5V11H2V10H4V9H3V8H2V7H1V4H2V3H3V2H4Z"/>
+    <!-- One-pixel lids stay visible during the blink. -->
+    <path fill="#101418" d="M16 25h3v1h-3ZM25 22h3v1h-3Z"/>
+  </g>
+  <g id="eyes" fill="#101418">
+    <path d="M16 24h3v3h-3ZM25 21h3v3h-3Z"/>
+  </g>
+  <g id="spark" transform="translate(-2 0) scale(3)">
+    <path fill="#e15836" d="M14 5h1v1h1v1h-1v1h-1v-1h-1v-1h1Z"/>
+  </g>
+</svg>

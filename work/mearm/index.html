@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>MeArm Classroom Motion Lab case study — Yinran Zhu</title>
-  <meta name="description" content="MeArm Classroom Motion Lab links beginner Arduino commands to a 3D motion preview, so students can predict, explain, and revise before testing on hardware.">
+  <title>3D robot arm preview — MeArm — Yinran Zhu</title>
+  <meta name="description" content="Students can step through their code one command at a time and see how each line moves a virtual robot arm.">
   <link rel="canonical" href="https://friedfishzyr.github.io/work/mearm/">
 
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Yinran Zhu">
-  <meta property="og:title" content="Making robot code visible to beginners — MeArm case study">
-  <meta property="og:description" content="MeArm Classroom Motion Lab links beginner Arduino commands to a 3D motion preview, so students can predict, explain, and revise before testing on hardware.">
+  <meta property="og:title" content="3D robot arm preview — MeArm">
+  <meta property="og:description" content="Students can step through their code one command at a time and see how each line moves a virtual robot arm.">
   <meta property="og:url" content="https://friedfishzyr.github.io/work/mearm/">
   <meta property="og:image" content="https://friedfishzyr.github.io/assets/og/mearm.png">
   <meta property="og:image:width" content="1200">
@@ -31,22 +31,21 @@
   <link rel="stylesheet" href="/css/case-study.css?v=20261213-1">
   <link rel="stylesheet" href="/css/mearm.css?v=20261213-1">
   <script>document.documentElement.classList.add("js");</script>
-  <script src="/js/shell.js" defer></script>
+  <script src="/js/shell.js?v=20261220-7" defer></script>
   <script src="/js/article.js?v=20261211-4" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <!-- ===== Header (the same on every page) =====
-       Flick links home. js/shell.js handles the menus and the bar on scroll. -->
+       The hourglass and the name link home. js/shell.js handles the menus and the bar on scroll. -->
   <header class="hdr" data-hdr>
     <div class="hdr__bar wrap">
       <a class="brand" href="/" aria-label="Yinran Zhu, home">
-        <svg width="48" height="48" viewBox="0 0 48 48" shape-rendering="crispEdges" aria-hidden="true" focusable="false">
-          <use href="/assets/brand/yinran-flick-teal.svg#flick"/>
-          <use class="brand__eyes" href="/assets/brand/yinran-flick-teal.svg#eyes"/>
-          <use class="brand__hand" href="/assets/brand/yinran-flick-teal.svg#hand"/>
-          <use class="brand__spark" href="/assets/brand/yinran-flick-teal.svg#spark"/>
+        <svg class="brand__mark" width="40" height="40" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+          <filter id="brand-cut" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.4" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="0.7"/></filter>
+          <circle cx="24" cy="24" r="24" fill="#f2b227"/>
+          <g class="brand__glass"><path filter="url(#brand-cut)" d="M12.5 11.5H35.5L26.8 24L35.5 36.5H12.5L21.2 24Z" fill="#3d2925" stroke="#3d2925" stroke-width="2.4" stroke-linejoin="round"/></g>
         </svg>
         <span class="brand__name" aria-hidden="true">Yinran Zhu</span>
       </a>
@@ -76,9 +75,9 @@
     <!-- Opening example and article guide. -->
     <div class="lead" id="lead">
       <header class="lead__head">
-        <h1 class="h1">Making robot code visible to beginners</h1>
+        <h1 class="h1">3D robot arm preview</h1>
         <p class="lead__kind slashes"><span>MeArm</span> <span><span class="sl" aria-hidden="true"></span>Learning product</span> <span><span class="sl" aria-hidden="true"></span>TypeScript prototype</span> <span><span class="sl" aria-hidden="true"></span>57 automated tests</span> <span><span class="sl" aria-hidden="true"></span>6 learners in one cohort</span></p>
-        <p class="lead__deck">A 10 mm move was easy to miss on the robot. In the 3D preview, my students could pause on a line of Arduino code and see where the claw would go.</p>
+        <p class="lead__deck">Students can step through their code one command at a time and see how each line moves a virtual robot arm.</p>
         <p class="lead__role"><strong>My role</strong> I defined the classroom workflows and directed the two-week build.</p>
         <p class="lead__links">
           <a class="text-link" href="#s04">See the 3D preview</a>

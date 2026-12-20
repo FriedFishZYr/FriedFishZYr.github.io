@@ -115,21 +115,24 @@ or data figure between them was tried and removed (see Decisions).
 
 ## Colors
 
-- Keep the interface in ink and grey on white paper. The three verbs on
-  Home pick up the first cover's teal and coral. Reserve the coral point
-  for interaction and keep the selected verb and its trace teal.
-- Flick borrows the same teal and coral in the header, with cream eyes.
+- Keep the interface in ink and grey on white paper. The header
+  avatar is the one exception: a brown hourglass (`#3d2925`) on a yellow
+  disc (`#f2b227`), and only those two colours.
+- The three verbs on Home borrow the avatar's pair. Reserve the yellow
+  point for interaction and keep the selected verb and its trace brown.
   Elsewhere, colour belongs to the covers and article figures.
 - `quiet` meets 3:1 on white and is for marks and separators, not running
   text. `muted` and darker meet 4.5:1 and are for text.
 
 ## Typography
 
-- Use Geist for the interface and headings, Geist Mono for labels and
-  counts, and Source Serif 4 for personal captions, introductions and
-  reading text. Only the 404 page loads Archivo for its numerals.
-- The statement is the three verbs alone, in Source Serif 4 italic at
-  1.12 times the statement size, separated by commas in Geist 500. Leave
+- Use Geist for the interface and for article headings, Geist Mono for
+  labels and counts, and Source Serif 4 for personal captions,
+  introductions and reading text. On Home, everything that is said (the
+  statement, project titles, captions, About) is Source Serif 4 at weight
+  400, and Geist is kept for navigation, metadata and links. Only the 404 page loads Archivo for its numerals.
+- The statement is the three verbs alone, in Source Serif 4 italic 400 at
+  1.12 times the statement size, separated by serif commas. Leave
   room below the y and g for the drawings. One sentence in Source Serif 4
   follows it.
 - Small labels in mono capitals are kept for things that are labels in a
@@ -137,19 +140,19 @@ or data figure between them was tried and removed (see Decisions).
 
 ## Layout
 
-- Home opens with the statement, an even two-by-two grid of work, then
-  About. On shorter laptops the column narrows to keep both 16:9 covers
-  in view. At 1440 × 900 the first two author captions fit as well.
+- Home opens with the statement and a featured project with a short film.
+  The text link and the film have separate controls. The other four pieces
+  sit in an even two-by-two grid above About.
 - A piece of work is set like a figure in a paper. A title and one line
-  with the project, kind and date sit above the cover. Below it, a short
-  caption describes a decision or observation in the author's own voice.
+  with the project and kind sit above the cover. Below it, a short
+  summary explains what someone can do with the tool or what the study examined.
   A line of supporting facts follows.
 - About uses the same two columns. Open with an incident from the
   author's experience in larger serif type. Link the story back to the
   relevant details in the work. Set availability in the same sans as
   the facts under the covers.
 - Open each article in one reading column. Keep the keywords, one
-  finding or product use, the author's role and direct links in view.
+  plain-language summary, the author's role and direct links in view.
   Let the first diagram carry the numbers for each study. Show the
   actual interface first for each product. Follow the visual with
   expandable contents and details, including the research question
@@ -167,14 +170,13 @@ or data figure between them was tried and removed (see Decisions).
 
 ## Components
 
-- **Header and mark.** Flick and “Yinran Zhu” share one home link on the
-  left. Keep the 48px sprite beside the name, set in Geist 500 at 17px.
-  Both stay visible as the header tightens. Flick blinks and
-  tosses a coral spark at the top of the page. Scrolling down or opening
-  the mobile menu stops the idle loop. Flick hops once on hover. Reduced
-  motion keeps the pose still. The links sit at the right. On desktop Home
-  the white bar tightens from 88 to 64px on scroll and gains a hairline.
-  The favicon and touch icon keep the YZ mark.
+- **Header and mark.** The hourglass avatar and “Yinran Zhu” share one
+  home link on the left. The avatar is 40px, in the style of a profile
+  avatar: one hand-cut shape on a flat disc. The name is Geist 500 at
+  17px. The hourglass turns over once on hover and turns back on leaving.
+  Reduced motion keeps it still. The links sit at the right. On desktop
+  Home the white bar tightens from 88 to 64px on scroll and gains a
+  hairline. The favicon and touch icon use the same hourglass.
 - **Statement filter.** The point follows the arc under *study*, bends the
   curve under *design* and settles on each step under *build*. Hover and
   keyboard focus keep the work at full contrast. Activate a verb to filter
@@ -200,7 +202,8 @@ Do:
 
 Don't:
 
-- Extend the verb colours beyond Flick and the verbs or add gradients,
+- Extend the avatar's brown and yellow beyond the avatar, the verbs and
+  the Featured mark, or add gradients,
   card shadows or decoration for its own sake. In the owner's words,
   "Avoid introducing novelty without purpose."
 - Copy a reference's marks or layout. Extract the principle.
@@ -215,6 +218,20 @@ Don't:
 A record of what the owner has decided, newest first. Quotes are the
 owner's; anything marked "reading" is the designer's interpretation.
 
+- **20 December 2026, later.** The owner asked for a Home oriented to
+  "curiosity, elegance, brevity", starting with the logo. After four
+  rounds (line figures, dot creatures, figures from the personal logo,
+  then avatars in the style of Claude's profile avatars) the owner chose
+  the hourglass avatar, built from the two cones of the personal logo,
+  in brown on yellow sampled from a reference image, with the rule "only
+  two colors, one for background, one for the shape". It replaced Flick
+  on every page. Home then moved to one serif voice at weight 400, the
+  verbs took the avatar's colours, the About heading became a mono label
+  like the work count, and the dates left the work grid's metadata line
+  (each article still gives them). The serif titles, verb colours and
+  dropped dates are the designer's choices, on trial.
+- **20 December 2026.** Use short project titles on Home, in the Work menu
+  and at the top of articles. Introduce each project for a first-time reader.
 - **19 December 2026.** The owner chose teal and coral for low-fi Flick
   and asked to animate the earlier pose with the wide curl and level eyes.
 - **19 December 2026.** The owner chose Flick for the header in place of

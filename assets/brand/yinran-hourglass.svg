@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <title>Yinran Zhu</title>
+  <desc>A brown hourglass, cut by hand, on a yellow disc.</desc>
+  <filter id="cut" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.4" numOctaves="2" seed="4"/>
+    <feDisplacementMap in="SourceGraphic" scale="0.7"/>
+  </filter>
+  <circle cx="24" cy="24" r="24" fill="#f2b227"/>
+  <path filter="url(#cut)" d="M12.5 11.5H35.5L26.8 24L35.5 36.5H12.5L21.2 24Z" fill="#3d2925" stroke="#3d2925" stroke-width="2.4" stroke-linejoin="round"/>
+</svg>
