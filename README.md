@@ -16,7 +16,7 @@ The design source is the Figma file **YinranZhu_Portfolios**, page **Portfolio**
 | MeArm case study | `82:257` (superseded: rebuilt in code on the shared article layout) | `work/mearm/index.html` |
 | MuFIN Generation article | `144:652` | `work/mufin-generation/index.html` |
 
-The featured project [Constellation Unfold](work/constellation-unfold/index.html) uses the shared article layout. The project leads the home page work grid and belongs to the Design and Build filters. Visitors can open the project or play a 37-second introduction to the three constellations. The [homepage film](assets/constellation-unfold/film.mp4) runs at 60 fps at 1760 × 1100. Both title cards use Mansalva, and the closing animation draws the extension icon. The closing section of the article links to the interactive atlas, GitHub repository and extension release. The film poster and article navigation share the same 16:9 Orion illustration. It sits inside the film’s 16:10 frame on Home.
+The featured project [Constellation Unfold](work/constellation-unfold/index.html) uses the shared article layout. The project leads the home page work grid and belongs to the Design and Build filters. Visitors can open the project or play a 37-second introduction to the three constellations. The [homepage film](assets/constellation-unfold/film.mp4) runs at 60 fps at 1760 × 1100. Both title cards use Mansalva, and the closing animation draws the extension icon. The closing section links to the GitHub repository for installation instructions. The film poster and article navigation share the same 16:9 Orion illustration. It sits inside the film’s 16:10 frame on Home.
 
 Case studies live under `/work/…` so they never collide with the KeyPalette app itself at `/KeyPalette`.
 
