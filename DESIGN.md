@@ -188,8 +188,8 @@ or data figure between them was tried and removed (see Decisions).
   caption as the drawing demonstrates it. The Pathway cover shows one
   dot per case. The article gives the measured proportions.
 - **Motion.** Use the shared timings in `shell.css` for the interface.
-  Allow up to 0.8s for a drawing to show a change. Retain the original
-  still covers on touchscreens and with reduced motion.
+  Allow up to 0.95s for a featured drawing and 0.8s for other covers.
+  Retain the original still covers on touchscreens and with reduced motion.
 - **Featured slides.** Two slides never blend. The old text leaves before
   the new text arrives, and the new picture is drawn across the old one from
   the side it was asked for. Fast clicks, arrow keys and reduced motion swap

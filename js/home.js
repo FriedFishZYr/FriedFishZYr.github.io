@@ -16,6 +16,52 @@
     return Array.prototype.slice.call((root || document).querySelectorAll(selector));
   }
 
+  // Keep the ornament separate from the home link. Use the visitor's local
+  // date so it goes up each December and comes down after January 6.
+  function initHoliday() {
+    var ornament = document.querySelector(".holiday");
+    var today = new Date();
+    var december = today.getMonth() === 11;
+    if (!ornament || !(december || (today.getMonth() === 0 && today.getDate() <= 6))) return;
+
+    var header = ornament.closest(".hdr");
+    var wish = ornament.querySelector(".holiday__wish");
+    var year = today.getFullYear() + (december ? 1 : 0);
+    var snow = document.createElement("div");
+    snow.className = "holiday-snow";
+    snow.setAttribute("aria-hidden", "true");
+    ornament.hidden = false;
+
+    function flurry() {
+      if (!snow.animate || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      header.prepend(snow);
+      var count = Math.min(65, Math.ceil(header.clientWidth / 24));
+      for (var i = 0; i < count; i++) {
+        var flake = document.createElement("span");
+        flake.style.left = (i + Math.random()) * 100 / count + "%";
+        snow.appendChild(flake);
+        var drift = Math.random() * 60 - 30;
+        flake.animate([
+          { transform: "translate(0, 0)", opacity: 0 },
+          { transform: "translate(" + drift + "px, 62px) rotate(60deg)", opacity: .85, offset: .36 },
+          { transform: "translate(" + drift * .4 + "px, 185px) rotate(160deg)", opacity: 0 }
+        ], { duration: 1800 + Math.random() * 1100, delay: Math.random() * 1200 });
+      }
+    }
+
+    ornament.querySelector("button").addEventListener("click", function () {
+      if (header.classList.contains("is-snowing")) return;
+      header.classList.add("is-snowing");
+      wish.textContent = december && today.getDate() <= 25 ? "Happy holidays!" : "Happy " + year + "!";
+      flurry();
+      setTimeout(function () {
+        header.classList.remove("is-snowing");
+        snow.remove();
+        snow.replaceChildren();
+      }, 4200);
+    });
+  }
+
   /* ---------- 1. The statement is the filter ----------
      Each piece lists what it shows in data-skills ("study", "design",
      "build"). The three marked words in the statement are the buttons.
@@ -327,8 +373,7 @@
   }
 
   /* ---------- 2. Featured ----------
-     The titles are tabs. The rule over the current one is the timer: when
-     its CSS animation ends, the next piece comes in. Pointing at the
+     The active tab runs an invisible CSS timer. Pointing at the
      section, focusing inside it or scrolling away holds the timer. Picking
      a piece, swiping or starting the film stops it until the round button is
      pressed. Nothing moves by itself with reduced motion.
@@ -348,8 +393,10 @@
     var current = 0;
     var auto = !reduced.matches;
     var holds = {};
+    var slideDuration = 550;
     var changed = -Infinity;
 
+    stage.style.setProperty("--slide-duration", slideDuration + "ms");
     slides.forEach(function (slide, i) {
       slide.setAttribute("role", "tabpanel");
       slide.setAttribute("aria-labelledby", tabs[i].id);
@@ -357,10 +404,11 @@
 
     function sync() {
       var turning = auto && allowed.length > 1;
+      var held = Object.keys(holds).some(function (k) { return holds[k]; });
       root.classList.toggle("is-auto", turning);
       controls.classList.toggle("is-auto", turning);
       rotate.hidden = reduced.matches;
-      root.classList.toggle("is-held", Object.keys(holds).some(function (k) { return holds[k]; }));
+      root.classList.toggle("is-held", held);
       stage.setAttribute("aria-live", turning ? "off" : "polite");
       rotate.setAttribute("aria-label", turning ? "Pause rotation" : "Start rotation");
       controls.hidden = tablist.hidden = allowed.length < 2;
@@ -375,7 +423,7 @@
         // A click before the last change has finished swaps at once, so
         // quick browsing never waits for the drawing.
         var now = performance.now();
-        var cut = atOnce || reduced.matches || now - changed < 450;
+        var cut = atOnce || reduced.matches || now - changed < slideDuration;
         changed = now;
         stage.classList.toggle("is-cut", cut);
         slides.forEach(function (slide) { slide.classList.toggle("is-last", slide === last); });
@@ -403,16 +451,6 @@
 
     function stop() { auto = false; sync(); }
 
-    // Stopping on the same piece: the timer line runs on to its full length
-    // instead of jumping there.
-    function settle() {
-      var tab = tabs[current];
-      var from = getComputedStyle(tab, "::before").transform;
-      stop();
-      if (reduced.matches || !tab.animate) return;
-      tab.animate([{ transform: from }, { transform: "none" }],
-        { duration: 300, easing: "cubic-bezier(.23, 1, .32, 1)", pseudoElement: "::before" });
-    }
     function hold(why, on) { holds[why] = on; sync(); }
 
     tabs.forEach(function (tab, i) {
@@ -431,7 +469,7 @@
       button.addEventListener("click", function () { stop(); go(Number(button.dataset.go)); });
     });
     rotate.addEventListener("click", function () {
-      if (auto) return settle();
+      if (auto) return stop();
       auto = true;
       // Pressed on purpose, so start now even though the pointer is still here.
       holds = {};
@@ -469,7 +507,7 @@
 
     root.addEventListener("film", function (e) {
       root.classList.toggle("is-watching", e.detail);
-      if (e.detail && auto) settle();
+      if (e.detail && auto) stop();
     });
     show(0, 1);
 
@@ -610,6 +648,7 @@
   }
 
   function init() {
+    initHoliday();
     var featured = initFeatured();
     initFilm();
     initSkills(featured);

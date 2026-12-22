@@ -23,6 +23,134 @@ body {
   --column-gap: clamp(28px, 3.125vw, 40px);
 }
 
+/* ---------- Holiday ornament ---------- */
+.home .brand { position: relative; }
+
+.holiday {
+  position: relative;
+  flex: 0 0 44px;
+  height: 100%;
+  margin: 0 auto 0 -12px;
+}
+
+.holiday__bauble {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  outline-offset: -3px;
+}
+
+.holiday__cord {
+  display: grid;
+  justify-items: center;
+  grid-template-rows: calc(50% - 22px) 38px;
+  height: 100%;
+  transform-origin: top center;
+  transition: transform .4s var(--ease-move);
+}
+
+.holiday__cord::before {
+  content: "";
+  width: 1px;
+  margin-top: -5px;
+  background: #a36a19;
+}
+
+.holiday-hat {
+  position: absolute;
+  left: -5px;
+  top: -10px;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(-5px) rotate(-20deg);
+  transition: opacity .25s ease, transform .4s var(--ease-out);
+}
+
+.holiday__wish {
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 10px);
+  white-space: nowrap;
+  pointer-events: none;
+  font: italic 17px/1.3 var(--serif);
+  transform: translateY(-50%);
+  opacity: 0;
+  transition: opacity .35s ease;
+}
+
+.is-snowing .holiday-hat { opacity: 1; transform: rotate(-12deg); }
+.is-snowing .holiday__wish { opacity: 1; }
+
+@media (max-width: 480px) {
+  /* Make room for the wish where the name usually sits. */
+  .holiday__wish {
+    left: auto;
+    right: calc(100% + 4px);
+    font-size: 14px;
+    transition-duration: .15s;
+  }
+  .home .brand__name { transition: opacity .15s ease .15s; }
+  .is-snowing .brand__name { opacity: 0; transition-delay: 0s; }
+  .is-snowing .holiday__wish { transition-delay: .15s; }
+}
+
+@media (max-width: 350px) {
+  .home .hdr__bar:has(.holiday:not([hidden])) { gap: 12px; }
+  .holiday { margin-left: -4px; }
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .holiday__bauble:hover .holiday__cord { transform: rotate(-8deg); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .holiday__bauble:active .holiday__cord { transform: translateY(3px); }
+  .is-snowing .holiday__cord { animation: bauble-swing 1.65s ease-in-out; }
+
+  @keyframes bauble-swing {
+    12% { transform: rotate(21deg); }
+    34% { transform: rotate(-15deg); }
+    55% { transform: rotate(9deg); }
+    74% { transform: rotate(-5deg); }
+    90% { transform: rotate(2deg); }
+  }
+}
+
+.holiday-snow {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 175px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.holiday-snow span {
+  position: absolute;
+  top: -16px;
+  width: 5px;
+  height: 5px;
+  background: #a2bed0;
+  border-radius: 50%;
+}
+
+.holiday-snow span:nth-child(3n) {
+  width: 13px;
+  height: 13px;
+  background: #6894ae;
+  clip-path: polygon(45% 0,55% 0,55% 41%,90% 20%,95% 30%,60% 50%,95% 70%,90% 80%,55% 59%,55% 100%,45% 100%,45% 59%,10% 80%,5% 70%,40% 50%,5% 30%,10% 20%,45% 41%);
+}
+
+.holiday-snow span:nth-child(5n) {
+  width: 11px;
+  height: 11px;
+  background: #e5a224;
+  clip-path: polygon(50% 0,63% 37%,100% 50%,63% 63%,50% 100%,37% 63%,0 50%,37% 37%);
+}
+
 /* ---------- Statement ---------- */
 
 /* Centre the introduction above the two columns of work. */
@@ -430,9 +558,7 @@ h2.work__count { font-weight: 400; }
 }
 
 /* ---------- Featured ----------
-   Three pieces in one frame, with their titles always in view below. The
-   rule above the current title fills as a timer; js/home.js moves on when
-   the fill ends, so pausing the animation pauses the rotation. */
+   Three pieces in one frame, with a fixed rule above the current title. */
 .featured {
   position: relative;
   scroll-margin-top: 100px;
@@ -443,6 +569,8 @@ h2.work__count { font-weight: 400; }
 .featured__stage { display: grid; row-gap: 56px; }
 
 .js .featured__stage {
+  /* A gentler, symmetric curve for the wipe and the drawings inside it. */
+  --ease-move: cubic-bezier(.37, 0, .63, 1);
   touch-action: pan-y;
 }
 
@@ -453,7 +581,7 @@ h2.work__count { font-weight: 400; }
 .js .featured__stage > .feature {
   grid-area: 1 / 1;
   visibility: hidden;
-  transition: visibility 0s .45s;
+  transition: visibility 0s var(--slide-duration);
 }
 
 .js .featured__stage > .is-last { z-index: 1; }
@@ -466,21 +594,21 @@ h2.work__count { font-weight: 400; }
 
 .js .featured__stage .feature__copy {
   opacity: 0;
-  transition: opacity .1s ease;
+  transition: opacity .12s ease;
 }
 
 .js .featured__stage .is-current .feature__copy {
   opacity: 1;
-  transition: opacity .3s var(--ease-out) .1s, transform .35s var(--ease-out) .1s;
+  transition: opacity .38s ease-out .12s, transform .43s var(--ease-out) .12s;
 }
 
 .js .featured__stage :is(.feature__film, .feature__art) {
   clip-path: inset(0);
-  transition: clip-path .45s var(--ease-move);
+  transition: clip-path var(--slide-duration) var(--ease-move);
 }
 
 .js .featured__stage .is-entering .feature__copy {
-  transform: translateX(calc(var(--side) * 14px));
+  transform: translateX(calc(var(--side) * 12px));
   transition: none;
 }
 
@@ -551,27 +679,18 @@ h2.work__count { font-weight: 400; }
 .featured__tab[aria-selected="true"] { color: var(--ink); }
 .featured__tab:focus-visible { outline-offset: 5px; border-radius: var(--r-s); }
 
-.featured__tab::before {
+.featured__tab[aria-selected="true"]::before {
   content: "";
   position: absolute;
   inset: -1.5px 0 auto;
   height: 2px;
   background: var(--ink);
-  transform: scaleX(0);
-  transform-origin: right;
-  transition: transform .3s var(--ease-out);
 }
 
-/* The line draws in from the left and leaves to the right. */
-.featured__tab[aria-selected="true"]::before { transform: none; transform-origin: left; }
-
-.featured.is-auto .featured__tab[aria-selected="true"]::before {
-  animation: featured-turn 8s linear both;
-}
-
-.featured.is-held .featured__tab::before { animation-play-state: paused !important; }
-
-@keyframes featured-turn { from { transform: scaleX(0); } }
+/* Empty keyframes give autoplay a pausable timer without moving the rule. */
+.featured.is-auto .featured__tab[aria-selected="true"] { animation: featured-turn 8s; }
+.featured.is-auto.is-held .featured__tab[aria-selected="true"] { animation-play-state: paused; }
+@keyframes featured-turn {}
 
 /* Title, then number and project: the order the cards use. */
 .featured__name { order: 1; margin-top: 4px; font: 500 14px/1.5 var(--sans); }
@@ -892,33 +1011,32 @@ h2.work__count { font-weight: 400; }
 @media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
   /* Trace the line of sight from the observer to Betelgeuse. */
   .cover--constellation-unfold [data-part="sightline"] {
-    transition: stroke-dashoffset .45s var(--ease-move);
+    transition: stroke-dashoffset .55s var(--ease-move);
   }
 
   .feature__play:is(:hover, :focus-visible) [data-part="sightline"] {
     stroke-dashoffset: 0;
-    transition-duration: .7s;
+    transition-duration: .85s;
   }
 
   /* Tidal forecast: the Moon comes closer, the difference in its pull
      grows, and the ocean stretches at both ends. */
   .cover--tidal-forecast-mission [data-part="ocean"] {
     transform-origin: 600px 450px;
-    transition: transform 0.5s var(--ease-move);
   }
 
-  .cover--tidal-forecast-mission [data-part="moon"] {
-    transition: transform 0.5s var(--ease-move);
+  .cover--tidal-forecast-mission :is([data-part="ocean"], [data-part="moon"]) {
+    transition: transform .6s var(--ease-move);
   }
 
   .feature:is(:hover, :focus-within) .cover--tidal-forecast-mission [data-part="ocean"] {
     transform: scale(1.26, 0.955);
-    transition-duration: 0.8s;
+    transition-duration: .95s;
   }
 
   .feature:is(:hover, :focus-within) .cover--tidal-forecast-mission [data-part="moon"] {
     transform: translateX(-96px);
-    transition-duration: 0.8s;
+    transition-duration: .95s;
   }
 
   /* Feedback generation: the point slides down the curve and settles in
@@ -931,12 +1049,12 @@ h2.work__count { font-weight: 400; }
       calc((var(--t) - 0.8191) * 940px),
       calc((var(--t) - var(--t) * var(--t) - 0.14817) * 2400px)
     );
-    transition: --curve-position 0.5s var(--ease-move);
+    transition: --curve-position .6s var(--ease-move);
   }
 
   .feature:is(:hover, :focus-within) .cover--mufin-generation [data-part="right-point"] {
     --curve-position: 0.1809;
-    transition-duration: 0.8s;
+    transition-duration: .95s;
   }
 
   /* Keep the target visible once the point fills it. */
@@ -947,7 +1065,7 @@ h2.work__count { font-weight: 400; }
 
   .feature:is(:hover, :focus-within) .cover--mufin-generation [data-part="wrong-point"] {
     transform: scale(1.35);
-    transition-delay: 0.42s;
+    transition-delay: .62s;
   }
 
   /* Pathway analysis: the main band recedes, making room to count the
