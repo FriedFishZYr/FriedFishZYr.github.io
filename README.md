@@ -16,7 +16,9 @@ The design source is the Figma file **YinranZhu_Portfolios**, page **Portfolio**
 | MeArm case study | `82:257` (superseded: rebuilt in code on the shared article layout) | `work/mearm/index.html` |
 | MuFIN Generation article | `144:652` | `work/mufin-generation/index.html` |
 
-The featured project [Constellation Unfold](work/constellation-unfold/index.html) uses the shared article layout. The project leads the home page work grid and belongs to the Design and Build filters. Visitors can open the project or play a 37-second introduction to the three constellations. The [homepage film](assets/constellation-unfold/film.mp4) runs at 60 fps at 1760 × 1100. Both title cards use Mansalva, and the closing animation draws the extension icon. The closing section links to the GitHub repository for installation instructions. The film poster and article navigation share the same 16:9 Orion illustration. It sits inside the film’s 16:10 frame on Home.
+The featured project [Constellation Unfold](work/constellation-unfold/index.html) uses the shared article layout. The project comes first in the featured section on Home and belongs to the Design and Build filters. Visitors can open the project or play a 37-second introduction to the three constellations. The [homepage film](assets/constellation-unfold/film.mp4) runs at 60 fps at 1760 × 1100. Both title cards use Mansalva, and the closing animation draws the extension icon. The closing section links to the GitHub repository for installation instructions. The film poster and article navigation share the same 16:9 Orion illustration. It sits inside the film’s 16:10 frame on Home.
+
+The featured project [Tidal Forecast Mission](work/tidal-forecast-mission/index.html) uses the shared article layout with its own figures in `css/tidal-forecast-mission.css` and `js/tidal-forecast-mission.js`. It belongs to all three filters. The third featured project is [MuFIN Generation](work/mufin-generation/index.html).
 
 Case studies live under `/work/…` so they never collide with the KeyPalette app itself at `/KeyPalette`.
 
@@ -47,9 +49,10 @@ css/case-study.css         Shared by the three case studies (MuFIN Pathway, KeyP
 css/mufin.css              MuFIN Pathway Analysis only: its own figures and modules
 css/mearm.css              MeArm only: the sketch figure and the three diagnostic states
 css/mufin-generation.css   MuFIN Generation only: its figures and the walkthrough demo
-css/constellation-unfold.css  Featured project figures, workflow, comparison and demo styles
+css/constellation-unfold.css  Constellation Unfold figures, workflow, comparison and demo styles
+css/tidal-forecast-mission.css  Tidal Forecast Mission figures
 js/shell.js                Every page: header scroll state, Work and Contact menus, mobile menu, the footer's work list, the next-piece link. Holds the one list of pieces
-js/home.js                 Home only: featured film, illustrated verbs, work filter and cover motion
+js/home.js                 Home only: featured slides and film, illustrated verbs, work filter and cover motion
 js/article.js              All pieces: overview controls and the contents bar that appears after the reader passes Contents
 js/mufin-generation.js     MuFIN Generation only: the scripted walkthrough demo
 js/constellation-unfold.js  Orion viewer, Cassiopeia parallax experiment and demo tabs
@@ -60,7 +63,7 @@ assets/mufin/              MuFIN charts, diagrams and artifact thumbnails (SVG)
 assets/keypalette/         KeyPalette screenshots (WebP) and keyboard art (SVG)
 assets/mearm/              MeArm screenshots (WebP)
 assets/og/                 1200×630 link-preview images (Slack, LinkedIn, …)
-favicon.svg, favicon-32.png, apple-touch-icon.png
+favicon.svg, favicon-32.png, favicon.ico, apple-touch-icon.png
 .nojekyll                  Tells GitHub Pages to serve the files as-is
 ```
 
@@ -85,8 +88,9 @@ On scroll the white header gains a hairline and tightens on larger screens. The 
 
 The header and footer markup is the same block in the site’s HTML pages, marked "the same on every page". It holds no list of pieces: `shell.js` has that list once, at the top of the file, and fills the Work menu, the footer's Work column and the next-piece link from it. The Contact menu is copied from the Contact column of the footer on the same page.
 
-Home has four conventions.
+Home has five conventions.
 
+- **Three pieces are featured.** They share one frame at the top of the work. Their titles sit under it as tabs, and the rule over the current title fills for eight seconds before the next piece comes in. Pointing at the section or tabbing into it holds the timer. Choosing a piece, swiping or playing the film stops it, and the round button in the bar starts it again. Nothing moves by itself with reduced motion, and without JavaScript the three are listed in full. To feature a different piece, replace one `.feature` block and its `.featured__tab` in `index.html`, and move the old one to a card. The time is set by `featured-turn` in `home.css`.
 - **The statement is the filter.** The words *study*, *design* and *build* are marked with `data-skill`. `home.js` turns each into a button and draws its line from the `verb-mark` template. Hover or keyboard focus highlights the line while leaving the projects at full contrast. Press a word to filter the pieces by `data-skills`. Press it again, use "Show all", or follow "All work" in the menu to reset the grid. Keep one clause in each `statement__line` so the two thoughts wrap independently on a phone.
 - **The slash separates.** Items in a line (the line under the statement, a card's kind and date, a card's proof line) are separated by a drawn 42° slash, `<span class="sl" aria-hidden="true"></span>`, not a typed "/" or "·". A line that may wrap has the class `slashes` (in `shell.css`), and in it the slash sits inside the item it introduces (`<p class="slashes"><span>React app</span> <span><span class="sl" …></span>13 layouts</span></p>`), so a wrapped line never starts with a slash. The 404 page uses the same slash for the zero in "404".
 - **Each card ends in proof.** A title, project, kind and date sit above the cover. Below it, give the same short summary as the article introduction. Follow it with a `piece__proof` line of three or four facts the article supports, such as a method, sample size or test count.
@@ -101,7 +105,7 @@ All copy is in the HTML files. Open the page, find the sentence and change it. A
 - **Special characters.** Write `&amp;` for &, and `&lt;` / `&gt;` for < and >. Curly quotes (“ ” ’), arrows (→) and dashes (—, –) can be typed directly.
 - **Double spaces around "·"** in labels like `KeyPalette  ·  Product design + engineering` are intentional. Those elements have `class="pre"`, which keeps the spacing.
 - **Contents list on the work pages.** Edit `.toc .toc__list` once per article. Use short labels such as "Method" and "Results" in section order. The contents bar under the header copies the same list.
-- **Page title and link preview.** Update the `<title>`, `<meta name="description">` and `og:*` tags if you change a headline. The images in `assets/og/` for Home and both MuFIN pieces include the statement or title. Refresh those images when the wording changes.
+- **Page title and link preview.** Update the `<title>`, `<meta name="description">` and `og:*` tags if you change a headline. The images in `assets/og/` for Home and both MuFIN pieces include the statement or title. Refresh those images when the wording changes. Home’s image also shows the three featured covers, so redo it when those change.
 
 ## Constellation Unfold
 
@@ -135,7 +139,7 @@ On phones, wide charts and drawings scroll sideways inside their own box (`class
 
 ## Change a cover
 
-All five pieces use cover illustrations in the work grid on Home. The original four drawings live in the Figma file **YinranZhu_Portfolios**, page **Arts**, as four 1600×900 frames. They share one recipe: a flat pale background and one or two simple shapes cut from 24px graph paper, in three or four colours.
+All six pieces use cover illustrations on Home. The original four drawings live in the Figma file **YinranZhu_Portfolios**, page **Arts**, as four 1600×900 frames. They share one recipe: a flat pale background and one or two simple shapes cut from 24px graph paper, in three or four colours.
 
 To change one, edit its frame in Figma, export the frame as SVG with **Include "id" attribute** turned on, and save it over the file of the same name in `assets/covers/` (`mufin-generation.svg`, `mufin-pathway.svg`, `keypalette.svg`, `mearm.svg`). Keep the frame at 1600×900 so it fills its slot. If the drawing changes meaning, update its `alt` text in `index.html`.
 
@@ -147,6 +151,7 @@ The hover motion finds the moving parts by their Figma layer names, which the ex
 | `mufin-pathway.svg` | `most-episodes` (the dark band), `the-32` (the red branch) |
 | `keypalette.svg` | `cream-key-body` (the first path is the keycap shape) |
 | `mearm.svg` | `arm` |
+| `tidal-forecast-mission.svg` (edit directly) | `ocean`, `moon` |
 | `constellation-unfold.svg` (edit directly) | `sightline` (the path to Betelgeuse on Home, hidden in article navigation) |
 
 If you change the curve or the arm, update the path calculation or pivot and angles under "Cover motion" in `home.css`. The helper `prepareCover` in `js/home.js` adds the extra marks when it inlines each illustration. If you redraw the Pathway branch, move the dotted path to its new centreline. Its `pathLength` gives the number of reviewed cases.

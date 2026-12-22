@@ -2,10 +2,11 @@
    home.js — Home page only, loaded with `defer` after js/shell.js (which
    runs the header and menus). No libraries. Without JavaScript the page
    still works: the statement is a plain sentence and every piece of work
-   is listed, with native video controls for the featured film.
+   is listed, with native video controls for the film.
 
    1. The statement is the filter: study / design / build.
-   2. Covers: drawn inline so their parts can move on hover (css/home.css).
+   2. Featured: three pieces take turns in one frame.
+   3. Covers: drawn inline so their parts can move on hover (css/home.css).
    ========================================================================== */
 
 (function () {
@@ -23,8 +24,9 @@
      The bar above the grid says what is showing ("2 pieces / study") and
      has a "Show all" button while a word is picked. */
 
-  function initSkills() {
-    var pieces = all(".piece[data-skills]");
+  function initSkills(featured) {
+    var pieces = all(".work [data-skills]");
+    var grid = document.querySelector("[data-canvas]");
     var statement = document.querySelector("[data-statement]");
     var showingEl = document.querySelector("[data-work-showing]");
     var skillEl = document.querySelector("[data-work-skill]");
@@ -61,9 +63,20 @@
       var n = 0;
       pieces.forEach(function (p) {
         var show = shows(p, skill);
-        p.hidden = !show;
+        if (p.classList.contains("piece")) p.hidden = !show;
         if (show) n++;
       });
+      if (grid) {
+        var more = all(".piece:not([hidden])", grid).length;
+        grid.setAttribute("data-count", more);
+        document.querySelector("[data-more-count]").textContent = more;
+        document.querySelector("[data-more-label]").textContent = more === 1 ? "more piece" : "more pieces";
+        // The cards change size and place, so they fade in where they land.
+        if (grid.animate && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          grid.animate([{ opacity: 0.15 }, { opacity: 1 }], { duration: 200, easing: "ease-out" });
+        }
+      }
+      featured(function (slide) { return shows(slide, skill); });
       if (countEl) countEl.textContent = n;
       if (labelEl) labelEl.textContent = n === 1 ? "piece" : "pieces";
       if (skillEl) skillEl.textContent = skill === "all" ? "" : skill;
@@ -227,7 +240,7 @@
     function measure() {
       width = word.getBoundingClientRect().width;
       em = parseFloat(getComputedStyle(word).fontSize);
-      pen = Math.min(1.68, Math.max(1.17, 0.0305 * em));
+      pen = Math.min(2, Math.max(1.35, 0.0345 * em));
       svg.setAttribute("width", width);
       guide.setAttribute("stroke-width", pen);
       trace.setAttribute("stroke-width", pen + 0.4);
@@ -313,7 +326,162 @@
     };
   }
 
-  /* ---------- 2. Covers ----------
+  /* ---------- 2. Featured ----------
+     The titles are tabs. The rule over the current one is the timer: when
+     its CSS animation ends, the next piece comes in. Pointing at the
+     section, focusing inside it or scrolling away holds the timer. Picking
+     a piece, swiping or starting the film stops it until the round button is
+     pressed. Nothing moves by itself with reduced motion.
+     Returns a function that takes a test for which slides may show. */
+
+  function initFeatured() {
+    var root = document.querySelector("[data-featured]");
+    if (!root) return function () {};
+    var stage = root.querySelector("[data-stage]");
+    var tablist = root.querySelector("[role=tablist]");
+    var controls = document.querySelector(".featured__controls");
+    var rotate = controls.querySelector("[data-rotate]");
+    var slides = all(".feature", stage);
+    var tabs = all("[role=tab]", tablist);
+    var reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    var allowed = slides.slice();
+    var current = 0;
+    var auto = !reduced.matches;
+    var holds = {};
+    var changed = -Infinity;
+
+    slides.forEach(function (slide, i) {
+      slide.setAttribute("role", "tabpanel");
+      slide.setAttribute("aria-labelledby", tabs[i].id);
+    });
+
+    function sync() {
+      var turning = auto && allowed.length > 1;
+      root.classList.toggle("is-auto", turning);
+      controls.classList.toggle("is-auto", turning);
+      rotate.hidden = reduced.matches;
+      root.classList.toggle("is-held", Object.keys(holds).some(function (k) { return holds[k]; }));
+      stage.setAttribute("aria-live", turning ? "off" : "polite");
+      rotate.setAttribute("aria-label", turning ? "Pause rotation" : "Start rotation");
+      controls.hidden = tablist.hidden = allowed.length < 2;
+    }
+
+    function show(i, side, atOnce) {
+      if (i !== current) {
+        var next = slides[i];
+        var film = slides[current].querySelector("video");
+        if (film) film.pause();
+        var last = slides[current];
+        // A click before the last change has finished swaps at once, so
+        // quick browsing never waits for the drawing.
+        var now = performance.now();
+        var cut = atOnce || reduced.matches || now - changed < 450;
+        changed = now;
+        stage.classList.toggle("is-cut", cut);
+        slides.forEach(function (slide) { slide.classList.toggle("is-last", slide === last); });
+        next.style.setProperty("--side", side);
+        // Put the next slide at its start, then let it move.
+        if (!cut) {
+          next.classList.add("is-entering");
+          next.getBoundingClientRect();
+          next.classList.remove("is-entering");
+        }
+        current = i;
+      }
+      slides.forEach(function (slide, n) { slide.classList.toggle("is-current", n === i); });
+      tabs.forEach(function (tab, n) {
+        tab.setAttribute("aria-selected", String(n === i));
+        tab.tabIndex = n === i ? 0 : -1;
+      });
+      sync();
+    }
+
+    function go(step, atOnce) {
+      var at = allowed.indexOf(slides[current]);
+      show(slides.indexOf(allowed[(at + step + allowed.length) % allowed.length]), step, atOnce);
+    }
+
+    function stop() { auto = false; sync(); }
+
+    // Stopping on the same piece: the timer line runs on to its full length
+    // instead of jumping there.
+    function settle() {
+      var tab = tabs[current];
+      var from = getComputedStyle(tab, "::before").transform;
+      stop();
+      if (reduced.matches || !tab.animate) return;
+      tab.animate([{ transform: from }, { transform: "none" }],
+        { duration: 300, easing: "cubic-bezier(.23, 1, .32, 1)", pseudoElement: "::before" });
+    }
+    function hold(why, on) { holds[why] = on; sync(); }
+
+    tabs.forEach(function (tab, i) {
+      tab.addEventListener("click", function () { stop(); show(i, i < current ? -1 : 1); });
+    });
+    tablist.addEventListener("keydown", function (event) {
+      var step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+      if (!step && event.key !== "Home" && event.key !== "End") return;
+      event.preventDefault();
+      stop();
+      if (step) go(step, true);
+      else show(slides.indexOf(allowed[event.key === "Home" ? 0 : allowed.length - 1]), event.key === "Home" ? -1 : 1, true);
+      tabs[current].focus();
+    });
+    all("[data-go]", controls).forEach(function (button) {
+      button.addEventListener("click", function () { stop(); go(Number(button.dataset.go)); });
+    });
+    rotate.addEventListener("click", function () {
+      if (auto) return settle();
+      auto = true;
+      // Pressed on purpose, so start now even though the pointer is still here.
+      holds = {};
+      sync();
+    });
+    tablist.addEventListener("animationend", function (event) {
+      if (event.animationName === "featured-turn" && auto) go(1);
+    });
+
+    root.addEventListener("pointerenter", function (e) { if (e.pointerType !== "touch") hold("pointer", true); });
+    root.addEventListener("pointerleave", function () { hold("pointer", false); });
+    root.addEventListener("focusin", function (e) { if (e.target.matches(":focus-visible")) hold("focus", true); });
+    root.addEventListener("focusout", function (e) { if (!root.contains(e.relatedTarget)) hold("focus", false); });
+    document.addEventListener("visibilitychange", function () { hold("tab", document.hidden); });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        hold("away", !entries[entries.length - 1].isIntersecting);
+      }, { threshold: 0.4 }).observe(stage);
+    }
+    reduced.addEventListener("change", function () { if (reduced.matches) stop(); else sync(); });
+
+    // A sideways swipe. Vertical scrolling stays with the page.
+    var from = null;
+    stage.addEventListener("touchstart", function (e) {
+      from = e.touches.length === 1 && !root.classList.contains("is-watching") ? e.touches[0] : null;
+    }, { passive: true });
+    stage.addEventListener("touchend", function (e) {
+      if (!from || allowed.length < 2) return;
+      var dx = e.changedTouches[0].clientX - from.clientX, dy = e.changedTouches[0].clientY - from.clientY;
+      from = null;
+      if (Math.abs(dx) < 44 || Math.abs(dx) < 1.5 * Math.abs(dy)) return;
+      stop();
+      go(dx < 0 ? 1 : -1);
+    }, { passive: true });
+
+    root.addEventListener("film", function (e) {
+      root.classList.toggle("is-watching", e.detail);
+      if (e.detail && auto) settle();
+    });
+    show(0, 1);
+
+    return function (test) {
+      allowed = slides.filter(test);
+      tabs.forEach(function (tab, i) { tab.hidden = allowed.indexOf(slides[i]) === -1; });
+      if (allowed.length && allowed.indexOf(slides[current]) === -1) show(slides.indexOf(allowed[0]), 1);
+      else sync();
+    };
+  }
+
+  /* ---------- 3. Covers ----------
      The covers are SVG files (assets/covers/). To move their parts on
      hover, each <img data-cover="name"> is swapped for the same drawing
      inline. Layer names from Figma arrive as ids; they are copied to
@@ -385,6 +553,8 @@
           svg.removeAttribute("width");
           svg.removeAttribute("height");
           svg.setAttribute("class", "cover cover--" + name);
+          // Fill the card to its edges, as object-fit does for the <img>.
+          if (img.closest(".piece__img")) svg.setAttribute("preserveAspectRatio", "xMidYMid slice");
           svg.setAttribute("role", "img");
           svg.setAttribute("aria-label", img.getAttribute("alt") || "");
           img.parentNode.replaceChild(document.importNode(svg, true), img);
@@ -404,13 +574,19 @@
     var play = feature.querySelector("button");
     if (!video.canPlayType("video/mp4")) return;
 
+    // Tells the featured section to stop taking turns while the film is on.
+    function tell(on) {
+      feature.dispatchEvent(new CustomEvent("film", { bubbles: true, detail: on }));
+    }
     function poster() {
       video.controls = false;
       play.hidden = false;
+      tell(false);
     }
     play.addEventListener("click", function (event) {
       video.controls = true;
       play.hidden = true;
+      tell(true);
       if (event.detail === 0) video.focus({ preventScroll: true });
       video.play().catch(function () {
         // Leave the native controls available if playback is blocked.
@@ -434,8 +610,9 @@
   }
 
   function init() {
+    var featured = initFeatured();
     initFilm();
-    initSkills();
+    initSkills(featured);
     initCovers();
   }
 

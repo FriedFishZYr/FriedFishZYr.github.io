@@ -34,7 +34,7 @@ body {
 
 .statement {
   font-family: var(--serif);
-  font-weight: 400;
+  font-weight: 600;
   font-size: clamp(30px, 4.45vw, 60px);
   font-size: clamp(30px, 4.9cqw, 60px);
   line-height: max(45px, 1.44em);
@@ -50,7 +50,7 @@ body {
 .statement [data-skill] {
   display: inline-block;
   vertical-align: baseline;
-  font: italic 400 1.12em/0.9 var(--serif);
+  font: italic 600 1.12em/0.9 var(--serif);
   letter-spacing: -0.03em;
 }
 
@@ -228,6 +228,8 @@ body {
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
+
+h2.work__count { font-weight: 400; }
 
 .work__count-label {
   margin-left: 6px;
@@ -427,18 +429,160 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-/* Keep the project, Stellarium and the film independently accessible. */
-.piece--feature {
-  grid-column: 1 / -1;
-  grid-row: auto;
-  grid-template-rows: auto;
-  padding-bottom: clamp(28px, 3.4vw, 48px);
-  margin-bottom: clamp(28px, 3.4vw, 48px);
-  border-bottom: 1px solid var(--rule);
+/* ---------- Featured ----------
+   Three pieces in one frame, with their titles always in view below. The
+   rule above the current title fills as a timer; js/home.js moves on when
+   the fill ends, so pausing the animation pauses the rotation. */
+.featured {
+  position: relative;
+  scroll-margin-top: 100px;
+  padding-top: 24px;
+  margin-bottom: clamp(44px, 5vw, 68px);
+}
+
+.featured__stage { display: grid; row-gap: 56px; }
+
+.js .featured__stage {
+  touch-action: pan-y;
+}
+
+/* All the slides sit in one cell, so the frame keeps the tallest height.
+   The two never blend: the old text leaves before the new text arrives,
+   and the new picture is drawn across the old one, from the side it was
+   asked for. js/home.js sets --side to 1 (next) or -1 (previous). */
+.js .featured__stage > .feature {
+  grid-area: 1 / 1;
+  visibility: hidden;
+  transition: visibility 0s .45s;
+}
+
+.js .featured__stage > .is-last { z-index: 1; }
+
+.js .featured__stage > .is-current {
+  z-index: 2;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.js .featured__stage .feature__copy {
+  opacity: 0;
+  transition: opacity .1s ease;
+}
+
+.js .featured__stage .is-current .feature__copy {
+  opacity: 1;
+  transition: opacity .3s var(--ease-out) .1s, transform .35s var(--ease-out) .1s;
+}
+
+.js .featured__stage :is(.feature__film, .feature__art) {
+  clip-path: inset(0);
+  transition: clip-path .45s var(--ease-move);
+}
+
+.js .featured__stage .is-entering .feature__copy {
+  transform: translateX(calc(var(--side) * 14px));
+  transition: none;
+}
+
+.js .featured__stage .is-entering :is(.feature__film, .feature__art) {
+  clip-path: inset(0 calc(50% - 50% * var(--side)) 0 calc(50% + 50% * var(--side)));
+  transition: none;
+}
+
+/* Fast clicks, arrow keys and reduced motion swap at once. */
+.js .featured__stage.is-cut :is(.feature, .feature__copy, .feature__film, .feature__art) {
+  transition: none;
+}
+
+/* The controls end the rule beside the count, clear of the artwork and the
+   film's own play button. The margins keep the bar its usual height. */
+.featured__controls:not([hidden]) {
+  order: 2;
+  display: flex;
+  gap: 6px;
+  margin-block: -12px;
+}
+
+.featured__controls [hidden] { display: none; }
+
+.featured__controls button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid rgb(16 20 24 / .16);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color var(--t-fast) ease;
+}
+
+.featured__controls button:active,
+.featured__tab:active { opacity: .6; }
+.featured__controls svg { width: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+.featured__controls .ico-go { fill: currentColor; stroke-linejoin: round; }
+.featured__controls:not(.is-auto) .ico-pause, .featured__controls.is-auto .ico-go { display: none; }
+
+.featured__tabs:not([hidden]) {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  column-gap: var(--column-gap);
+  padding-top: clamp(20px, 2vw, 28px);
+}
+
+.featured__tab {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 13px 0 4px;
+  border: 0;
+  border-top: 1px solid var(--rule);
+  background: none;
+  color: var(--muted);
+  text-align: left;
+  cursor: pointer;
+  transition: color var(--t-fast) ease;
+}
+
+.featured__tab[hidden] { display: none; }
+.featured__tab[aria-selected="true"] { color: var(--ink); }
+.featured__tab:focus-visible { outline-offset: 5px; border-radius: var(--r-s); }
+
+.featured__tab::before {
+  content: "";
+  position: absolute;
+  inset: -1.5px 0 auto;
+  height: 2px;
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform .3s var(--ease-out);
+}
+
+/* The line draws in from the left and leaves to the right. */
+.featured__tab[aria-selected="true"]::before { transform: none; transform-origin: left; }
+
+.featured.is-auto .featured__tab[aria-selected="true"]::before {
+  animation: featured-turn 8s linear both;
+}
+
+.featured.is-held .featured__tab::before { animation-play-state: paused !important; }
+
+@keyframes featured-turn { from { transform: scaleX(0); } }
+
+/* Title, then number and project: the order the cards use. */
+.featured__name { order: 1; margin-top: 4px; font: 500 14px/1.5 var(--sans); }
+.featured__title { font: 400 18px/1.3 var(--serif); letter-spacing: -.008em; text-wrap: balance; }
+
+@media (hover: hover) {
+  .featured__tab:hover { color: var(--ink); }
+  .featured__controls button:hover { border-color: var(--ink); }
 }
 
 .feature {
-  scroll-margin-top: 100px;
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   align-items: center;
@@ -485,7 +629,7 @@ body {
   color: var(--body);
   max-width: 43ch;
   margin-top: clamp(13px, 1.35vw, 20px);
-  text-wrap: pretty;
+  text-wrap: balance;
 }
 
 .feature__summary a {
@@ -515,10 +659,40 @@ body {
   transition: transform var(--t-shell) var(--ease-out);
 }
 
-.feature__story:is(:hover, :focus-visible) ~ .feature__read svg,
-.feature__read:is(:hover, :focus-visible) svg {
+.feature__story:focus-visible ~ .feature__read svg,
+.feature__read:focus-visible svg {
   transform: translateX(5px);
 }
+
+@media (hover: hover) {
+  .feature__story:hover ~ .feature__read svg,
+  .feature__read:hover svg { transform: translateX(5px); }
+}
+
+.feature__summary em {
+  font-style: normal;
+  text-decoration: underline transparent 1px;
+  text-underline-offset: .18em;
+  transition: text-decoration-color var(--t-fast) ease;
+}
+
+.feature:focus-within .feature__summary em { text-decoration-color: currentColor; }
+
+@media (hover: hover) {
+  .feature:hover .feature__summary em { text-decoration-color: currentColor; }
+}
+
+/* A cover in the same frame as the film. */
+.feature__art {
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  border-radius: var(--r-s);
+  background: var(--paper);
+}
+
+.feature__art img, .feature__art .cover { width: 100%; height: 100%; object-fit: contain; }
 
 .feature__film {
   position: relative;
@@ -580,8 +754,15 @@ body {
   color: #fff;
 }
 
-.feature__play:is(:hover, :focus-visible) .feature__play-icon {
-  transform: scale(1.08);
+.feature__play:focus-visible .feature__play-icon { transform: scale(1.08); }
+
+@media (hover: hover) {
+  .feature__play:hover .feature__play-icon { transform: scale(1.08); }
+}
+
+.feature__play:active .feature__play-icon {
+  transform: scale(.96);
+  transition-duration: var(--t-fast);
 }
 
 .feature__length {
@@ -589,11 +770,12 @@ body {
   color: #40556b;
 }
 
-/* Build shows the featured project and three others. Give those three equal space. */
-@media (min-width: 1024px) {
-  main:has(.verb[data-skill="build"][aria-pressed="true"]) .canvas {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
+/* Three cards share a row. When the filter leaves one or two, they keep
+   the wider two-column size. */
+@media (min-width: 741px) {
+  .canvas[data-count="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .canvas[data-count="3"] .piece__title { font-size: clamp(20px, 1.5vw, 21.6px); }
+  .canvas[data-count="3"] .piece__desc { font-size: clamp(16px, 1.35vw, 18px); }
 }
 
 @media (max-width: 900px) {
@@ -608,8 +790,17 @@ body {
 }
 
 @media (max-width: 740px) {
-  .feature { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .feature { grid-template-columns: minmax(0, 1fr); align-items: start; gap: 22px; }
+  .canvas[data-count="3"] { grid-template-columns: minmax(0, 1fr); }
+  /* Picture first, so it stays put while the text under it changes. */
+  .js .featured__stage > .feature { grid-template-rows: auto 1fr; }
+  .feature__copy { order: 1; }
   .feature__story h3 { font-size: clamp(30px, 8.6vw, 40px); }
+  .featured__name { display: block; margin: 0; clip-path: none; font-size: 13px; line-height: 1.35; }
+  .featured__name > span { white-space: normal; }
+  .featured__name :is(.piece__no, .sl), .featured__title { display: none; }
+  .featured__tab { min-height: 48px; padding-top: 10px; }
+  .featured__tabs:not([hidden]) { column-gap: 14px; }
   .feature__summary { max-width: 54ch; }
 }
 
@@ -687,7 +878,8 @@ body {
    the card (or tabbing to its title) plays it. js/home.js draws the cover
    inline and exposes its Figma layer names as data-part. A layer that is
    missing or renamed simply doesn't move. Off for reduced motion, and on
-   touch screens, where a tap would otherwise start it by accident. */
+   touch screens, where a tap would otherwise start it by accident. Each
+   drawing plays at reading pace and returns a little faster. */
 
 /* How far along the curve the coral point sits, as the curve's own
    parameter: 0.8191 is its drawn position, 0.1809 the dashed ring. */
@@ -700,11 +892,33 @@ body {
 @media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
   /* Trace the line of sight from the observer to Betelgeuse. */
   .cover--constellation-unfold [data-part="sightline"] {
-    transition: stroke-dashoffset .7s var(--ease-move);
+    transition: stroke-dashoffset .45s var(--ease-move);
   }
 
   .feature__play:is(:hover, :focus-visible) [data-part="sightline"] {
     stroke-dashoffset: 0;
+    transition-duration: .7s;
+  }
+
+  /* Tidal forecast: the Moon comes closer, the difference in its pull
+     grows, and the ocean stretches at both ends. */
+  .cover--tidal-forecast-mission [data-part="ocean"] {
+    transform-origin: 600px 450px;
+    transition: transform 0.5s var(--ease-move);
+  }
+
+  .cover--tidal-forecast-mission [data-part="moon"] {
+    transition: transform 0.5s var(--ease-move);
+  }
+
+  .feature:is(:hover, :focus-within) .cover--tidal-forecast-mission [data-part="ocean"] {
+    transform: scale(1.26, 0.955);
+    transition-duration: 0.8s;
+  }
+
+  .feature:is(:hover, :focus-within) .cover--tidal-forecast-mission [data-part="moon"] {
+    transform: translateX(-96px);
+    transition-duration: 0.8s;
   }
 
   /* Feedback generation: the point slides down the curve and settles in
@@ -717,11 +931,12 @@ body {
       calc((var(--t) - 0.8191) * 940px),
       calc((var(--t) - var(--t) * var(--t) - 0.14817) * 2400px)
     );
-    transition: --curve-position 0.8s var(--ease-move);
+    transition: --curve-position 0.5s var(--ease-move);
   }
 
-  .piece:is(:hover, :focus-within) .cover--mufin-generation [data-part="right-point"] {
+  .feature:is(:hover, :focus-within) .cover--mufin-generation [data-part="right-point"] {
     --curve-position: 0.1809;
+    transition-duration: 0.8s;
   }
 
   /* Keep the target visible once the point fills it. */
@@ -730,7 +945,7 @@ body {
     transition: transform var(--t-ui) var(--ease-out);
   }
 
-  .piece:is(:hover, :focus-within) .cover--mufin-generation [data-part="wrong-point"] {
+  .feature:is(:hover, :focus-within) .cover--mufin-generation [data-part="wrong-point"] {
     transform: scale(1.35);
     transition-delay: 0.42s;
   }
@@ -778,11 +993,12 @@ body {
   .cover--mearm [data-part="arm"] {
     transform-origin: 500px 720px;
     transform: rotate(-78deg);
-    transition: transform 0.8s var(--ease-move);
+    transition: transform 0.5s var(--ease-move);
   }
 
   .piece:is(:hover, :focus-within) .cover--mearm [data-part="arm"] {
     transform: rotate(-18deg);
+    transition-duration: 0.8s;
   }
 
   .cover--mearm [data-part="start-pose"] {
@@ -953,6 +1169,28 @@ body {
 
   .work__bar {
     gap: 12px;
+  }
+
+  .work__count,
+  .work__all {
+    white-space: nowrap;
+  }
+
+  /* With a filter on, "4 / design" leaves room for Show all and the
+     arrows. Screen readers still hear "pieces". */
+  .work__bar:has(.work__all:not([hidden])) .work__count-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+/* The titles and a swipe still change the slide here. */
+@media (max-width: 360px) {
+  .work__bar:has(.work__all:not([hidden])) [data-go] {
+    display: none;
   }
 }
 

@@ -33,6 +33,13 @@
       cover: "/assets/covers/constellation-unfold.svg"
     },
     {
+      href: "/work/tidal-forecast-mission/",
+      project: "Tidal Forecast Mission",
+      short: "Tidal Forecast Mission",
+      title: "Sci-fi lesson on tides",
+      cover: "/assets/covers/tidal-forecast-mission.svg"
+    },
+    {
       href: "/work/mufin-generation/",
       project: "MuFIN",
       short: "MuFIN: feedback generation",

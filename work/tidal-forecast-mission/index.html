@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sci-fi lesson on tides — Tidal Forecast Mission — Yinran Zhu</title>
+  <meta name="description" content="A 30-minute browser mission where you work out why tides happen, then decide whether a crew can land on the water planet from Interstellar.">
+  <link rel="canonical" href="https://friedfishzyr.github.io/work/tidal-forecast-mission/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Yinran Zhu">
+  <meta property="og:title" content="Sci-fi lesson on tides — Tidal Forecast Mission">
+  <meta property="og:description" content="A 30-minute browser mission where you work out why tides happen, then decide whether a crew can land on the water planet from Interstellar.">
+  <meta property="og:url" content="https://friedfishzyr.github.io/work/tidal-forecast-mission/">
+  <meta property="og:image" content="https://friedfishzyr.github.io/assets/og/tidal-forecast-mission.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A hand-drawn planet with an ocean bulging toward and away from the Moon.">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png?v=2" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/shell.css">
+  <link rel="stylesheet" href="/css/article.css?v=20261211-4">
+  <link rel="stylesheet" href="/css/tidal-forecast-mission.css?v=20261221-4">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/constellation-unfold/mansalva.woff2">
+  <script>document.documentElement.classList.add("js");</script>
+  <script src="/js/shell.js?v=20261221-2" defer></script>
+  <script src="/js/article.js?v=20261211-4" defer></script>
+  <script src="/js/tidal-forecast-mission.js?v=20261221-3" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ===== Header (the same on every page) =====
+       The hourglass and the name link home. js/shell.js handles the menus and the bar on scroll. -->
+  <header class="hdr" data-hdr>
+    <div class="hdr__bar wrap">
+      <a class="brand" href="/" aria-label="Yinran Zhu, home">
+        <svg class="brand__mark" width="40" height="40" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+          <filter id="brand-cut" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.4" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="0.7"/></filter>
+          <circle cx="24" cy="24" r="24" fill="#f2b227"/>
+          <g class="brand__glass"><path filter="url(#brand-cut)" d="M12.5 11.5H35.5L26.8 24L35.5 36.5H12.5L21.2 24Z" fill="#3d2925" stroke="#3d2925" stroke-width="2.4" stroke-linejoin="round"/></g>
+        </svg>
+        <span class="brand__name" aria-hidden="true">Yinran Zhu</span>
+      </a>
+
+      <!-- Menu button (small screens). It comes before the links so that
+           Tab moves from the button into the open menu. -->
+      <button class="hdr__toggle" type="button" aria-expanded="false" aria-controls="hdr-links" data-hdr-toggle hidden>
+        <span class="visually-hidden">Menu</span>
+        <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="ico-open" d="M4 6h12M4 10h12M4 14h8"/><path class="ico-close" d="M5 5l10 10M15 5L5 15"/></svg>
+      </button>
+
+      <div class="hdr__links" id="hdr-links" data-hdr-links>
+        <nav class="hdr__nav" aria-label="Main">
+          <ul role="list">
+            <li class="dd"><a class="nav__link" href="/#work" data-dd="work" aria-current="true">Work</a></li>
+            <li><a class="nav__link" href="/#about">About</a></li>
+            <li class="dd"><a class="nav__link" href="#contact" data-dd="contact">Contact</a></li>
+            <li><a class="nav__link" href="https://drive.google.com/file/d/1l5Z5rIMV2v2IKHI8S34vDG504DHgXbMt/view?usp=drive_link">Resume<svg class="nav__ext" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M3 7l4-4M3.5 3H7v3.5"/></svg></a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="article tidal">
+    <div class="lead" id="lead">
+      <header class="lead__head">
+        <h1 class="h1">Sci-fi lesson on tides</h1>
+        <p class="lead__kind slashes"><span>Tidal Forecast Mission</span> <span><span class="sl" aria-hidden="true"></span>User research, design + data</span> <span><span class="sl" aria-hidden="true"></span>20 learners</span> <span><span class="sl" aria-hidden="true"></span>10,330 logged events</span> <span><span class="sl" aria-hidden="true"></span><time datetime="2026-12">December 2026</time></span></p>
+        <p class="lead__deck">A 30-minute browser mission where you work out why tides happen, then decide whether a crew can land on the water planet from <em>Interstellar</em>.</p>
+        <p class="lead__role"><strong>My role</strong> I designed the learning goals, ran the expert think-alouds, built most of the module and its database, and analyzed the data. Made with Kelly Ke and Phoebe Lin.</p>
+        <p class="lead__links">
+          <a class="text-link" href="https://friedfishzyr.github.io/Interstellar/?study=0&amp;v=b">Try the mission</a>
+          <a class="text-link" href="https://github.com/FriedFishZYr/Interstellar/tree/in-module-tests">View on GitHub</a>
+        </p>
+      </header>
+
+      <figure class="fig lead__fig" id="question">
+        <div class="drawn drawn--wide" data-ask>
+          <svg viewBox="0 0 640 290" role="img" aria-labelledby="ask-title">
+            <title id="ask-title">A planet whose ocean bulges 4 meters toward and away from the Moon. Three arrows show the Moon’s pull at the far side, the center and the near side. All three have been shortened by the same amount.</title>
+            <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#25292d" stroke-width="2.4">
+              <path fill="#fff6df" d="M566 104C586 101 604 119 604 140S587 175 566 174 531 160 533 139 548 106 571 105"/>
+              <path stroke-width="1.9" d="M552 129q6 -7 12 -1M573 151q7 -6 12 1M551 153q4 -3 8 1"/>
+              <path fill="#cfe2f7" stroke="#25589a" d="M250 70C318 69 363 101 363 140S318 209 249 208 137 178 137 140 184 71 254 70"/>
+              <circle cx="250" cy="140" r="74" stroke="#6f7f92" stroke-width="1.8" stroke-dasharray="3 6"/>
+              <path fill="#efe4d3" d="M252 77C286 77 313 104 313 140S285 203 250 203 187 175 187 140 215 77 256 77"/>
+              <path stroke="#8a6f4d" stroke-width="1.8" d="M206 116l10 -13 8 10 7 -7 8 12M256 178l10 -14 8 12 6 -7 8 11M218 176q7 -5 14 0M266 104q8 -5 15 0"/>
+              <path stroke="#25589a" stroke-width="1.8" d="M150 120q5 -5 9 0t9 0M332 120q5 -5 9 0t9 0"/>
+              <g stroke="#a85408"><path stroke-width="3.4" d="M138 140Q153 138 168 140M159 133L168 140l-9 7"/><path stroke-width="2" stroke-dasharray="1 6" d="M173 140H190M190 131v18"/><path stroke-width="3.4" d="M250 140Q273 138 296 140M287 133L296 140l-9 7"/><path stroke-width="2" stroke-dasharray="1 6" d="M301 140H318M318 131v18"/><path stroke-width="3.4" d="M362 140Q393 138 424 140M415 133L424 140l-9 7"/><path stroke-width="2" stroke-dasharray="1 6" d="M429 140H446M446 131v18"/></g>
+              <path stroke="#25589a" stroke-width="1.9" d="M137 152V226M176 152V226M137 222H176M143 217l-6 5 6 5M170 217l6 5 -6 5"/>
+              <path stroke="#234a79" stroke-width="2.1" d="M462 226Q452 200 437 164M434 175L436 162l11 8"/>
+            </g>
+            <text x="130" y="52" text-anchor="middle">far side</text>
+            <text class="roomy" x="250" y="52" text-anchor="middle">center</text>
+            <text x="374" y="52" text-anchor="middle">near side</text>
+            <text x="567" y="206" text-anchor="middle">Moon</text>
+            <text x="157" y="254" text-anchor="middle">4 m tide</text>
+            <text class="note" x="494" y="250" text-anchor="middle" transform="rotate(-2 494 250)">weaker by the same</text>
+            <text class="note" x="494" y="276" text-anchor="middle" transform="rotate(-2 494 276)">amount at all three</text>
+          </svg>
+          <div class="ask">
+            <p class="ask__q" id="ask-q">Suppose the Moon’s pull gets weaker by the same amount at all three points, and nothing about the planet changes. What happens to the 4 m tide?</p>
+            <div class="ask__picks" role="group" aria-labelledby="ask-q" hidden>
+              <button type="button" aria-pressed="false" data-pick="it drops">It drops</button>
+              <button type="button" aria-pressed="false" data-pick="it stays at 4 m">It stays at 4 m</button>
+              <button type="button" aria-pressed="false" data-pick="it rises">It rises</button>
+            </div>
+            <p class="hand ask__said" role="status" hidden></p>
+          </div>
+        </div>
+        <figcaption class="caption">
+          <span class="caption__label">Figure 1</span>
+          <span class="caption__text">Each arrow is the Moon’s pull at one point. The dotted part is what it lost. The tide is drawn far larger than life.</span>
+        </figcaption>
+      </figure>
+
+      <div class="lead__guide">
+        <details class="toc toc-mini" name="guide">
+          <summary>Contents</summary>
+          <nav aria-label="Contents">
+            <ol class="toc__list" role="list">
+              <li><a href="#s01"><span class="toc__num">01</span><span class="toc__title">Would the tide change?</span></a></li>
+              <li><a href="#s02"><span class="toc__num">02</span><span class="toc__title">What were they thinking?</span></a></li>
+              <li><a href="#s03"><span class="toc__num">03</span><span class="toc__title">What if the formula came last?</span></a></li>
+              <li><a href="#s04"><span class="toc__num">04</span><span class="toc__title">What did the clicks show?</span></a></li>
+              <li><a href="#s05"><span class="toc__num">05</span><span class="toc__title">Did it work?</span></a></li>
+              <li><a href="#s06"><span class="toc__num">06</span><span class="toc__title">Back to the 4 m tide</span></a></li>
+            </ol>
+          </nav>
+        </details>
+        <details class="facts" name="guide">
+          <summary>Project details</summary>
+          <dl class="meta">
+            <div class="meta__item"><dt>My role</dt><dd>Learning goals, two expert think-alouds, the module from front end to database, and the analysis.</dd></div>
+            <div class="meta__item"><dt>Team</dt><dd>Kelly Ke, Phoebe Lin and me, for E-Learning Design Principles at Carnegie Mellon.</dd></div>
+            <div class="meta__item"><dt>Study</dt><dd>November 25 to December 1, 2026. 20 learners finished, 10 in each of two versions.</dd></div>
+            <div class="meta__item"><dt>Built with</dt><dd>JavaScript and SVG, with no framework. Supabase (Postgres) and SQL for the data, Python for the statistics.</dd></div>
+          </dl>
+        </details>
+      </div>
+    </div>
+
+    <section class="sec" id="s01" aria-labelledby="s01-title">
+      <h2 class="h2" id="s01-title">Would the tide change?</h2>
+      <p>If you picked one, hang on to it. I’ll come back to it at the end.</p>
+      <p>In <em>Interstellar</em>, there’s a scene where the crew lands in shallow water on a planet that circles a black hole. They can see a line of mountains on the horizon, and then the mountains start to move.</p>
+      <p>Our team used that scene as the way into a lesson on tides. You play the science analyst on the ship. You’ve already watched the landing go wrong once, and this time you get to run the numbers first.</p>
+      <p>Twenty learners took the mission. Near the end, they had to forecast how high the tide would be on that planet, and eighteen of them got it right on the first try without a hint. A little earlier, they’d met the question you just saw. Only ten got that one.</p>
+      <p>So there were eight people who could forecast the tide on another planet but missed what looks like a simpler question. I’ve been wondering about those eight ever since.</p>
+    </section>
+
+    <section class="sec" id="s02" aria-labelledby="s02-title">
+      <h2 class="h2" id="s02-title">What were they thinking?</h2>
+      <p>Before we built anything, we asked people to solve our questions out loud. You give someone a problem, ask them to say whatever crosses their mind, and try very hard not to help.</p>
+      <p>We expected the math to be the difficult part. I sat down with two friends who are comfortable with equations, one in statistics and one in robotics, and they both went straight for the formula.</p>
+      <div class="fig">
+        <div class="drawn drawn--wide model">
+          <svg viewBox="0 0 640 236" role="img" aria-labelledby="model-title">
+            <title id="model-title">h = k × (Δg ÷ gₚ) × R. h is the height of the tide. k is a constant. Δg is how much harder the Moon pulls the near side than the far side. gₚ is the planet’s gravity. R is the planet’s radius.</title>
+            <text class="sym" x="116" y="128" text-anchor="middle" style="fill:#25589a"><tspan font-style="italic">h</tspan></text><text class="sym" x="162" y="128" text-anchor="middle">=</text><text class="sym" x="208" y="128" text-anchor="middle"><tspan font-style="italic">k</tspan></text><text class="sym" x="250" y="128" text-anchor="middle">×</text><text class="sym" x="285" y="128" text-anchor="middle">(</text><text class="sym" x="321" y="128" text-anchor="middle" style="fill:#a85408">Δ<tspan font-style="italic">g</tspan></text><text class="sym" x="367" y="128" text-anchor="middle">÷</text><text class="sym" x="409" y="128" text-anchor="middle"><tspan font-style="italic">g</tspan><tspan font-size="27" dy="9">p</tspan></text><text class="sym" x="439" y="128" text-anchor="middle">)</text><text class="sym" x="480" y="128" text-anchor="middle">×</text><text class="sym" x="531" y="128" text-anchor="middle"><tspan font-style="italic">R</tspan></text>
+            <path fill="none" stroke="#234a79" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" d="M320 64Q325 72 322 84M315 77l7 9 7 -8M108 172Q106 158 113 146M106 153l8 -9 6 10M220 172Q220 158 212 146M210 156l1 -12 11 5M416 176Q418 166 412 154M409 164l2 -12 10 6M540 172Q542 158 535 146M532 156l2 -12 10 6"/>
+            <text class="note" x="320" y="28" text-anchor="middle">how much harder the Moon pulls</text>
+            <text class="note" x="320" y="54" text-anchor="middle">the near side than the far side</text>
+            <text class="note" x="106" y="194" text-anchor="middle">tide</text><text class="note" x="106" y="219" text-anchor="middle">height</text>
+            <text class="note" x="226" y="194" text-anchor="middle">just a</text><text class="note" x="226" y="219" text-anchor="middle">constant</text>
+            <text class="note" x="416" y="196" text-anchor="middle">planet’s</text><text class="note" x="416" y="221" text-anchor="middle">gravity</text>
+            <text class="note" x="544" y="194" text-anchor="middle">planet’s</text><text class="note" x="544" y="219" text-anchor="middle">radius</text>
+          </svg>
+        </div>
+      </div>
+      <p>“The formula is definitely more useful,” one of them told me. The diagram only repeated what the question had already said.</p>
+      <p>I gave the other one a question where the tide came out three times as high as the planet’s radius. My friend caught that the number broke one of the model’s assumptions, but hadn’t stopped to imagine an ocean that size. “I didn’t really picture it as a real-world physical situation.”</p>
+      <p>My teammates sat down with two people who hadn’t studied physics since high school. One of them used to fall asleep in physics class. They both got the formula questions right too. If the bottom of the fraction doubles, the answer halves, and you don’t need any physics to see that.</p>
+      <p>But one of them had forgotten what “gravitational acceleration” was, and one asked whether Δ<i>g</i> and <i>g</i><sub>p</sub> were the same thing.</p>
+      <figure class="fig" id="aloud">
+        <div class="mat card plot aloud">
+          <table>
+            <caption>Four people, three kinds of question <span>What each person did, with their own words in handwriting</span></caption>
+            <colgroup><col><col><col><col></colgroup>
+            <thead><tr><td></td><th scope="col">Which ship is pulled harder?</th><th scope="col">Why does the ocean stretch?</th><th scope="col">What does the formula predict?</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">A <small>studies statistics</small></th><td data-q="Pull"><svg viewBox="0 0 20 20" role="img" aria-label="Solved"><path d="M3 11.5Q6 13.5 7.5 16.5 10.5 8.5 17.5 3.5"/></svg><span class="did">Used a formula</span></td><td data-q="Ocean"><svg viewBox="0 0 20 20" role="img" aria-label="Solved"><path d="M3 11.5Q6 13.5 7.5 16.5 10.5 8.5 17.5 3.5"/></svg><span class="did">Needed a hint about the formula</span></td><td data-q="Formula"><svg viewBox="0 0 20 20" role="img" aria-label="Solved"><path d="M3 11.5Q6 13.5 7.5 16.5 10.5 8.5 17.5 3.5"/></svg><span class="did">Used the formula</span> <q class="hand">I can plug in numbers</q></td></tr>
+              <tr><th scope="row">B <small>studies robotics</small></th><td data-q="Pull"><svg viewBox="0 0 20 20" role="img" aria-label="Solved"><path d="M3 11.5Q6 13.5 7.5 16.5 10.5 8.5 17.5 3.5"/></svg><span class="did">Used a formula</span></td><td data-q="Ocean"><svg viewBox="0 0 20 20" role="img" aria-label="Solved"><path d="M3 11.5Q6 13.5 7.5 16.5 10.5 8.5 17.5 3.5"/></svg><span class="did">Built on the last answer</span></td><td data-q="Formula"><svg viewBox="0 0 20 20" role="img" aria-label="Solved"><path d="M3 11.5Q6 13.5 7.5 16.5 10.5 8.5 17.5 3.5"/></svg><span class="did">Used the formula</span> <q class="hand">doubling it means h will be halved</q></td></tr>
+              <tr><th scope="row">C <small>no physics since high school</small></th><td data-q="Pull"><svg viewBox="0 0 20 20" role="img" aria-label="Solved"><path d="M3 11.5Q6 13.5 7.5 16.5 10.5 8.5 17.5 3.5"/></svg><span class="did">Went with a feeling</span></td><td data-q="Ocean" class="miss"><svg viewBox="0 0 20 20" role="img" aria-label="Missed"><path d="M4 4.5Q9 9 16 16.5M15.5 3.5Q9.5 9.5 4.5 16"/></svg><span class="did">Guessed</span> <q class="hand">going by how I answered the last one</q></td><td data-q="Formula"><svg viewBox="0 0 20 20" role="img" aria-label="Solved"><path d="M3 11.5Q6 13.5 7.5 16.5 10.5 8.5 17.5 3.5"/></svg><span class="did">Fixed a slip, then used the formula</span></td></tr>
+              <tr><th scope="row">D <small>no physics since Grade 10</small></th><td data-q="Pull"><svg viewBox="0 0 20 20" role="img" aria-label="Solved"><path d="M3 11.5Q6 13.5 7.5 16.5 10.5 8.5 17.5 3.5"/></svg><span class="did">Went with a feeling</span></td><td data-q="Ocean" class="miss"><svg viewBox="0 0 20 20" role="img" aria-label="Missed"><path d="M4 4.5Q9 9 16 16.5M15.5 3.5Q9.5 9.5 4.5 16"/></svg><span class="did">Ruled out the right answer</span> <q class="hand">so there’s no difference</q></td><td data-q="Formula"><svg viewBox="0 0 20 20" role="img" aria-label="Solved"><path d="M3 11.5Q6 13.5 7.5 16.5 10.5 8.5 17.5 3.5"/></svg><span class="did">Used the formula</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <figcaption class="caption">
+          <span class="caption__label">Figure 2</span>
+          <span class="caption__text">C and D got the formula questions right without being able to explain the ocean.</span>
+        </figcaption>
+      </figure>
+      <p>So a right answer on the formula didn’t tell us much about whether someone understood the tide. I went back and rewrote the learning goals. We dropped the one about Newton’s law of gravitation and split what was left in two. First explain why the ocean stretches, then predict how high it goes. I also added a small goal, which was to find what each symbol stands for before calculating with it. That one turned into most of the mission’s Pre-flight Check.</p>
+    </section>
+
+    <section class="sec" id="s03" aria-labelledby="s03-title">
+      <h2 class="h2" id="s03-title">What if the formula came last?</h2>
+      <p>Picture three friends walking in a line toward the Moon, holding one long elastic band. The one in front walks fastest and the one at the back walks slowest. The front friend gets ahead of the middle one, the back friend falls behind, and the band stretches at both ends.</p>
+      <p>A tide works the same way. The Moon pulls hardest on the near side of a planet and least on the far side, so the ocean stretches in both directions. Nobody has to push the friend at the back.</p>
+      <figure class="fig" id="friends">
+        <div class="drawn">
+          <svg viewBox="0 0 520 318" role="img" aria-labelledby="friends-title">
+          <title id="friends-title">A planet with an ocean bulging toward and away from the Moon. Below it, three friends walk toward the Moon holding an elastic band. The front friend is under the near side of the ocean and the back friend is under the far side.</title>
+          <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#25292d" stroke-width="2.3">
+            <!-- the Moon -->
+            <path fill="#fff6df" d="M462 73C476 70 489 80 489 94S477 118 463 117 440 107 441 93 450 75 465 73"/>
+            <path stroke-width="1.8" d="M455 88q4 -5 8 -1M468 101q5 -4 8 1M453 103q3 -2 5 1"/>
+            <text stroke="none" x="465" y="146" text-anchor="middle">Moon</text>
+
+            <!-- planet and ocean -->
+            <path data-ocean fill="#cfe2f7" stroke="#25589a" d="M314.3 94.0L313.9 98.8L312.5 103.6L310.4 108.3L307.3 112.9L303.4 117.3L298.8 121.5L293.4 125.3L287.2 128.9L280.5 132.1L273.1 135.0L265.3 137.4L257.2 139.4L248.6 141.0L239.9 142.2L231.0 142.9L222.0 143.2L213.0 143.1L204.0 142.5L195.2 141.4L186.6 139.8L178.3 137.7L170.6 135.2L163.3 132.3L156.6 129.0L150.5 125.4L145.2 121.5L140.6 117.3L136.7 112.9L133.7 108.3L131.5 103.6L130.1 98.8L129.7 94.0L130.1 89.2L131.5 84.4L133.7 79.7L136.8 75.1L140.6 70.7L145.3 66.6L150.7 62.7L156.7 59.1L163.4 55.8L170.6 52.8L178.3 50.3L186.5 48.1L195.1 46.5L203.9 45.3L212.9 44.6L222.0 44.4L231.1 44.7L240.0 45.6L248.7 46.8L257.2 48.5L265.4 50.6L273.1 53.1L280.4 55.9L287.1 59.1L293.2 62.7L298.7 66.6L303.4 70.7L307.3 75.1L310.3 79.7L312.5 84.4L313.9 89.2L314.3 94.0Z"/>
+            <circle data-calm cx="222" cy="94" r="52" stroke="#6f7f92" stroke-width="1.8" stroke-dasharray="3 6" opacity="1"/>
+            <path fill="#efe4d3" d="M223 50C248 49 266 69 266 94S247 138 222 138 178 119 178 94 198 51 227 50"/>
+            <!-- hills and valleys on the seabed -->
+            <path stroke-width="1.8" stroke="#8a6f4d" d="M191 85l8 -11 7 9 6 -6 7 10M224 107l9 -12 7 10 5 -6 6 9M200 118q6 -4 12 0M233 71q6 -4 12 0"/>
+            <path data-waves stroke="#25589a" stroke-width="1.8" d="M145.85 90q4.5 -5 9 0t9 0M148.85 102q4 -5 8 0t8 0M280.15 90q4.5 -5 9 0t9 0M283.15 102q4 -5 8 0t8 0" opacity="1"/>
+
+            <!-- the ocean's edges, carried down to the friends -->
+            <path data-drops stroke="#25589a" stroke-width="1.6" stroke-dasharray="2 6" d="M129.7 106V196M314.3 106V196"/>
+
+            <!-- ground -->
+            <path stroke="#8a8f94" stroke-width="1.8" d="M36 281q60 -3 122 0t130 -1 118 1 82 -1"/>
+
+            <!-- the elastic band is the ocean -->
+            <path data-elastic stroke="#25589a" stroke-width="3.4299999999999997" d="M129.7 226Q175.85 229.675 222 226M222 226Q268.15 229.675 314.3 226"/>
+
+            <!-- friends, back to front: origin at the hand -->
+            <g data-friend transform="translate(129.7 226)">
+              <path data-legs d="M-10 27Q-11.92 40 -16.4 53l5 1M-10 27Q-1.5200000000000005 38 -3.5999999999999996 53l6 0"/>
+              <path d="M-9 1C-12 10 -12 18 -10 27M-9 6Q-3 9 0 0"/>
+              <circle fill="#fcfbf7" cx="-7" cy="-11" r="9"/>
+              <path fill="#25292d" d="M-17 -14q9 -11 20 -2l5 1M-14 -17q7 -7 14 0"/>
+            </g>
+            <g data-friend transform="translate(222 226)">
+              <path data-legs d="M-10 27Q-12.7 40 -19 53l5 1M-10 27Q0.2999999999999998 38 -1 53l6 0"/>
+              <path d="M-9 1C-12 10 -12 18 -10 27M-9 6Q-3 9 0 0"/>
+              <circle fill="#fcfbf7" cx="-7" cy="-11" r="9"/>
+              <path fill="#25292d" d="M-16 -13C-15 -21 -2 -23 1 -15Q-8 -16 -16 -13ZM-19 -19a4 4 0 1 1 5 2"/>
+            </g>
+            <g data-friend transform="translate(314.3 226)">
+              <path data-legs d="M-10 27Q-13.48 40 -21.6 53l5 1M-10 27Q2.119999999999999 38 1.5999999999999996 53l6 0"/>
+              <path fill="#d9dee3" d="M-13 3q-10 1 -8 17q4 2 9 1"/>
+              <path d="M-9 1C-12 10 -12 18 -10 27M-9 6Q-3 9 0 0"/>
+              <circle fill="#fcfbf7" cx="-7" cy="-11" r="9"/>
+              <path d="M-14 -17l-3 -5M-10 -20l-1 -5M-5 -20l2 -5"/>
+            </g>
+
+            <!-- how hard each one is pulled -->
+            <g stroke="#a85408" stroke-width="2.8"><path data-pull d="M119.69999999999999 297Q130.2 295 140.7 297M134.7 292L140.7 297l-6 5"/><path data-pull d="M212 297Q229 295 246 297M240 292L246 297l-6 5"/><path data-pull d="M304.3 297Q327.8 295 351.3 297M345.3 292L351.3 297l-6 5"/></g>
+          </g>
+          <text data-far y="26" text-anchor="middle" x="123.69999999999999">far side</text>
+          <text data-near y="26" text-anchor="middle" x="320.3">near side</text>
+          <path data-arrow fill="none" stroke="#234a79" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" d="M432 214Q377.65 236 323.3 226M332.3 220L323.3 226l8 8"/>
+          <text class="note" data-say x="496" y="204" text-anchor="end" transform="rotate(-3 440 204)">stretched!</text>
+          </svg>
+          <div class="slide" hidden>
+            <button type="button" data-to="0">Same pace</button>
+            <input type="range" min="0" max="1" step="0.01" value="0.65" aria-label="Difference in pace between the front and back friends">
+            <button type="button" data-to="1">Big difference</button>
+          </div>
+        </div>
+        <figcaption class="caption">
+          <span class="caption__label">Figure 3</span>
+          <span class="caption__text">The arrows show how hard the Moon pulls. The dashed circle is the ocean with no tide. <span class="drag" hidden>Drag to change the difference between the front and the back. </span>I’ve stretched the ocean far more than a real tide would.</span>
+        </figcaption>
+      </figure>
+      <p>We wanted people to work that out for themselves, so we took the formula off the screen. You start by clicking around a diagram to find Δ<i>g</i>, <i>g</i><sub>p</sub> and <i>R</i>. Then you go into the Tide Lab and change one of them at a time. What if the Moon were twice as heavy? The Run button stays locked until you type in a guess. Then the ocean moves from your guess to the result, and you choose a reason for what happened.</p>
+      <p>If you say the Moon pushed the far side away, mission control corrects you. <em>The Moon only pulls. It never pushes.</em></p>
+      <figure class="fig" id="lab">
+        <div class="shot">
+          <picture>
+            <source media="(max-width: 640px)" srcset="/assets/tidal-forecast-mission/tide-lab-small.webp" width="1170" height="1080">
+            <img src="/assets/tidal-forecast-mission/tide-lab.webp" width="1800" height="1010" loading="lazy" alt="The Tide Lab after a test. A guess of 6 meters is marked on the gauge and as a dashed outline around the ocean. The result is 8 meters, up from 4.">
+          </picture>
+        </div>
+        <figcaption class="caption">
+          <span class="caption__label">Figure 4</span>
+          <span class="caption__text">I guessed 6 m. Doubling the difference in pull took the tide from 4 m to 8 m.</span>
+        </figcaption>
+      </figure>
+      <p>After three tests you’ve worked out three rules, and that’s when the formula shows up. Each symbol is tied to a test you’ve already run.</p>
+      <p>We liked the idea, but we didn’t know whether it worked any better than starting with the formula. So we made a second version with the same tests, questions, hints and feedback, and kept the formula on screen from the beginning. Ten learners got each version.</p>
+    </section>
+
+    <section class="sec" id="s04" aria-labelledby="s04-title">
+      <h2 class="h2" id="s04-title">What did the clicks show?</h2>
+      <p>A test score shows where someone ended up. I also wanted to know what they tried first, and whether they asked for a hint.</p>
+      <p>So I gave the mission a memory, in two tables of a Postgres database. One works like a diary, with a row for every click, drag, guess and page. The other is closer to a photo. It saves the whole session at each milestone.</p>
+      <figure class="fig" id="memory">
+        <div class="drawn drawn--wide">
+          <svg viewBox="0 0 640 306" role="img" aria-labelledby="path-title">
+            <title id="path-title">The mission in a browser sends rows to a database with two tables, a diary and a photo. The arrow back to the browser is crossed out. SQL turns the two tables into a chart.</title>
+            <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#25292d" stroke-width="2.4">
+              <path fill="#fff" d="M28 66Q100 62 178 65Q181 120 179 178Q100 181 27 178Q24 120 28 66"/>
+              <path stroke-width="1.8" d="M27 86Q100 84 179 86M38 76h.5M48 76h.5M58 76h.5"/>
+              <ellipse fill="#cfe2f7" stroke="#25589a" cx="86" cy="132" rx="35" ry="22"/><circle fill="#efe4d3" cx="86" cy="132" r="20"/><circle fill="#fff6df" cx="152" cy="132" r="10"/>
+              <path stroke="#234a79" d="M194 104Q226 101 256 104M247 97l9 7 -9 7"/>
+              <path stroke="#8a9099" d="M256 144Q226 147 196 144M205 137l-9 7 9 7"/>
+              <path stroke="#a85408" stroke-width="3" d="M217 133l18 22M236 133l-19 22"/>
+              <path stroke="#6f7f92" stroke-width="1.8" stroke-dasharray="3 6" d="M284 34H388Q402 34 402 48V244Q402 258 388 258H284Q270 258 270 244V48Q270 34 284 34"/>
+              <path fill="#fff" d="M302 50Q336 48 372 50Q374 82 372 112Q336 114 302 112Q300 80 302 50"/>
+              <path stroke-width="1.7" d="M312 50V112M297 60h9M297 73h9M297 86h9M297 99h9M320 64h42M320 76h36M320 88h42M320 100h26"/>
+              <path fill="#fff" d="M303 158Q336 156 371 159Q374 190 371 220Q336 222 302 220Q300 188 303 158"/>
+              <path stroke-width="1.7" d="M310 166H364V205H310Z"/><ellipse fill="#cfe2f7" stroke="#25589a" stroke-width="1.8" cx="337" cy="186" rx="17" ry="10"/><circle fill="#efe4d3" stroke-width="1.8" cx="337" cy="186" r="9"/>
+              <path stroke="#234a79" d="M418 140Q450 137 478 140M469 133l9 7 -9 7"/>
+              <path d="M500 74Q498 130 500 190Q555 192 612 190"/>
+              <path stroke="#8a9099" stroke-width="1.8" d="M520 160L592 124M520 134L592 98M520 122L592 126M520 172L592 152"/>
+              <path stroke="#25589a" stroke-width="3.6" d="M520 146Q556 128 592 112"/>
+            </g>
+            <text x="103" y="206" text-anchor="middle">the mission</text>
+            <text x="336" y="22" text-anchor="middle">database</text>
+            <text x="337" y="138" text-anchor="middle">the diary</text>
+            <text x="337" y="246" text-anchor="middle">the photo</text>
+            <text x="448" y="122" text-anchor="middle">SQL</text>
+            <text class="note" x="140" y="252" text-anchor="middle" transform="rotate(-2 140 252)">it can add things,</text>
+            <text class="note" x="140" y="280" text-anchor="middle" transform="rotate(-2 140 280)">but it can’t look</text>
+            <text class="note" x="556" y="224" text-anchor="middle">answers,</text>
+            <text class="note" x="556" y="250" text-anchor="middle">hopefully</text>
+          </svg>
+          <dl class="row1">
+            <div><dt>Row</dt><dd>156</dd></div>
+            <div><dt>Time</dt><dd>22:41:34</dd></div>
+            <div><dt>Page</dt><dd>Tide Lab, test 1</dd></div>
+            <div><dt>Click</dt><dd>Increase prediction by 0.5 meters</dd></div>
+          </dl>
+        </div>
+        <figcaption class="caption">
+          <span class="caption__label">Figure 5</span>
+          <span class="caption__text">The row at the bottom is real. Someone is raising their guess by half a meter.</span>
+        </figcaption>
+      </figure>
+      <p>The page is allowed to add rows to the database, but it can’t read anything back. The key it uses sits in the page’s own code, where anyone could find it, so I didn’t want that key to open anybody’s answers.</p>
+      <p>Every diary row has a number. If someone’s Wi-Fi drops, their rows wait in the browser and get sent later. If a row arrives twice, I can spot the repeated number and drop the copy. If one goes missing, there’s a gap in the count. I ended up with 10,330 rows from 22 browsers and no gaps.</p>
+      <p>Then I had to work out how many people had really taken part, because the tables also held our own testing and an early pilot.</p>
+      <figure class="fig" id="count">
+        <div class="card sql scroll-x" tabindex="0" role="region" aria-label="SQL query, scrolls sideways on small screens">
+<pre><code><b>case</b>
+  <b>when</b> p.any_dev                              <b>then</b> <s>'tester link'</s><span class="hand"><svg viewBox="0 0 30 20" aria-hidden="true"><path d="M28 7Q16 5 4 11M12 4L3 11l10 5"/></svg>that’s us</span>
+  <b>when</b> p.first_seen &lt; (<b>select</b> t <b>from</b> cutoff)  <b>then</b> <s>'pilot (before cutoff)'</s>
+  <b>when</b> n.record <b>is null</b>                       <b>then</b> <s>'no snapshot yet'</s>
+  <b>when</b> n.record #&gt;&gt; '{study,consent,choice}'
+       <b>is distinct from</b> 'yes'                 <b>then</b> <s>'no consent'</s>
+  <b>when</b> n.record #&gt;&gt; '{study,pretest,submittedAt}'
+       <b>is null</b>                                <b>then</b> <s>'stopped before pretest'</s>
+  <b>when</b> n.record #&gt;&gt; '{study,posttest,submittedAt}'
+       <b>is null</b>                                <b>then</b> <s>'stopped before posttest'</s>
+  <b>when</b> n.record #&gt;&gt; '{study,survey,submittedAt}'
+       <b>is null</b>                                <b>then</b> <s>'stopped before survey'</s>
+  <b>else</b> <b>'valid'</b>
+<b>end as</b> status</code></pre>
+        </div>
+        <figcaption class="caption">
+          <span class="caption__label">Figure 6</span>
+          <span class="caption__text">Part of my query. Everyone gets a status, so I can always see why someone was left out.</span>
+        </figcaption>
+      </figure>
+      <p>Twenty-two people agreed to join. One stopped before finishing the first test and one before finishing the last, which left twenty, ten in each version. I did the counting in SQL and the statistics in Python.</p>
+      <p>The logs also turned up a mistake in our own design. One practice question has two steps, and we’d kept the second step locked until the first one was right. It seemed helpful when we built it. But if your answer was wrong you couldn’t press Check, so the mistake was never recorded, and the mistakes were what we wanted to see.</p>
+      <p>Kelly unlocked it on the evening of November 25, while our second learner still had the page open, and I finished the fix less than half an hour later. Learners before and after the change saw different versions of that question, so I left it out of the comparison.</p>
+    </section>
+
+    <section class="sec" id="s05" aria-labelledby="s05-title">
+      <h2 class="h2" id="s05-title">Did it work?</h2>
+      <p>Scores went up. The average rose from 11.9 to 13.6 out of 15, and 14 of the 20 learners improved.</p>
+      <figure class="fig" id="scores">
+        <div class="mat card plot">
+          <p class="plot__title">Test scores, out of 15 <span>One dot per learner, with the average in blue</span></p>
+          <div class="pair">
+            <div>
+              <h3>Formula first <span>average <b>11.2 to 12.7</b></span></h3>
+              <svg viewBox="0 0 304 290" role="img" aria-label="Formula first: ten learners before and after. 6 went up, 3 stayed level and 1 went down. The average rose from 11.2 to 12.7 out of 15.">
+                <g stroke="#e3e6ea"><path d="M34 234H296"/><path d="M34 134H296"/><path d="M34 34H296"/></g><text x="24" y="239" text-anchor="end">5</text><text x="24" y="139" text-anchor="end">10</text><text x="24" y="39" text-anchor="end">15</text>
+                <g stroke="#b9bfc6" stroke-width="1.7" stroke-linecap="round"><path d="M78 254L226 234"/><path d="M78 214L226 34"/><path d="M78 114L226 74"/><path d="M78 94L226 94" stroke-width="3.4"/><path d="M78 94L226 74"/><path d="M78 74L226 54"/><path d="M78 74L226 34"/><path d="M78 54L226 74"/><path d="M78 34L226 34"/></g><g fill="#8a9099"><circle cx="67" cy="254" r="3.7"/><circle cx="67" cy="214" r="3.7"/><circle cx="67" cy="114" r="3.7"/><circle cx="67" cy="94" r="3.7"/><circle cx="58" cy="94" r="3.7"/><circle cx="49" cy="94" r="3.7"/><circle cx="67" cy="74" r="3.7"/><circle cx="58" cy="74" r="3.7"/><circle cx="67" cy="54" r="3.7"/><circle cx="67" cy="34" r="3.7"/><circle cx="237" cy="234" r="3.7"/><circle cx="237" cy="94" r="3.7"/><circle cx="246" cy="94" r="3.7"/><circle cx="237" cy="74" r="3.7"/><circle cx="246" cy="74" r="3.7"/><circle cx="255" cy="74" r="3.7"/><circle cx="237" cy="54" r="3.7"/><circle cx="237" cy="34" r="3.7"/><circle cx="246" cy="34" r="3.7"/><circle cx="255" cy="34" r="3.7"/></g>
+                <path d="M78 110L226 80" stroke="#25589a" stroke-width="4.5"/>
+                <circle cx="78" cy="110" r="6" fill="#25589a"/><circle cx="226" cy="80" r="6" fill="#25589a"/>
+                <text x="78" y="284" text-anchor="middle">Before</text><text x="226" y="284" text-anchor="middle">After</text>
+                <text class="note" x="212" y="196" text-anchor="middle" transform="rotate(-3 212 196)">6 to 15!</text><path d="M186 172Q170 160 163 141M160 151L162 139l11 6" fill="none" stroke="#234a79" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div>
+              <h3>Formula last <span>average <b>12.5 to 14.4</b></span></h3>
+              <svg viewBox="0 0 304 290" role="img" aria-label="Formula last: ten learners before and after. 8 went up, 1 stayed level and 1 went down. The average rose from 12.5 to 14.4 out of 15.">
+                <g stroke="#e3e6ea"><path d="M34 234H296"/><path d="M34 134H296"/><path d="M34 34H296"/></g><text x="24" y="239" text-anchor="end">5</text><text x="24" y="139" text-anchor="end">10</text><text x="24" y="39" text-anchor="end">15</text>
+                <g stroke="#b9bfc6" stroke-width="1.7" stroke-linecap="round"><path d="M78 174L226 54"/><path d="M78 114L226 34"/><path d="M78 94L226 34" stroke-width="3.4"/><path d="M78 74L226 114"/><path d="M78 74L226 54"/><path d="M78 74L226 34"/><path d="M78 54L226 34" stroke-width="3.4"/><path d="M78 34L226 34"/></g><g fill="#8a9099"><circle cx="67" cy="174" r="3.7"/><circle cx="67" cy="114" r="3.7"/><circle cx="67" cy="94" r="3.7"/><circle cx="58" cy="94" r="3.7"/><circle cx="67" cy="74" r="3.7"/><circle cx="58" cy="74" r="3.7"/><circle cx="49" cy="74" r="3.7"/><circle cx="67" cy="54" r="3.7"/><circle cx="58" cy="54" r="3.7"/><circle cx="67" cy="34" r="3.7"/><circle cx="237" cy="114" r="3.7"/><circle cx="237" cy="54" r="3.7"/><circle cx="246" cy="54" r="3.7"/><circle cx="237" cy="34" r="3.7"/><circle cx="246" cy="34" r="3.7"/><circle cx="255" cy="34" r="3.7"/><circle cx="264" cy="34" r="3.7"/><circle cx="273" cy="34" r="3.7"/><circle cx="282" cy="34" r="3.7"/><circle cx="291" cy="34" r="3.7"/></g>
+                <path d="M78 84L226 46" stroke="#25589a" stroke-width="4.5"/>
+                <circle cx="78" cy="84" r="6" fill="#25589a"/><circle cx="226" cy="46" r="6" fill="#25589a"/>
+                <text x="78" y="284" text-anchor="middle">Before</text><text x="226" y="284" text-anchor="middle">After</text>
+                <text class="note" x="244" y="172" text-anchor="middle" transform="rotate(-3 244 172)">not much</text><text class="note" x="244" y="197" text-anchor="middle" transform="rotate(-3 244 197)">room left</text><path d="M268 148Q284 104 282 50M274 60L282 47l8 12" fill="none" stroke="#234a79" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <figcaption class="caption">
+          <span class="caption__label">Figure 7</span>
+          <span class="caption__text">Across both versions, 14 learners went up, 4 stayed level and 2 went down. Thicker lines are two learners with the same scores.</span>
+        </figcaption>
+      </figure>
+      <p>The learners who saw the formula last gained 1.9 points, and the others gained 1.5. I’d love to say that settles it. But with only ten people in each group, a gap that small could easily be chance. The 95% interval runs from 1.9 points in favor of formula first to 2.3 in favor of formula last, so I can’t tell you which one is better.</p>
+      <p>There are other reasons to be careful. Everyone took the mission, so some of the gain could come from seeing similar questions twice. We also recruited from astronomy clubs, and it turns out that some people in astronomy clubs already know about tides. Five learners started with 14 or 15 out of 15, which didn’t leave them much to gain.</p>
+      <p>I went through the questions one at a time to see what had changed.</p>
+      <figure class="fig" id="items">
+        <div class="mat card plot items">
+          <table>
+            <caption>How many of the 20 learners got each question <span>Hollow is before the mission, filled is after</span></caption>
+            <thead><tr><th scope="col"><span class="visually-hidden">Question</span></th><th aria-hidden="true"><span class="ends"><span>10</span><span>20</span></span></th><td class="n"><span aria-hidden="true">Before</span></td><td class="n"><span aria-hidden="true">After</span></td></tr></thead>
+            <tbody>
+              <tr class="key"><th scope="row">Why there are two bulges</th><td><svg viewBox="0 0 200 24" aria-hidden="true"><path d="M69.2 12H192" stroke="currentColor" stroke-width="2.4"/><circle cx="63.2" cy="12" r="5" fill="#fff" stroke="currentColor" stroke-width="2"/><circle cx="192" cy="12" r="6" fill="currentColor"/></svg></td><td class="n">13</td><td class="n">20</td></tr>
+              <tr><th scope="row">What the four symbols mean</th><td><svg viewBox="0 0 200 24" aria-hidden="true"><path d="M87.6 12H173.6" stroke="currentColor" stroke-width="2.4"/><circle cx="81.6" cy="12" r="5" fill="#fff" stroke="currentColor" stroke-width="2"/><circle cx="173.6" cy="12" r="6" fill="currentColor"/></svg></td><td class="n">14</td><td class="n">19</td></tr>
+              <tr class="key"><th scope="row">What if the pull changes equally everywhere?</th><td><svg viewBox="0 0 200 24" aria-hidden="true"><path d="M87.6 12H155.2" stroke="currentColor" stroke-width="2.4"/><circle cx="81.6" cy="12" r="5" fill="#fff" stroke="currentColor" stroke-width="2"/><circle cx="155.2" cy="12" r="6" fill="currentColor"/></svg></td><td class="n">14</td><td class="n">18</td></tr>
+              <tr><th scope="row">Which side is pulled hardest</th><td><svg viewBox="0 0 200 24" aria-hidden="true"><path d="M142.8 12H192" stroke="currentColor" stroke-width="2.4"/><circle cx="136.8" cy="12" r="5" fill="#fff" stroke="currentColor" stroke-width="2"/><circle cx="192" cy="12" r="6" fill="currentColor"/></svg></td><td class="n">17</td><td class="n">20</td></tr>
+              <tr><th scope="row">Why the planet’s own gravity matters</th><td><svg viewBox="0 0 200 24" aria-hidden="true"><path d="M124.4 12H173.6" stroke="currentColor" stroke-width="2.4"/><circle cx="118.4" cy="12" r="5" fill="#fff" stroke="currentColor" stroke-width="2"/><circle cx="173.6" cy="12" r="6" fill="currentColor"/></svg></td><td class="n">16</td><td class="n">19</td></tr>
+              <tr><th scope="row">Why the planet’s size matters</th><td><svg viewBox="0 0 200 24" aria-hidden="true"><path d="M106 12H155.2" stroke="currentColor" stroke-width="2.4"/><circle cx="100" cy="12" r="5" fill="#fff" stroke="currentColor" stroke-width="2"/><circle cx="155.2" cy="12" r="6" fill="currentColor"/></svg></td><td class="n">15</td><td class="n">18</td></tr>
+              <tr><th scope="row">Which input changed when a moon moved away</th><td><svg viewBox="0 0 200 24" aria-hidden="true"><path d="M142.8 12H192" stroke="currentColor" stroke-width="2.4"/><circle cx="136.8" cy="12" r="5" fill="#fff" stroke="currentColor" stroke-width="2"/><circle cx="192" cy="12" r="6" fill="currentColor"/></svg></td><td class="n">17</td><td class="n">20</td></tr>
+              <tr><th scope="row">Which input makes the movie planet’s tide higher</th><td><svg viewBox="0 0 200 24" aria-hidden="true"><path d="M124.4 12H173.6" stroke="currentColor" stroke-width="2.4"/><circle cx="118.4" cy="12" r="5" fill="#fff" stroke="currentColor" stroke-width="2"/><circle cx="173.6" cy="12" r="6" fill="currentColor"/></svg></td><td class="n">16</td><td class="n">19</td></tr>
+              <tr><th scope="row">Calculate a tide</th><td><svg viewBox="0 0 200 24" aria-hidden="true"><path d="M142.8 12H173.6" stroke="currentColor" stroke-width="2.4"/><circle cx="136.8" cy="12" r="5" fill="#fff" stroke="currentColor" stroke-width="2"/><circle cx="173.6" cy="12" r="6" fill="currentColor"/></svg></td><td class="n">17</td><td class="n">19</td></tr>
+              <tr><th scope="row">Why that input is larger near a black hole</th><td><svg viewBox="0 0 200 24" aria-hidden="true"><path d="M106 12H136.8" stroke="currentColor" stroke-width="2.4"/><circle cx="100" cy="12" r="5" fill="#fff" stroke="currentColor" stroke-width="2"/><circle cx="136.8" cy="12" r="6" fill="currentColor"/></svg></td><td class="n">15</td><td class="n">17</td></tr>
+              <tr><th scope="row">Predict the tide when gravity changes</th><td><svg viewBox="0 0 200 24" aria-hidden="true"><path d="M142.8 12H155.2" stroke="currentColor" stroke-width="2.4"/><circle cx="136.8" cy="12" r="5" fill="#fff" stroke="currentColor" stroke-width="2"/><circle cx="155.2" cy="12" r="6" fill="currentColor"/></svg></td><td class="n">17</td><td class="n">18</td></tr>
+              <tr><th scope="row">Predict the tide when a moon moves away</th><td><svg viewBox="0 0 200 24" aria-hidden="true"><path d="M142.8 12H155.2" stroke="currentColor" stroke-width="2.4"/><circle cx="136.8" cy="12" r="5" fill="#fff" stroke="currentColor" stroke-width="2"/><circle cx="155.2" cy="12" r="6" fill="currentColor"/></svg></td><td class="n">17</td><td class="n">18</td></tr>
+              <tr><th scope="row">Predict the tide when the planet’s size changes</th><td><svg viewBox="0 0 200 24" aria-hidden="true"><circle cx="173.6" cy="12" r="6" fill="currentColor"/></svg></td><td class="n">19</td><td class="n">19</td></tr>
+              <tr><th scope="row">How a moon’s mass changes the difference in pull</th><td><svg viewBox="0 0 200 24" aria-hidden="true"><circle cx="100" cy="12" r="6" fill="currentColor"/></svg></td><td class="n">15</td><td class="n">15</td></tr>
+              <tr class="key down"><th scope="row">Why a moon’s mass matters</th><td><svg viewBox="0 0 200 24" aria-hidden="true"><path d="M94 12H44.8" stroke="currentColor" stroke-width="2.4"/><circle cx="100" cy="12" r="5" fill="#fff" stroke="currentColor" stroke-width="2"/><circle cx="44.8" cy="12" r="6" fill="currentColor"/></svg></td><td class="n">15</td><td class="n">12</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <figcaption class="caption">
+          <span class="caption__label">Figure 8</span>
+          <span class="caption__text">All 15 points on the test, sorted by how much they changed. We reworded the questions for the second test, so the two aren’t perfectly matched.</span>
+        </figcaption>
+      </figure>
+      <p>Before the mission, six people thought the Moon pushes the far side away. Afterward, nobody did.</p>
+      <p>One question went the wrong way. Fewer people could explain why a moon’s mass matters. It may just be that the second version of the question was harder. But I went back to the Tide Lab and found this in our own instructions: <em>Its pull on every point grows by the same factor, so the near–far difference Δg doubles too.</em> That’s the very thing the question asks people to explain, and we’d told them instead of letting them find it.</p>
+    </section>
+
+    <section class="sec" id="s06" aria-labelledby="s06-title">
+      <h2 class="h2" id="s06-title">Back to the 4 m tide</h2>
+      <p>So, would the tide change?</p>
+      <p class="hand" data-recall role="status" hidden></p>
+      <p>Go back to the three friends and slow them all down by the same amount. The one in front still gets ahead just as quickly, and the one at the back still falls behind just as quickly.</p>
+      <figure class="fig" id="slow">
+        <div class="drawn">
+          <svg viewBox="0 0 520 318" role="img" aria-labelledby="slow-title">
+          <title id="slow-title">A planet with an ocean bulging toward and away from the Moon. Below it, the three friends all walk more slowly. The elastic band and the ocean are stretched exactly as far as before.</title>
+          <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#25292d" stroke-width="2.3">
+            <!-- the Moon -->
+            <path fill="#fff6df" d="M462 73C476 70 489 80 489 94S477 118 463 117 440 107 441 93 450 75 465 73"/>
+            <path stroke-width="1.8" d="M455 88q4 -5 8 -1M468 101q5 -4 8 1M453 103q3 -2 5 1"/>
+            <text stroke="none" x="465" y="146" text-anchor="middle">Moon</text>
+
+            <!-- planet and ocean -->
+            <path data-ocean fill="#cfe2f7" stroke="#25589a" d="M314.3 94.0L313.9 98.8L312.5 103.6L310.4 108.3L307.3 112.9L303.4 117.3L298.8 121.5L293.4 125.3L287.2 128.9L280.5 132.1L273.1 135.0L265.3 137.4L257.2 139.4L248.6 141.0L239.9 142.2L231.0 142.9L222.0 143.2L213.0 143.1L204.0 142.5L195.2 141.4L186.6 139.8L178.3 137.7L170.6 135.2L163.3 132.3L156.6 129.0L150.5 125.4L145.2 121.5L140.6 117.3L136.7 112.9L133.7 108.3L131.5 103.6L130.1 98.8L129.7 94.0L130.1 89.2L131.5 84.4L133.7 79.7L136.8 75.1L140.6 70.7L145.3 66.6L150.7 62.7L156.7 59.1L163.4 55.8L170.6 52.8L178.3 50.3L186.5 48.1L195.1 46.5L203.9 45.3L212.9 44.6L222.0 44.4L231.1 44.7L240.0 45.6L248.7 46.8L257.2 48.5L265.4 50.6L273.1 53.1L280.4 55.9L287.1 59.1L293.2 62.7L298.7 66.6L303.4 70.7L307.3 75.1L310.3 79.7L312.5 84.4L313.9 89.2L314.3 94.0Z"/>
+            <circle data-calm cx="222" cy="94" r="52" stroke="#6f7f92" stroke-width="1.8" stroke-dasharray="3 6" opacity="1"/>
+            <path fill="#efe4d3" d="M223 50C248 49 266 69 266 94S247 138 222 138 178 119 178 94 198 51 227 50"/>
+            <!-- hills and valleys on the seabed -->
+            <path stroke-width="1.8" stroke="#8a6f4d" d="M191 85l8 -11 7 9 6 -6 7 10M224 107l9 -12 7 10 5 -6 6 9M200 118q6 -4 12 0M233 71q6 -4 12 0"/>
+            <path data-waves stroke="#25589a" stroke-width="1.8" d="M145.85 90q4.5 -5 9 0t9 0M148.85 102q4 -5 8 0t8 0M280.15 90q4.5 -5 9 0t9 0M283.15 102q4 -5 8 0t8 0" opacity="1"/>
+
+            <!-- the ocean's edges, carried down to the friends -->
+            <path data-drops stroke="#25589a" stroke-width="1.6" stroke-dasharray="2 6" d="M129.7 106V196M314.3 106V196"/>
+
+            <!-- ground -->
+            <path stroke="#8a8f94" stroke-width="1.8" d="M36 281q60 -3 122 0t130 -1 118 1 82 -1"/>
+
+            <!-- the elastic band is the ocean -->
+            <path data-elastic stroke="#25589a" stroke-width="3.4299999999999997" d="M129.7 226Q175.85 229.675 222 226M222 226Q268.15 229.675 314.3 226"/>
+
+            <!-- friends, back to front: origin at the hand -->
+            <g data-friend transform="translate(129.7 226)">
+              <path data-legs d="M-10 27Q-11.02 40 -13.4 53l5 1M-10 27Q-3.62 38 -6.6 53l6 0"/>
+              <path d="M-9 1C-12 10 -12 18 -10 27M-9 6Q-3 9 0 0"/>
+              <circle fill="#fcfbf7" cx="-7" cy="-11" r="9"/>
+              <path fill="#25292d" d="M-17 -14q9 -11 20 -2l5 1M-14 -17q7 -7 14 0"/>
+            </g>
+            <g data-friend transform="translate(222 226)">
+              <path data-legs d="M-10 27Q-11.8 40 -16 53l5 1M-10 27Q-1.8000000000000007 38 -4 53l6 0"/>
+              <path d="M-9 1C-12 10 -12 18 -10 27M-9 6Q-3 9 0 0"/>
+              <circle fill="#fcfbf7" cx="-7" cy="-11" r="9"/>
+              <path fill="#25292d" d="M-16 -13C-15 -21 -2 -23 1 -15Q-8 -16 -16 -13ZM-19 -19a4 4 0 1 1 5 2"/>
+            </g>
+            <g data-friend transform="translate(314.3 226)">
+              <path data-legs d="M-10 27Q-12.58 40 -18.6 53l5 1M-10 27Q0.019999999999999574 38 -1.4000000000000004 53l6 0"/>
+              <path fill="#d9dee3" d="M-13 3q-10 1 -8 17q4 2 9 1"/>
+              <path d="M-9 1C-12 10 -12 18 -10 27M-9 6Q-3 9 0 0"/>
+              <circle fill="#fcfbf7" cx="-7" cy="-11" r="9"/>
+              <path d="M-14 -17l-3 -5M-10 -20l-1 -5M-5 -20l2 -5"/>
+            </g>
+
+            <!-- how hard each one is pulled -->
+            <g stroke="#a85408" stroke-width="2.8"><path data-pull d="M119.69999999999999 297Q124.19999999999999 295 128.7 297M122.69999999999999 292L128.7 297l-6 5"/><path data-pull d="M212 297Q223 295 234 297M228 292L234 297l-6 5"/><path data-pull d="M304.3 297Q321.8 295 339.3 297M333.3 292L339.3 297l-6 5"/></g>
+            <g stroke="#a85408" stroke-width="1.7" stroke-dasharray="1 5"><path data-was d="M132.7 297H140.7M140.7 291v12" opacity="1"/><path data-was d="M238 297H246M246 291v12" opacity="1"/><path data-was d="M343.3 297H351.3M351.3 291v12" opacity="1"/></g>
+          </g>
+          <text data-far y="26" text-anchor="middle" x="123.69999999999999">far side</text>
+          <text data-near y="26" text-anchor="middle" x="320.3">near side</text>
+          <path data-arrow fill="none" stroke="#234a79" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" d="M432 214Q377.65 236 323.3 226M332.3 220L323.3 226l8 8"/>
+          <text class="note" x="496" y="204" text-anchor="end" transform="rotate(-3 440 204)">same stretch</text>
+            <path fill="none" stroke="#25589a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M170 106V170M130 164H170M136 159l-6 5 6 5M164 159l6 5 -6 5"/>
+            <text x="180" y="171">4 m tide</text>
+          </svg>
+          <div class="ask">
+            <div class="ask__picks" hidden><button type="button" aria-pressed="false">Slow everyone down</button></div>
+            <p class="hand ask__said" role="status"></p>
+          </div>
+        </div>
+        <figcaption class="caption">
+          <span class="caption__label">Figure 9</span>
+          <span class="caption__text"><span class="drag" hidden>Press the button and watch the band. </span>Every arrow gets shorter by the same amount, so the gap between the front and the back stays the same.</span>
+        </figcaption>
+      </figure>
+      <p>The band stretches as far as it did before, so the tide stays at 4 m.</p>
+      <p>In our code, Kelly had labeled that question “the trap.” I lined it up with the forecast, one learner at a time, to see who had missed what.</p>
+      <figure class="fig" id="trap">
+        <div class="mat card plot grid20">
+          <table>
+            <caption>Solved on the first try, without hints <span>One dot per learner, 20 in all</span></caption>
+            <colgroup><col><col><col></colgroup>
+            <thead><tr><td></td><th scope="col">Got the forecast <small>18 learners</small></th><th scope="col">Missed the forecast <small>2 learners</small></th></tr></thead>
+            <tbody>
+              <tr>
+                <th scope="row">Got the trap <small>10 learners</small></th>
+                <td><div class="cell"><b>10</b><svg viewBox="0 0 92 35" aria-hidden="true"><circle cx="8" cy="8" r="7"/><circle cx="27" cy="8" r="7"/><circle cx="46" cy="8" r="7"/><circle cx="65" cy="8" r="7"/><circle cx="84" cy="8" r="7"/><circle cx="8" cy="27" r="7"/><circle cx="27" cy="27" r="7"/><circle cx="46" cy="27" r="7"/><circle cx="65" cy="27" r="7"/><circle cx="84" cy="27" r="7"/></svg></div></td>
+                <td><div class="cell cell--none"><b>0</b></div></td>
+              </tr>
+              <tr>
+                <th scope="row">Missed the trap <small>10 learners</small></th>
+                <td><div class="cell cell--find"><b>8</b><svg viewBox="0 0 92 35" aria-hidden="true"><circle cx="8" cy="8" r="7"/><circle cx="27" cy="8" r="7"/><circle cx="46" cy="8" r="7"/><circle cx="65" cy="8" r="7"/><circle cx="84" cy="8" r="7"/><circle cx="8" cy="27" r="7"/><circle cx="27" cy="27" r="7"/><circle cx="46" cy="27" r="7"/><path class="loop" d="M88 -9C50 -15 -8 -13 -10 15S24 45 52 45 104 34 103 14 78 -12 50 -11"/><path class="loop loop__tail" d="M105 21Q119 25 130 18"/></svg><span class="hand">right answer,<br>no ocean</span></div></td>
+                <td><div class="cell"><b>2</b><svg viewBox="0 0 92 16" aria-hidden="true"><circle cx="8" cy="8" r="7"/><circle cx="27" cy="8" r="7"/></svg></div></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <figcaption class="caption">
+          <span class="caption__label">Figure 10</span>
+          <span class="caption__text">The trap came first, and learners saw feedback on it before they reached the forecast. I only compared the two after the study, so this still needs a proper test.</span>
+        </figcaption>
+      </figure>
+      <p>Everyone who got the trap also got the forecast. Eight people got the forecast and missed the trap, and nobody did the reverse.</p>
+      <p>Here’s my best guess at why. The forecast tells you that the black hole pulls harder on one side of the planet and gives you the difference, so all you have to do is put that number in the right place. The trap gives you a change and leaves you to decide whether it matters. A formula won’t help much there unless you can picture what the ocean is doing.</p>
+      <p>It reminds me of the two people from our first sessions, who both got the formula right while one of them was asking whether two of its symbols were the same thing.</p>
+      <p>Twenty learners is a small group, and those eight had also had a bit more practice by the time they reached the forecast. Next time I’d write harder questions, let learners swap the moon themselves, and ask them to explain the tide before they calculate it.</p>
+      <p>This is the part of learning engineering I enjoy most. We started out expecting the math to be hard, and four people thinking out loud changed our minds. Then the data gave me a question I wouldn’t have known to ask. I’d still like to sit down with those eight and hear what they were picturing.</p>
+      <aside class="try-project" id="try" aria-labelledby="try-title">
+        <h3 id="try-title">Try the mission</h3>
+        <p>It takes about 30 minutes, and it’s better with the sound on. Watch out for Quick Check 3. This link skips the study, so nothing you do is collected.</p>
+        <p class="try-project__links"><a class="main" href="https://friedfishzyr.github.io/Interstellar/?study=0&amp;v=b">Open the mission</a> <a href="https://github.com/FriedFishZYr/Interstellar/tree/in-module-tests">View on GitHub</a></p>
+      </aside>
+    </section>
+
+    <aside class="sources" aria-labelledby="sources-label">
+      <h2 class="small-label" id="sources-label">Project and data</h2>
+      <p>Tidal Forecast Mission was made by Kelly Ke, Phoebe Lin and Yinran Zhu for E-Learning Design Principles at Carnegie Mellon University. It’s a student project and isn’t affiliated with the makers of <em>Interstellar</em>.</p>
+      <p>Learners joined through one of two links and were assigned to a version at random. Of 22 participant IDs that agreed to take part, 20 finished. An ID belongs to a browser, so someone who switched browsers would count twice. The average gain was 1.70 points out of 15 (95% interval 0.70 to 2.85, Wilcoxon signed-rank p = .003). The difference in gain between versions was 0.40 points (95% interval −1.90 to 2.30, Mann–Whitney p = .33). There was no group without the mission.</p>
+      <p>The tidal model is simplified, and the readings for the planet are teaching examples. They aren’t measurements from the film.</p>
+    </aside>
+
+    <!-- ===== Next piece =====
+         js/shell.js replaces this link with the piece that follows this
+         one in its list of pieces. -->
+    <nav class="next" aria-label="More work" data-next>
+      <a class="text-link text-link--16" href="/#work">All work</a>
+    </nav>
+  </main>
+
+  <!-- ===== Footer (the same on every page) =====
+       js/shell.js fills the Work list from its list of pieces, and copies
+       the Contact list into the header's Contact menu (all but Resume). -->
+  <footer class="ftr" id="contact">
+    <div class="wrap ftr__grid">
+      <div class="ftr__id">
+        <p class="ftr__name">Yinran Zhu</p>
+        <p class="ftr__sub">MS in Learning Engineering, Human-Computer Interaction Institute, Carnegie Mellon University</p>
+      </div>
+      <div class="ftr__col">
+        <p class="ftr__head">Work</p>
+        <ul role="list" data-work-links>
+          <li><a href="/#work">All work</a></li>
+        </ul>
+      </div>
+      <div class="ftr__col">
+        <p class="ftr__head">Contact</p>
+        <ul role="list" data-contact>
+          <li><span class="ftr__label">Jobs</span> <a href="mailto:zhuyinran1231@gmail.com">zhuyinran1231@gmail.com</a></li>
+          <li><span class="ftr__label">School</span> <a href="mailto:yinranz@andrew.cmu.edu">yinranz@andrew.cmu.edu</a></li>
+          <li><a href="https://www.linkedin.com/in/yinranzhu">LinkedIn</a></li>
+          <li><a href="https://github.com/FriedFishZYr">GitHub</a></li>
+          <li data-footer-only><a href="https://drive.google.com/file/d/1l5Z5rIMV2v2IKHI8S34vDG504DHgXbMt/view?usp=drive_link">Resume</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap ftr__base">
+      <a class="ftr__top" href="#top">Back to top</a>
+    </div>
+  </footer>
+</body>
+</html>

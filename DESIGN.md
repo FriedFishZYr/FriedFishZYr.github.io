@@ -128,10 +128,10 @@ or data figure between them was tried and removed (see Decisions).
 
 - Use Geist for the interface and for article headings, Geist Mono for
   labels and counts, and Source Serif 4 for personal captions,
-  introductions and reading text. On Home, everything that is said (the
-  statement, project titles, captions, About) is Source Serif 4 at weight
-  400, and Geist is kept for navigation, metadata and links. Only the 404 page loads Archivo for its numerals.
-- The statement is the three verbs alone, in Source Serif 4 italic 400 at
+  introductions and reading text. On Home, everything that is said
+  (project titles, captions, About) is Source Serif 4 at weight 400, with
+  only the statement at 600, and Geist is kept for navigation, metadata and links. Only the 404 page loads Archivo for its numerals.
+- The statement is the three verbs alone, in Source Serif 4 italic 600 at
   1.12 times the statement size, separated by serif commas. Leave
   room below the y and g for the drawings. One sentence in Source Serif 4
   follows it.
@@ -140,9 +140,11 @@ or data figure between them was tried and removed (see Decisions).
 
 ## Layout
 
-- Home opens with the statement and a featured project with a short film.
-  The text link and the film have separate controls. The other four pieces
-  sit in an even two-by-two grid above About.
+- Home opens with the statement and three featured projects that take turns
+  in one frame. Their titles stay in view as tabs below it. The first has a
+  short film with its own control. The other three pieces share a row above
+  About. A count and a rule open each row: "6 pieces", then "3 more
+  pieces".
 - A piece of work is set like a figure in a paper. A title and one line
   with the project and kind sit above the cover. Below it, a short
   summary explains what someone can do with the tool or what the study examined.
@@ -188,6 +190,11 @@ or data figure between them was tried and removed (see Decisions).
 - **Motion.** Use the shared timings in `shell.css` for the interface.
   Allow up to 0.8s for a drawing to show a change. Retain the original
   still covers on touchscreens and with reduced motion.
+- **Featured slides.** Two slides never blend. The old text leaves before
+  the new text arrives, and the new picture is drawn across the old one from
+  the side it was asked for. Fast clicks, arrow keys and reduced motion swap
+  at once.
+- **Drawings** play at reading pace and return a little faster.
 
 ## Do's and Don'ts
 
@@ -217,6 +224,17 @@ Don't:
 
 A record of what the owner has decided, newest first. Quotes are the
 owner's; anything marked "reading" is the designer's interpretation.
+
+- **21 December 2026, later.** The owner asked for more weight in *study,
+  design, build*. It went from 400 to 600, the one heavier serif on Home, and
+  its three drawn lines thickened with it.
+- **21 December 2026.** The owner asked for Tidal Forecast Mission on Home
+  as a featured piece, three featured pieces in all with one from MuFIN, and
+  suggested an automatic slider after anthropic.com/research. The designer
+  kept the sliding in both directions and the rotation, on white paper, and
+  put all three titles under the frame in place of a dark panel and an
+  "01 / 04" counter, so every piece can be seen without waiting. Choosing
+  MuFIN Generation is the designer's recommendation, on trial.
 
 - **20 December 2026, later.** The owner asked for a Home oriented to
   "curiosity, elegance, brevity", starting with the logo. After four
