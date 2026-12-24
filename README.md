@@ -86,7 +86,7 @@ Every page shares a header and footer in `shell.css` and `shell.js`. The 40px ho
 
 On scroll the white header gains a hairline and tightens on larger screens. The pieces use a 64px bar from the start (`article.css`) because the contents bar sits right under it. Each piece ends with a link to the next one.
 
-Home adds a seasonal ornament to the shared header. From December 1 through January 6 in the visitor’s local time, the button beside the name reveals a greeting and a Santa hat. Reduced motion skips the swing and snowfall. The dates and effect live in `initHoliday` in `js/home.js`.
+From December 1 through January 6 in the visitor’s local time, snow falls automatically behind the introduction on Home. It collects on the line beside the piece count and can be brushed off. The snowflake beside the name turns the snow off and back on. Turning it back on briefly reveals a greeting and a Santa hat. With reduced motion, the button only shows the greeting and hat. The dates and animation live in `initHoliday` and `startSnow` in `js/home.js`.
 
 The shared header and footer markup holds no list of pieces. `shell.js` has that list once, at the top of the file, and fills the Work menu, the footer's Work column and the next-piece link from it. The Contact menu is copied from the Contact column of the footer on the same page.
 

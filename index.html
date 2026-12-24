@@ -28,15 +28,15 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,60,400;1,60,600&display=swap">
   <link rel="stylesheet" href="/css/base.css">
   <link rel="stylesheet" href="/css/shell.css">
-  <link rel="stylesheet" href="/css/home.css?v=20261222-5">
+  <link rel="stylesheet" href="/css/home.css?v=20261224-2">
   <script>document.documentElement.classList.add("js");</script>
   <script src="/js/shell.js?v=20261221-2" defer></script>
-  <script src="/js/home.js?v=20261222-5" defer></script>
+  <script src="/js/home.js?v=20261224-2" defer></script>
 </head>
 <body class="home" id="top">
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- ===== Header (Home adds the seasonal ornament) =====
+  <!-- ===== Header (Home adds the seasonal snowflake) =====
        The hourglass and the name link home. js/shell.js handles the menus and the bar on scroll. -->
   <header class="hdr" data-hdr>
     <div class="hdr__bar wrap">
@@ -57,24 +57,15 @@
         <span class="brand__name" aria-hidden="true">Yinran Zhu</span>
       </a>
 
-      <!-- A little ornament for the turn of the year. -->
+      <!-- Separate from the home link so the snow can be paused. -->
       <div class="holiday" hidden>
-        <button class="holiday__bauble" type="button" aria-label="Let it snow">
-          <span class="holiday__cord" aria-hidden="true">
-            <svg width="32" height="38" viewBox="0 0 32 38">
-              <circle cx="16" cy="4" r="2.75" fill="none" stroke="#a36a19" stroke-width="1.4"/>
-              <rect x="11" y="6" width="10" height="6" rx="1.5" fill="#d79a2b"/>
-              <path d="M13 7v3m3-3v3m3-3v3" stroke="#ffe2a1" stroke-width="1.2"/>
-              <circle cx="16" cy="23" r="14" fill="#ce352d"/>
-              <path d="M6 32Q25 39 29 18A14 14 0 0 1 6 32" fill="#ab241f"/>
-              <path d="M6 19Q7 16 10 14" fill="none" stroke="#ffb39e" stroke-width="1.8" stroke-linecap="round"/>
-              <g fill="none" stroke="#fffaf0" stroke-width="1.3" stroke-linecap="round">
-                <path id="snow-arm" d="M16 15v16m-2-14 2 2 2-2m-4 12 2-2 2 2"/>
-                <use href="#snow-arm" transform="rotate(60 16 23)"/>
-                <use href="#snow-arm" transform="rotate(120 16 23)"/>
-              </g>
-            </svg>
-          </span>
+        <button class="holiday__toggle" type="button" aria-label="Snowfall" aria-pressed="true">
+          <svg width="24" height="24" viewBox="-13 -13 26 26" fill="none" stroke="currentColor"
+               stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path id="snow-arm" d="M0 -8V8 M-3 -11l3 3 3-3 M-3 11l3-3 3 3"/>
+            <use href="#snow-arm" transform="rotate(60)"/>
+            <use href="#snow-arm" transform="rotate(120)"/>
+          </svg>
         </button>
         <span class="holiday__wish" role="status"></span>
       </div>
@@ -131,6 +122,7 @@
            bar also names it and offers a way back to everything. -->
       <div class="work__bar">
         <p class="work__count" aria-live="polite"><span data-work-count>6</span> <span class="work__count-label" data-work-label>pieces</span><span class="work__showing" data-work-showing hidden><span class="visually-hidden">, showing </span><span class="sl" aria-hidden="true"></span><span data-work-skill></span></span></p>
+        <span class="work__rule" aria-hidden="true"></span>
         <div class="featured__controls" role="group" aria-label="Featured projects controls" hidden>
           <button type="button" data-go="-1" aria-label="Previous featured project"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M17 10H3m6-6-6 6 6 6"/></svg></button>
           <button type="button" data-rotate aria-label="Pause rotation"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="ico-pause" d="M7 4.5v11M13 4.5v11"/><path class="ico-go" d="M7 4.5v11l8.5-5.5Z"/></svg></button>

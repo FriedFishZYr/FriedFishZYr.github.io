@@ -16,50 +16,287 @@
     return Array.prototype.slice.call((root || document).querySelectorAll(selector));
   }
 
-  // Keep the ornament separate from the home link. Use the visitor's local
-  // date so it goes up each December and comes down after January 6.
+  // December 1 through January 6, in the visitor's local time.
   function initHoliday() {
-    var ornament = document.querySelector(".holiday");
+    var holiday = document.querySelector(".holiday");
     var today = new Date();
     var december = today.getMonth() === 11;
-    if (!ornament || !(december || (today.getMonth() === 0 && today.getDate() <= 6))) return;
+    if (!holiday || !(december || (today.getMonth() === 0 && today.getDate() <= 6))) return;
 
-    var header = ornament.closest(".hdr");
-    var wish = ornament.querySelector(".holiday__wish");
+    var header = holiday.closest(".hdr");
+    var button = holiday.querySelector("button");
+    var wish = holiday.querySelector(".holiday__wish");
     var year = today.getFullYear() + (december ? 1 : 0);
-    var snow = document.createElement("div");
-    snow.className = "holiday-snow";
-    snow.setAttribute("aria-hidden", "true");
-    ornament.hidden = false;
+    var reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    var ctx = window.Path2D && window.DOMMatrix && document.createElement("canvas").getContext("2d");
+    var enabled = true, stopSnow, timer;
 
-    function flurry() {
-      if (!snow.animate || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      header.prepend(snow);
-      var count = Math.min(65, Math.ceil(header.clientWidth / 24));
-      for (var i = 0; i < count; i++) {
-        var flake = document.createElement("span");
-        flake.style.left = (i + Math.random()) * 100 / count + "%";
-        snow.appendChild(flake);
-        var drift = Math.random() * 60 - 30;
-        flake.animate([
-          { transform: "translate(0, 0)", opacity: 0 },
-          { transform: "translate(" + drift + "px, 62px) rotate(60deg)", opacity: .85, offset: .36 },
-          { transform: "translate(" + drift * .4 + "px, 185px) rotate(160deg)", opacity: 0 }
-        ], { duration: 1800 + Math.random() * 1100, delay: Math.random() * 1200 });
+    function sync() {
+      var canSnow = ctx && !reduced.matches;
+      if (canSnow && enabled) {
+        if (!stopSnow) stopSnow = startSnow(ctx);
+      } else if (stopSnow) {
+        stopSnow();
+        stopSnow = null;
+      }
+
+      // With reduced motion the same button still opens the greeting.
+      button.setAttribute("aria-label", canSnow ? "Snowfall" : "Show holiday greeting");
+      if (canSnow) button.setAttribute("aria-pressed", String(enabled));
+      else button.removeAttribute("aria-pressed");
+      button.title = !canSnow ? "Show holiday greeting" : enabled ? "Turn off snow" : "Turn on snow";
+    }
+
+    button.addEventListener("click", function () {
+      clearTimeout(timer);
+      if (ctx && !reduced.matches) {
+        enabled = !enabled;
+        sync();
+        if (!enabled) {
+          header.classList.remove("is-wishing");
+          return;
+        }
+      }
+      header.classList.add("is-wishing");
+      wish.textContent = december && today.getDate() <= 25 ? "Happy holidays!" : "Happy " + year + "!";
+      timer = setTimeout(function () { header.classList.remove("is-wishing"); }, 4200);
+    });
+    holiday.hidden = false;
+    reduced.addEventListener("change", sync);
+    sync();
+  }
+
+  // A shallow drift sits on the rule above the projects. Each entry in
+  // drift is the height of the snow over STEP pixels of the rule.
+  function startSnow(ctx) {
+    var STEP = 2, DEPTH = 13, BRUSH = 16;
+    var main = document.querySelector("main");
+    var rule = main.querySelector(".work__rule");
+    var canvas = ctx.canvas;
+    var width, height, left = 0, ledge;
+    var drift = [], limits, flakes = [], loose = [];
+    var pointer, frame, last, sizes, visibility;
+    var visible = true;
+
+    // The nearest flakes share the button's six branches.
+    var arm = new Path2D(document.getElementById("snow-arm").getAttribute("d"));
+    var crystal = new Path2D();
+    [0, 60, 120].forEach(function (angle) {
+      crystal.addPath(arm, new DOMMatrix().rotate(angle));
+    });
+    canvas.className = "snow";
+    canvas.setAttribute("aria-hidden", "true");
+    main.prepend(canvas);
+
+    function drop(flake, x, y) {
+      var near = Math.random();
+      flake.x = x;
+      flake.y = y;
+      flake.r = 1 + 1.7 * near;
+      flake.speed = 26 + 34 * near;
+      flake.phase = Math.random() * Math.PI * 2;
+      flake.arms = near > 0.75;
+      return flake;
+    }
+
+    // The rule shortens when a filter is selected. Measure it directly
+    // so the snow always clears the count, Show all and the slide controls.
+    function measure() {
+      var box = rule.getBoundingClientRect();
+      var bounds = main.getBoundingClientRect();
+      var top = Math.round(box.top - bounds.top);
+      var columns = Math.floor(box.width / STEP) + 1;
+      var ratio = Math.min(2, window.devicePixelRatio || 1);
+      if (width === bounds.width && left === box.left && top === ledge &&
+          columns === drift.length && canvas.width === Math.round(width * ratio)) return;
+
+      flakes.forEach(function (f) {
+        f.x *= bounds.width / width;
+        f.y *= top / ledge;
+      });
+      var shift = Math.round((box.left - left) / STEP);
+      // A gently uneven crest that tapers to nothing at either end.
+      limits = Array.from({ length: columns }, function (_, i) {
+        var edge = Math.min(1, Math.min(i, columns - 1 - i) * STEP / 46);
+        return DEPTH * edge * (2 - edge) * (.8 + .2 * Math.sin(i * .031) * Math.sin(i * .0127 + 2));
+      });
+      drift = limits.map(function (limit, i) {
+        return Math.min(limit, drift[i + shift] || 0);
+      });
+      width = bounds.width;
+      left = box.left;
+      ledge = top;
+      height = ledge + 76;
+      canvas.style.height = height + "px";
+      canvas.width = Math.round(width * ratio);
+      canvas.height = Math.round(height * ratio);
+      ctx.scale(ratio, ratio);
+      ctx.lineCap = ctx.lineJoin = "round";
+
+      // Start with snow in the air, including on the very first frame.
+      var wanted = Math.min(65, Math.ceil(width / 21));
+      flakes.length = Math.min(flakes.length, wanted);
+      while (flakes.length < wanted) {
+        flakes.push(drop({}, Math.random() * width, Math.random() * ledge));
       }
     }
 
-    ornament.querySelector("button").addEventListener("click", function () {
-      if (header.classList.contains("is-snowing")) return;
-      header.classList.add("is-snowing");
-      wish.textContent = december && today.getDate() <= 25 ? "Happy holidays!" : "Happy " + year + "!";
-      flurry();
-      setTimeout(function () {
-        header.classList.remove("is-snowing");
-        snow.remove();
-        snow.replaceChildren();
-      }, 4200);
-    });
+    function columnAt(x) { return Math.round((x - left) / STEP); }
+
+    // Spread each landing into a small, rounded mound.
+    function land(flake, before, area) {
+      var c = columnAt(flake.x);
+      if (c <= 0 || c >= drift.length - 1) return false;
+      var surface = ledge - drift[c];
+      if (before > surface + 2 || flake.y < surface) return false;
+      for (var k = -7; k <= 7; k++) {
+        var i = c + k;
+        if (!limits[i]) continue;
+        var share = (1 + Math.cos(k * Math.PI / 8)) / 16;
+        var rise = area * share / STEP * (1 - drift[i] / limits[i]);
+        drift[i] = Math.min(limits[i], drift[i] + rise);
+      }
+      return true;
+    }
+
+    function sweep(x, velocity) {
+      var c = columnAt(x), reach = BRUSH / STEP, area = 0;
+      for (var i = Math.max(0, c - reach); i <= Math.min(drift.length - 1, c + reach); i++) {
+        var d = (i - c) / reach;
+        var taken = drift[i] * .7 * (1 - d * d);
+        drift[i] -= taken;
+        area += taken * STEP;
+      }
+      if (area < 3 || loose.length > 300) return;
+      var pieces = Math.min(14, Math.ceil(area / 11));
+      for (var n = 0; n < pieces; n++) {
+        loose.push({
+          x: x + (Math.random() - .5) * BRUSH * 1.6,
+          y: ledge - 4 - Math.random() * 8,
+          vx: velocity * (.2 + .4 * Math.random()) + (Math.random() - .5) * 70,
+          vy: -40 - Math.random() * 130,
+          r: 1 + Math.random() * 1.7,
+          area: area / pieces
+        });
+      }
+    }
+
+    function brush(event) {
+      var x = event.clientX;
+      var dt = pointer ? event.timeStamp - pointer.time : Infinity;
+      var dx = dt < 120 ? x - pointer.x : 0;
+      var vx = Math.max(-900, Math.min(900, dx * 1000 / Math.max(8, dt)));
+      // Fill the gaps between pointer events during fast strokes.
+      var steps = Math.max(1, Math.ceil(Math.abs(dx) / 7));
+      for (var i = 0; i < steps; i++) sweep(x - dx * i / steps, vx);
+      pointer = { x: x, time: event.timeStamp };
+    }
+
+    function move(dt, time) {
+      flakes.forEach(function (f) {
+        var before = f.y;
+        f.y += f.speed * dt;
+        f.x += Math.sin(time / 1100 + f.phase) * 11 * dt;
+        if (land(f, before, f.r * 19) || f.y >= height) {
+          drop(f, Math.random() * width, -6 - Math.random() * 24);
+        }
+      });
+      loose = loose.filter(function (p) {
+        var before = p.y;
+        p.vy += 520 * dt;
+        p.vx *= Math.exp(-1.6 * dt);
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        return p.y < height && !(p.vy > 0 && land(p, before, p.area));
+      });
+    }
+
+    function drawFlake(p, alpha) {
+      // Fade at both edges so the header never cuts a flake in half.
+      ctx.globalAlpha = alpha * Math.max(0, Math.min(1, p.y / 20, (height - p.y) / 64));
+      if (p.arms) {
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.phase + p.y / 250);
+        ctx.scale(p.r / 5, p.r / 5);
+        ctx.lineWidth = 2;
+        ctx.stroke(crystal);
+        ctx.restore();
+      } else {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, width, height);
+      ctx.fillStyle = ctx.strokeStyle = "#8fb0c5";
+      flakes.forEach(function (f) { drawFlake(f, .3 + .18 * f.r); });
+      loose.forEach(function (p) { drawFlake(p, .9); });
+
+      // The subtle blue edge keeps the snow visible on white paper.
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = "#e6eff5";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(left, ledge);
+      for (var i = 1; i < drift.length; i++) {
+        var x = left + i * STEP;
+        if (drift[i] < .3 && drift[i - 1] < .3) ctx.moveTo(x, ledge);
+        else ctx.lineTo(x, ledge - drift[i]);
+      }
+      ctx.fill();
+      ctx.stroke();
+    }
+
+    function tick(time) {
+      move(Math.min(.04, (time - last) / 1000), time);
+      last = time;
+      draw();
+      frame = requestAnimationFrame(tick);
+    }
+
+    function sync() {
+      cancelAnimationFrame(frame);
+      if (!visible || document.hidden) return;
+      last = performance.now();
+      frame = requestAnimationFrame(tick);
+    }
+
+    measure();
+    draw();
+    sync();
+    document.addEventListener("visibilitychange", sync);
+    rule.addEventListener("pointermove", brush);
+    rule.addEventListener("pointerdown", brush);
+    if (window.IntersectionObserver) {
+      visibility = new IntersectionObserver(function (entries) {
+        visible = entries[entries.length - 1].isIntersecting;
+        sync();
+      });
+      visibility.observe(canvas);
+    }
+    if (window.ResizeObserver) {
+      sizes = new ResizeObserver(measure);
+      [main, main.querySelector(".hero"), rule].forEach(function (el) { sizes.observe(el); });
+    } else {
+      window.addEventListener("resize", measure);
+    }
+
+    return function stop() {
+      cancelAnimationFrame(frame);
+      if (visibility) {
+        visibility.disconnect();
+        visibility.takeRecords();
+      }
+      if (sizes) sizes.disconnect();
+      else window.removeEventListener("resize", measure);
+      document.removeEventListener("visibilitychange", sync);
+      rule.removeEventListener("pointermove", brush);
+      rule.removeEventListener("pointerdown", brush);
+      canvas.remove();
+    };
   }
 
   /* ---------- 1. The statement is the filter ----------
@@ -648,10 +885,10 @@
   }
 
   function init() {
-    initHoliday();
     var featured = initFeatured();
     initFilm();
     initSkills(featured);
+    initHoliday();
     initCovers();
   }
 
