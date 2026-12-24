@@ -556,45 +556,41 @@ h2.work__count { font-weight: 400; }
 .js .featured__stage > .feature {
   grid-area: 1 / 1;
   visibility: hidden;
-  transition: visibility 0s var(--slide-duration);
 }
-
-.js .featured__stage > .is-last { z-index: 1; }
 
 .js .featured__stage > .is-current {
   z-index: 2;
   visibility: visible;
-  transition-delay: 0s;
 }
 
-.js .featured__stage .feature__copy {
+/* Keep the old cover in place until the wipe finishes. The outgoing
+   panel is inert, so only the selected project can receive focus. */
+.js .featured__stage > .is-last {
+  z-index: 1;
+  visibility: visible;
+}
+
+.js .featured__stage .is-last .feature__copy {
   opacity: 0;
-  transition: opacity .12s ease;
+  transition: opacity var(--t-fast) linear;
 }
 
-.js .featured__stage .is-current .feature__copy {
-  opacity: 1;
-  transition: opacity .38s ease-out .12s, transform .43s var(--ease-out) .12s;
-}
-
-.js .featured__stage :is(.feature__film, .feature__art) {
-  clip-path: inset(0);
-  transition: clip-path var(--slide-duration) var(--ease-move);
-}
-
+/* The same interval ends the fade out and starts the fade in. */
 .js .featured__stage .is-entering .feature__copy {
-  transform: translateX(calc(var(--side) * 12px));
-  transition: none;
+  animation: featured-copy calc(var(--slide-duration) - var(--t-fast)) var(--ease-out) var(--t-fast) backwards;
+}
+
+@keyframes featured-copy {
+  from { opacity: 0; transform: translateX(calc(var(--side) * 10px)); }
 }
 
 .js .featured__stage .is-entering :is(.feature__film, .feature__art) {
-  clip-path: inset(0 calc(50% - 50% * var(--side)) 0 calc(50% + 50% * var(--side)));
-  transition: none;
+  animation: featured-wipe var(--slide-duration) var(--ease-move);
 }
 
-/* Fast clicks, arrow keys and reduced motion swap at once. */
-.js .featured__stage.is-cut :is(.feature, .feature__copy, .feature__film, .feature__art) {
-  transition: none;
+@keyframes featured-wipe {
+  from { clip-path: inset(0 calc(50% - 50% * var(--side)) 0 calc(50% + 50% * var(--side))); }
+  to { clip-path: inset(0); }
 }
 
 /* The controls end the rule beside the count, clear of the artwork and the

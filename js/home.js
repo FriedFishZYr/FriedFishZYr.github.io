@@ -629,9 +629,10 @@
     var allowed = slides.slice();
     var current = 0;
     var auto = !reduced.matches;
-    var holds = {};
+    var holds = { tab: document.hidden };
     var slideDuration = 550;
     var changed = -Infinity;
+    var outgoing = null;
 
     stage.style.setProperty("--slide-duration", slideDuration + "ms");
     slides.forEach(function (slide, i) {
@@ -651,29 +652,44 @@
       controls.hidden = tablist.hidden = allowed.length < 2;
     }
 
+    // Keep the previous cover behind the new one until the wipe ends
+    // or the visitor makes another selection.
+    function settle() {
+      if (!outgoing) return;
+      outgoing.classList.remove("is-last");
+      slides[current].classList.remove("is-entering");
+      outgoing = null;
+    }
+
+    function wipeEnded(event) {
+      if (event.animationName === "featured-wipe" && slides[current].contains(event.target)) settle();
+    }
+    stage.addEventListener("animationend", wipeEnded);
+    stage.addEventListener("animationcancel", wipeEnded);
+
     function show(i, side, atOnce) {
+      var interrupted = !!outgoing;
+      settle();
       if (i !== current) {
         var next = slides[i];
         var film = slides[current].querySelector("video");
         if (film) film.pause();
-        var last = slides[current];
-        // A click before the last change has finished swaps at once, so
-        // quick browsing never waits for the drawing.
+        // Fast clicks, keyboard navigation and reduced motion swap at once.
         var now = performance.now();
-        var cut = atOnce || reduced.matches || now - changed < slideDuration;
+        var rapid = interrupted || now - changed < slideDuration;
         changed = now;
-        stage.classList.toggle("is-cut", cut);
-        slides.forEach(function (slide) { slide.classList.toggle("is-last", slide === last); });
-        next.style.setProperty("--side", side);
-        // Put the next slide at its start, then let it move.
-        if (!cut) {
+        if (!atOnce && !reduced.matches && !rapid) {
+          outgoing = slides[current];
+          outgoing.classList.add("is-last");
+          next.style.setProperty("--side", side);
           next.classList.add("is-entering");
-          next.getBoundingClientRect();
-          next.classList.remove("is-entering");
         }
         current = i;
       }
-      slides.forEach(function (slide, n) { slide.classList.toggle("is-current", n === i); });
+      slides.forEach(function (slide, n) {
+        slide.classList.toggle("is-current", n === i);
+        slide.inert = n !== i;
+      });
       tabs.forEach(function (tab, n) {
         tab.setAttribute("aria-selected", String(n === i));
         tab.tabIndex = n === i ? 0 : -1;
@@ -691,7 +707,10 @@
     function hold(why, on) { holds[why] = on; sync(); }
 
     tabs.forEach(function (tab, i) {
-      tab.addEventListener("click", function () { stop(); show(i, i < current ? -1 : 1); });
+      tab.addEventListener("click", function (event) {
+        stop();
+        show(i, i < current ? -1 : 1, event.detail === 0);
+      });
     });
     tablist.addEventListener("keydown", function (event) {
       var step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
@@ -703,37 +722,58 @@
       tabs[current].focus();
     });
     all("[data-go]", controls).forEach(function (button) {
-      button.addEventListener("click", function () { stop(); go(Number(button.dataset.go)); });
+      button.addEventListener("click", function (event) {
+        stop();
+        go(Number(button.dataset.go), event.detail === 0);
+      });
     });
     rotate.addEventListener("click", function () {
       if (auto) return stop();
       auto = true;
       // Pressed on purpose, so start now even though the pointer is still here.
-      holds = {};
+      holds.pointer = holds.focus = false;
       sync();
     });
     tablist.addEventListener("animationend", function (event) {
-      if (event.animationName === "featured-turn" && auto) go(1);
+      if (event.animationName !== "featured-turn" || event.target !== tabs[current]) return;
+      if (auto && !reduced.matches) go(1);
     });
 
-    root.addEventListener("pointerenter", function (e) { if (e.pointerType !== "touch") hold("pointer", true); });
-    root.addEventListener("pointerleave", function () { hold("pointer", false); });
-    root.addEventListener("focusin", function (e) { if (e.target.matches(":focus-visible")) hold("focus", true); });
-    root.addEventListener("focusout", function (e) { if (!root.contains(e.relatedTarget)) hold("focus", false); });
+    // The arrows and rotation button sit outside the featured section.
+    [root, controls].forEach(function (region) {
+      region.addEventListener("pointerenter", function (e) { if (e.pointerType !== "touch") hold("pointer", true); });
+      region.addEventListener("pointerleave", function () { hold("pointer", false); });
+      region.addEventListener("focusin", function (e) {
+        if (!e.target.matches(":focus-visible")) return;
+        settle();
+        hold("focus", true);
+      });
+      region.addEventListener("focusout", function (e) { if (!region.contains(e.relatedTarget)) hold("focus", false); });
+    });
     document.addEventListener("visibilitychange", function () { hold("tab", document.hidden); });
     if ("IntersectionObserver" in window) {
+      var threshold = 0.4;
       new IntersectionObserver(function (entries) {
-        hold("away", !entries[entries.length - 1].isIntersecting);
-      }, { threshold: 0.4 }).observe(stage);
+        hold("away", entries[entries.length - 1].intersectionRatio < threshold);
+      }, { threshold: threshold }).observe(stage);
     }
-    reduced.addEventListener("change", function () { if (reduced.matches) stop(); else sync(); });
+    reduced.addEventListener("change", function () {
+      if (reduced.matches) { settle(); stop(); }
+      else sync();
+    });
 
-    // A sideways swipe. Vertical scrolling stays with the page.
+    // Leave native video controls and vertical scrolling to the browser.
     var from = null;
     stage.addEventListener("touchstart", function (e) {
-      from = e.touches.length === 1 && !root.classList.contains("is-watching") ? e.touches[0] : null;
+      hold("touch", true);
+      from = e.touches.length === 1 && !e.target.closest("video[controls]") ? e.touches[0] : null;
+    }, { passive: true });
+    stage.addEventListener("touchcancel", function () {
+      from = null;
+      hold("touch", false);
     }, { passive: true });
     stage.addEventListener("touchend", function (e) {
+      if (!e.touches.length) hold("touch", false);
       if (!from || allowed.length < 2) return;
       var dx = e.changedTouches[0].clientX - from.clientX, dy = e.changedTouches[0].clientY - from.clientY;
       from = null;
@@ -742,17 +782,17 @@
       go(dx < 0 ? 1 : -1);
     }, { passive: true });
 
-    root.addEventListener("film", function (e) {
-      root.classList.toggle("is-watching", e.detail);
-      if (e.detail && auto) stop();
-    });
+    // Native play events don't bubble. Capture both initial play and resume.
+    stage.addEventListener("play", stop, true);
     show(0, 1);
 
     return function (test) {
       allowed = slides.filter(test);
       tabs.forEach(function (tab, i) { tab.hidden = allowed.indexOf(slides[i]) === -1; });
-      if (allowed.length && allowed.indexOf(slides[current]) === -1) show(slides.indexOf(allowed[0]), 1);
-      else sync();
+      if (allowed.length && allowed.indexOf(slides[current]) === -1) {
+        var first = slides.indexOf(allowed[0]);
+        show(first, first < current ? -1 : 1);
+      } else sync();
     };
   }
 
@@ -849,19 +889,13 @@
     var play = feature.querySelector("button");
     if (!video.canPlayType("video/mp4")) return;
 
-    // Tells the featured section to stop taking turns while the film is on.
-    function tell(on) {
-      feature.dispatchEvent(new CustomEvent("film", { bubbles: true, detail: on }));
-    }
     function poster() {
       video.controls = false;
       play.hidden = false;
-      tell(false);
     }
     play.addEventListener("click", function (event) {
       video.controls = true;
       play.hidden = true;
-      tell(true);
       if (event.detail === 0) video.focus({ preventScroll: true });
       video.play().catch(function () {
         // Leave the native controls available if playback is blocked.
