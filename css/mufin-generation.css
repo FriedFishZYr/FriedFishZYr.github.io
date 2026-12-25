@@ -2,13 +2,58 @@
    mufin-generation.css — MuFIN Generation article only: its figures (the
    f(x) = x² graph, diagrams, the spec, chart panels) and the walkthrough
    demo. The page shell (lead row, reading column, figure cards, captions,
-   contents bar) and the color tokens live in article.css, which is
-   linked first; the header and footer are in shell.css.
+   contents bar) lives in article.css. The figures use futures.css.
+   The header and footer are in shell.css.
    Figma: YinranZhu_Portfolios › Portfolio › frame 144:652.
    ========================================================================== */
 
+/* Average sRGB fills from the four reference swatches. Use the darker
+   Futures shades for fine strokes and labels on the light fills. */
+:root {
+  --mg-lavender: #BEB8FB;
+  --mg-sky: #98C5F4;
+  --mg-gold: #FFD684;
+  --mg-stone: #D6D3CA;
+
+  --bg: var(--futures-paper);
+  --ink: var(--futures-ink);
+  --body: var(--futures-body);
+  --muted: var(--futures-stone-label);
+  --secondary: var(--futures-stone-label);
+  --quiet: var(--futures-stone-stroke);
+  --rule: var(--mg-stone);
+  --control-border: var(--rule);
+  --hover: var(--futures-stone-fill);
+  --focus-ring: var(--futures-violet-label);
+  --card: var(--bg);
+  --box: var(--futures-stone-fill);
+  --box-stroke: var(--futures-stone-stroke);
+  --group-stroke: var(--rule);
+  --dg-text: var(--ink);
+  --dg-subtext: var(--secondary);
+  --held: var(--box-stroke);
+  --dark: var(--ink);
+  --dark-rule: var(--futures-stone-label);
+  --dark-muted: var(--mg-stone);
+}
+
+body,
+.secbar,
+.secbar__menu,
+.dd__panel {
+  background-color: var(--bg);
+}
+
+.ftr {
+  color: var(--futures-paper);
+  --focus-ring: var(--futures-paper);
+}
+
+:where(.mat, .demo) {
+  color: var(--ink);
+}
+
 /* Positioned so visually hidden text inside stays clipped by the box. */
-.code,
 .panel {
   position: relative;
 }
@@ -43,12 +88,15 @@
 .mg-fn {
   font-weight: 500;
   font-size: 14px;
-  fill: var(--ink);
+  fill: var(--futures-violet-label);
 }
 
 .mg-pt {
   font-size: 13px;
   fill: var(--ink);
+  paint-order: stroke;
+  stroke: var(--futures-paper);
+  stroke-width: 4px;
 }
 
 .mg-tick {
@@ -56,49 +104,48 @@
   fill: var(--muted);
 }
 
-/* The white edge keeps the axis from running through the words. */
+/* The paper-colored edge keeps the axis from running through the words. */
 .mg-bar {
   font-weight: 500;
   font-size: 13px;
   paint-order: stroke;
-  stroke: #fff;
+  stroke: var(--futures-paper);
   stroke-width: 6px;
   stroke-linejoin: round;
 }
 
 .mg-bar--solid {
-  fill: var(--teal);
+  fill: var(--futures-blue-label);
 }
 
 .mg-bar--dashed {
-  fill: var(--red);
+  fill: var(--futures-apricot-label);
 }
 
-.mg-strip {
-  font-size: 12px;
-  fill: var(--muted);
-}
-
-.mg-read {
-  font-weight: 500;
-  font-size: 13px;
-  fill: var(--ink);
-}
-
-/* Figure 1 */
+/* Two adjoining parts of the problem share one frame on desktop. The
+   explanation follows the graph in reading order, including on phones. */
 .fig1 {
-  display: flex;
-  gap: 16px;
-  align-items: stretch;
+  display: grid;
+  grid-template-columns: 316px minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  column-gap: 16px;
 }
 
 .fig1__problem {
-  flex: 0 0 316px;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  padding: 20px 24px;
+  display: grid;
+  row-gap: 16px;
+  padding: 20px 24px 0;
+  border-bottom: 0;
+  border-radius: 12px 12px 0 0;
+}
+
+.fig1__graph {
+  grid-column: 2;
+  grid-row: 1 / 3;
+}
+
+.fig1__graph .graph {
+  max-width: none;
 }
 
 .fig1__block {
@@ -135,43 +182,34 @@
 
 .frac__bottom {
   font-weight: 500;
-  color: var(--red);
+  color: var(--futures-apricot-deep);
+  background: var(--mg-gold);
+  box-shadow: 0 0 0 .1em var(--mg-gold);
 }
 
-/* The note changes as x moves. It keeps room for its longest wording, so
-   nothing shifts under the pointer during a drag. */
+/* The changing text sits below the control on small screens. */
 .fig1__say {
-  min-height: 7.5em;
-  margin-top: auto;
+  display: flex;
+  align-items: center;
+  padding: 16px 24px;
+  border: 1px solid var(--rule);
+  border-top: 0;
+  border-radius: 0 0 12px 12px;
   font-size: 16px;
   line-height: 1.5;
-  color: var(--body);
 }
 
-.fig1 .mg-strip__label {
-  font-family: var(--sans);
-  font-weight: 500;
-  font-size: 14px;
-  color: var(--ink);
-}
-
-html:not(.js) .fig1 .mg-strip {
+html:not(.js) .fig1 .mg-strip,
+html:not(.js) .demo-instructions {
   display: none;
 }
 
-/* The two links share the caption's line where there is room. */
 .fig1__links {
   margin: -12px 0 -12px auto;
 }
 
-@media (max-width: 900px) {
-  .fig1__links {
-    margin: 0;
-  }
-}
-
 .lead--research {
-  gap: 28px;
+  gap: 24px;
 }
 
 .lead--research .lead__deck {
@@ -179,16 +217,114 @@ html:not(.js) .fig1 .mg-strip {
   text-wrap: pretty;
 }
 
+.lead__fig {
+  padding-bottom: 0;
+}
+
 .nb {
   white-space: nowrap;
 }
 
-.fig1__graph {
-  flex: 1 1 516px;
-  min-width: 0;
+/* Method notes share the article's disclosure typography and chevron. */
+.mg-detail {
+  border-block: 1px solid var(--rule);
 }
 
-/* ---------- Diagrams (Figures 2, 4, 5 and the top of 7) ----------
+.mg-detail summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding-block: 10px;
+  font: 500 15px/1.45 var(--sans);
+  color: var(--ink);
+  cursor: pointer;
+  list-style: none;
+}
+
+.mg-detail summary::-webkit-details-marker {
+  display: none;
+}
+
+.mg-detail summary::after {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  margin-right: 4px;
+  border: solid var(--muted);
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform var(--t-ui) var(--ease-out);
+}
+
+.mg-detail[open] summary::after {
+  transform: translateY(2px) rotate(-135deg);
+}
+
+@media (hover: hover) {
+  .mg-detail summary:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+.mg-detail > p {
+  padding-bottom: 18px;
+}
+
+.mg-detail > .text-link,
+.link-line a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--sans);
+}
+
+.link-line {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 24px;
+}
+
+.how {
+  border-bottom: none;
+}
+
+.how .text-link {
+  margin-bottom: 8px;
+}
+
+.bar-key {
+  white-space: nowrap;
+  color: var(--futures-blue-label);
+}
+
+.bar-key::before {
+  content: "";
+  display: inline-block;
+  width: 1.45em;
+  margin-right: .35em;
+  border-top: 3px solid var(--futures-blue-stroke);
+  vertical-align: middle;
+}
+
+.bar-key--dashed {
+  color: var(--futures-apricot-label);
+}
+
+.bar-key--dashed::before {
+  border-top: 3px dashed var(--futures-apricot-stroke);
+}
+
+.procedure .fig {
+  font: 16px/1.4 var(--sans);
+  width: min(880px, 100vw - 2 * var(--gutter));
+  margin-inline: calc((100% - min(880px, 100vw - 2 * var(--gutter))) / 2);
+}
+
+/* ---------- Diagrams (Figures 2, 4, 6 and the top of 7) ----------
    Drawn at the Figma canvas size (848px wide). In a narrower space the
    steps stack in reading order (.stacks, below). */
 
@@ -271,17 +407,12 @@ html:not(.js) .fig1 .mg-strip {
   color: var(--dg-subtext);
 }
 
-.dg__box--teal {
-  border-color: var(--teal);
-  background: var(--teal-tint);
-}
-
-.dg__box--teal .dg__title {
-  color: var(--teal-text);
-}
-
-.dg__box--teal .dg__sub {
-  color: var(--teal);
+.dg__box--focus {
+  --dg-text: var(--futures-violet-deep);
+  --dg-subtext: var(--futures-violet-deep);
+  --secondary: var(--futures-violet-deep);
+  border-color: var(--futures-violet-label);
+  background: var(--mg-lavender);
 }
 
 .dg__box--held {
@@ -388,10 +519,10 @@ html:not(.js) .fig1 .mg-strip {
 /* ---------- Figure 3: the spec ---------- */
 
 .code {
-  overflow-x: auto;
-  padding: 24px 28px 28px;
+  padding: 20px 24px;
+  border: 1px solid var(--rule);
   border-radius: 10px;
-  background: var(--card);
+  background: var(--futures-stone-fill);
 }
 
 .code__file {
@@ -404,11 +535,48 @@ html:not(.js) .fig1 .mg-strip {
 
 .code pre {
   margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
   font-family: var(--mono);
-  font-size: 12.5px;
-  line-height: 1.7;
+  font-size: 14px;
+  line-height: 1.65;
   color: var(--dg-text);
   tab-size: 2;
+}
+
+.code pre code {
+  font: inherit;
+}
+
+#s02 .numbered code {
+  font: 500 0.82em var(--mono);
+}
+
+/* The JSON and its field notes use the same token colors. The code stays
+   selectable and highlighted even with JavaScript disabled. */
+.json-key {
+  font-weight: 500;
+  color: var(--futures-violet-label);
+}
+
+.json-string {
+  color: var(--futures-blue-label);
+}
+
+.json-number {
+  font-weight: 500;
+  color: var(--futures-apricot-label);
+}
+
+.json-boolean {
+  font-weight: 500;
+  color: var(--futures-stone-deep);
+  background: var(--mg-stone);
+}
+
+/* Keep the annotation numbers out of the JSON when readers copy it. */
+.mk::before {
+  content: attr(data-note);
 }
 
 .mk {
@@ -419,17 +587,17 @@ html:not(.js) .fig1 .mg-strip {
   height: 16px;
   margin-left: 12px;
   border-radius: 50%;
-  background: var(--ink);
+  background: var(--mg-gold);
   font-family: var(--sans);
   font-weight: 600;
   font-size: 10px;
   line-height: 12px;
-  color: #fff;
+  color: var(--futures-apricot-deep);
   vertical-align: -2px;
   user-select: none;
 }
 
-/* ---------- Chart panels (Figures 6 and 7) ---------- */
+/* ---------- Results and follow-up (Figures 5 and 7) ---------- */
 
 .panels {
   display: flex;
@@ -477,106 +645,207 @@ html:not(.js) .fig1 .mg-strip {
 .legend__key {
   width: 12px;
   height: 12px;
-  border-radius: 2px;
 }
 
-.legend__key--teal {
-  background: var(--teal);
+/* Bind both the mark and the legend to the study condition, regardless
+   of the order in which the conditions are shown. */
+.series-layered {
+  --series: var(--mg-lavender);
+  --edge: var(--futures-violet-label);
+  --marker-radius: 50%;
 }
 
-.legend__key--warm {
-  background: var(--box-stroke);
+.series-nonlayered {
+  --series: var(--mg-sky);
+  --edge: var(--futures-blue-label);
+  --marker-radius: 0;
 }
 
-.chart {
-  width: 100%;
-  max-width: 376px;
-  height: auto;
-  overflow: visible;
+.legend__key,
+.pairs i::after {
+  background: var(--series, transparent);
+  border-radius: var(--marker-radius, 2px);
 }
 
-.chart text {
-  font-family: var(--sans);
+.series-layered,
+.series-nonlayered,
+.pairs i::after {
+  box-shadow: inset 0 0 0 1px var(--edge);
 }
 
-.ch-head {
-  font-family: var(--mono) !important;
+/* Values have their own column. Only the plotted distances scale down. */
+.panel__plot {
+  font-size: 13px;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+}
+
+.measure,
+.estimate {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 10px;
+  flex-wrap: wrap;
   font-weight: 500;
-  font-size: 12px;
-  fill: var(--muted);
-}
-
-.ch-row {
-  font-size: 13px;
-  fill: var(--ink);
-}
-
-.ch-val {
-  font-weight: 600;
-  font-size: 13px;
-  fill: var(--ink);
-}
-
-.ch-note {
-  font-size: 12px;
-  fill: var(--muted);
-}
-
-.ch-small {
-  font-size: 11px;
-  fill: var(--muted);
-}
-
-.ch-ci,
-.ch-legend {
-  font-size: 12px;
-  fill: var(--secondary);
-}
-
-/* A white edge, so the zero line and gridlines stop short of the numbers. */
-.ch-ci,
-.chart--forest .ch-seg {
-  paint-order: stroke;
-  stroke: #fff;
-  stroke-width: 6px;
-  stroke-linejoin: round;
-}
-
-.ch-tick,
-.ch-n {
-  font-family: var(--mono) !important;
-  font-size: 11px;
-  fill: var(--muted);
-}
-
-.ch-n {
-  font-size: 12px;
-}
-
-.ch-seg {
-  font-weight: 600;
-  font-size: 12px;
-  fill: var(--ink);
-}
-
-.ch-seg--light {
-  fill: #fff;
-}
-
-.ch-diff {
-  font-weight: 600;
   font-size: 14px;
-  fill: var(--teal);
+  margin-block: 14px 6px;
 }
 
-.ch-diff-ci {
-  font-family: var(--mono) !important;
-  font-size: 11px;
-  fill: var(--teal);
+.measure span,
+.bounds,
+.ticks {
+  font-size: 13px;
+  color: var(--secondary);
+  font-weight: 400;
+}
+
+.pairs {
+  display: grid;
+  grid-template-columns: auto 1fr 4ch;
+  gap: 6px 10px;
+  align-items: center;
+}
+
+.pairs strong {
+  font-size: 14px;
+  text-align: right;
+}
+
+.pairs i {
+  position: relative;
+  width: var(--share);
+  height: 5px;
+  background: var(--series);
+}
+
+.pairs i::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 0;
+  width: 14px;
+  height: 14px;
+  transform: translate(50%, -50%);
+}
+
+.outcomes {
+  display: grid;
+  column-gap: 2px;
+  text-align: center;
+  font-weight: 600;
+  line-height: 28px;
+}
+
+.panel__plot .correct {
+  background: var(--mg-sky);
+  box-shadow: inset 0 0 0 1px var(--futures-blue-label);
+  color: var(--futures-blue-deep);
+}
+
+.panel__plot .wrong {
+  border: 1px solid var(--futures-apricot-label);
+  background: var(--mg-gold);
+  color: var(--futures-apricot-deep);
+}
+
+.panel__plot .missing {
+  border: 1px dashed var(--futures-stone-label);
+  background: var(--mg-stone);
+  color: var(--futures-stone-deep);
+}
+
+/* Both plots have four equally spaced ticks. The test axis runs from
+   −0.5 to 1.0 points, the retry axis from 40% to 100%. */
+.tests {
+  --start: -0.5;
+  --span: 1.5;
+}
+
+.retries {
+  --start: 40;
+  --span: 60;
+}
+
+.interval {
+  position: relative;
+  height: 20px;
+  margin: 2px 6px;
+  background: linear-gradient(var(--rule), var(--rule)) center / 100% 1px no-repeat;
+}
+
+.tests .interval::before {
+  content: "";
+  position: absolute;
+  inset: -3px auto -3px calc(100% / 3);
+  border-left: 1px solid var(--muted);
+}
+
+.interval::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: calc((var(--value) - var(--start)) / var(--span) * 100%);
+  width: 11px;
+  height: 11px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: var(--mg-lavender);
+  border: 1.5px solid var(--futures-violet-label);
+  outline: 1.5px solid var(--card);
+}
+
+.interval svg {
+  width: 100%;
+  height: 100%;
+  stroke: var(--futures-violet-deep);
+  stroke-width: 1.5;
+  fill: none;
+}
+
+.interval path {
+  vector-effect: non-scaling-stroke;
+}
+
+.interval i {
+  position: absolute;
+  top: 4px;
+  height: 12px;
+  left: calc((var(--lo) - var(--start)) / var(--span) * 100%);
+  width: calc((var(--hi) - var(--lo)) / var(--span) * 100%);
+  border-inline: 1.5px solid var(--futures-violet-deep);
+  background: linear-gradient(var(--futures-violet-deep), var(--futures-violet-deep)) center / 100% 1.5px no-repeat;
+}
+
+.ticks {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+  font: 12px/1.5 var(--mono);
+}
+
+.ticks span:nth-child(2),
+.ticks span:nth-child(3) {
+  position: absolute;
+  transform: translateX(-50%);
+  left: calc(100% / 3 + 2px);
+}
+
+.ticks span:nth-child(3) {
+  left: calc(200% / 3 - 2px);
+}
+
+.estimate {
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+  margin-bottom: 0;
+  color: var(--futures-violet-label);
 }
 
 /* ---------- Walkthrough demo ----------
-   Sits at the end of section 05, as wide as the widest figures.
+   Sits at the end of section 03, as wide as the widest figures.
    Figma: Walkthrough page, frames 135:576–135:1145, recoloured to the
    article's surfaces (handoff 5.4). Markup is rendered by
    initMufinDemo() in js/mufin-generation.js. */
@@ -589,6 +858,9 @@ html:not(.js) .fig1 .mg-strip {
 }
 
 .demo {
+  --action: var(--mg-lavender);
+  --action-edge: var(--futures-violet-label);
+  --action-text: var(--futures-violet-deep);
   font-family: var(--sans);
   color: var(--ink);
 }
@@ -611,15 +883,8 @@ html:not(.js) .fig1 .mg-strip {
   border-bottom: 1px solid var(--group-stroke);
 }
 
-.demo__flow-label {
-  font-family: var(--mono);
-  font-weight: 500;
-  font-size: 12px;
-  letter-spacing: 0.08em;
-}
-
-.demo__head-end {
-  width: 60px;
+.demo__head[hidden] {
+  display: none;
 }
 
 .demo-switch {
@@ -627,48 +892,70 @@ html:not(.js) .fig1 .mg-strip {
   padding: 2px;
   border: 1px solid var(--group-stroke);
   border-radius: 8px;
-  background: #fff;
+  background: var(--futures-paper);
 }
 
 .demo-switch button {
-  padding: 6px 10px;
+  min-height: 44px;
+  padding: 8px 12px;
   border: 0;
   border-radius: 6px;
   background: none;
-  font-family: var(--mono);
-  font-weight: 500;
-  font-size: 12px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted);
+  font: 500 14px/1.2 var(--sans);
+  color: var(--secondary);
   cursor: pointer;
 }
 
+.demo-switch [data-flow="nonlayered"] {
+  --action: var(--mg-sky);
+  --action-edge: var(--futures-blue-label);
+  --action-text: var(--futures-blue-deep);
+}
+
 .demo-switch button[aria-pressed="true"] {
-  background: var(--ink);
-  color: #fff;
+  background: var(--action);
+  box-shadow: inset 0 0 0 1px var(--action-edge);
+  color: var(--action-text);
+}
+
+/* Keep keyboard focus distinct from the neighboring selected button. */
+.demo-switch button:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -4px;
+}
+
+.demo-switch button[aria-pressed="true"]:focus-visible {
+  outline-color: var(--action-text);
 }
 
 @media (hover: hover) {
   .demo-switch button[aria-pressed="false"]:hover {
-    color: var(--ink);
+    color: var(--action-edge);
+    background: var(--hover);
+  }
+
+  .demo-switch button[aria-pressed="true"]:hover {
+    box-shadow: inset 0 0 0 2px var(--action-text);
   }
 }
 
 .demo-steps {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 24px;
-  font-family: var(--mono);
-  font-weight: 500;
-  font-size: 13px;
-  color: var(--muted);
+  font: 500 13px/1.45 var(--mono);
+  color: var(--secondary);
 }
 
-.demo-steps [aria-current="step"] {
+.demo-context {
+  width: 100%;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--secondary);
+  text-wrap: pretty;
+}
+
+.demo-context strong {
   color: var(--ink);
-  text-decoration: underline;
-  text-underline-position: from-font;
 }
 
 .demo-restart {
@@ -684,18 +971,30 @@ html:not(.js) .fig1 .mg-strip {
 
 @media (hover: hover) {
   .demo-restart:hover {
-    color: var(--teal);
+    color: var(--futures-violet-label);
   }
 }
 
-.demo__nojs {
-  margin: 20px 48px 0;
-  padding: 12px 16px;
-  border-radius: 6px;
-  background: var(--box);
-  font-size: 15px;
-  line-height: 1.5;
-  color: var(--secondary);
+.demo-sample-answer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  justify-content: space-between;
+  width: 100%;
+  padding-block: 18px;
+  border-block: 1px solid var(--rule);
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.demo-sample-answer .frac {
+  font-size: 23px;
+  gap: 4px;
+}
+
+.demo-sample-answer .frac__top {
+  padding: 0 18px 4px;
 }
 
 /* Body: main column + 460px side column, 48px apart */
@@ -703,13 +1002,8 @@ html:not(.js) .fig1 .mg-strip {
   display: flex;
   align-items: flex-start;
   gap: 48px;
-  min-height: 520px;
+  min-height: 320px;
   padding: 40px 48px 32px;
-}
-
-/* Dim only the unavailable controls in the static walkthrough. */
-.demo__body.is-inert .opt__radio {
-  opacity: 0.6;
 }
 
 .demo-main {
@@ -738,14 +1032,13 @@ html:not(.js) .fig1 .mg-strip {
 .demo__foot {
   padding: 14px 32px;
   border-top: 1px solid var(--group-stroke);
-  font-family: var(--mono);
-  font-size: 12px;
-  line-height: 1.5;
-  color: var(--muted);
+  font: 14px/1.5 var(--sans);
+  color: var(--secondary);
 }
 
 /* Type */
 .demo-label {
+  text-transform: uppercase;
   font-family: var(--mono);
   font-weight: 500;
   font-size: 12px;
@@ -754,11 +1047,12 @@ html:not(.js) .fig1 .mg-strip {
   color: var(--muted);
 }
 
-.demo-label--teal {
-  color: var(--teal);
+.demo-label--accent {
+  color: var(--futures-violet-label);
 }
 
 .demo-q {
+  text-wrap: balance;
   font-weight: 600;
   font-size: 22px;
   line-height: 1.35;
@@ -798,9 +1092,9 @@ html:not(.js) .fig1 .mg-strip {
 }
 
 .demo-card__text {
-  font-size: 15px;
-  line-height: 1.55;
-  color: var(--secondary);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--body);
 }
 
 .demo-caption {
@@ -813,14 +1107,14 @@ html:not(.js) .fig1 .mg-strip {
   height: 2px;
   margin-top: -6px;
   border-radius: 1px;
-  background: var(--group-stroke);
+  background: var(--futures-violet-wash);
   overflow: hidden;
 }
 
 .demo-progress span {
   display: block;
   height: 100%;
-  background: var(--teal);
+  background: var(--futures-violet-stroke);
   transform-origin: left;
   transform: scaleX(0);
 }
@@ -850,26 +1144,23 @@ button.chip {
 @media (hover: hover) {
   button.chip:hover {
     border-color: var(--box-stroke);
-    background: #fff;
+    background: var(--futures-paper);
   }
 }
 
 .chip--play {
   min-width: 62px;
-  border-color: var(--ink);
-  background: var(--ink);
-  color: #fff;
+  border-color: var(--action-edge);
+  background: var(--action);
+  color: var(--action-text);
 }
 
 @media (hover: hover) {
   button.chip--play:hover {
-    border-color: var(--body);
-    background: var(--body);
+    border-color: var(--action-text);
+    background: var(--action);
+    box-shadow: inset 0 0 0 1px var(--action-text);
   }
-}
-
-.chip--static {
-  color: var(--secondary);
 }
 
 /* Buttons */
@@ -882,40 +1173,45 @@ button.chip {
 .btn {
   display: inline-flex;
   align-items: center;
+  min-height: 44px;
+  justify-content: center;
   padding: 12px 20px;
   border: 0;
   border-radius: 8px;
-  background: var(--ink);
+  background: var(--action);
+  box-shadow: inset 0 0 0 1px var(--action-edge);
   font-family: var(--sans);
   font-weight: 500;
   font-size: 15px;
   line-height: normal;
-  color: #fff;
+  color: var(--action-text);
   cursor: pointer;
 }
 
 @media (hover: hover) {
-  .btn:hover {
-    background: var(--body);
+  .btn:not(:disabled, .btn--secondary):hover {
+    box-shadow: inset 0 0 0 2px var(--action-text);
   }
 }
 
 .btn--secondary {
   padding: 10.5px 18.5px;
-  border: 1.5px solid var(--ink);
+  border: 1.5px solid var(--action-edge);
+  box-shadow: none;
   background: transparent;
-  color: var(--ink);
+  color: var(--action-edge);
 }
 
 @media (hover: hover) {
   .btn--secondary:hover {
-    background: #fff;
+    background: var(--futures-violet-wash);
   }
 }
 
 .btn:disabled {
-  background: #e3e6ea;
-  color: #9aa2ad;
+  background: var(--futures-stone-fill);
+  box-shadow: inset 0 0 0 1px var(--mg-stone);
+  color: var(--secondary);
   cursor: not-allowed;
 }
 
@@ -940,12 +1236,10 @@ button.chip:active,
   opacity: 0.6;
 }
 
-/* Touch-sized controls where the header has folded into a menu button. */
-@media (max-width: 820px) {
-  .demo-switch button,
-  .demo-restart {
-    padding-block: 13px;
-  }
+.demo-restart,
+button.chip,
+.link-btn {
+  min-height: 44px;
 }
 
 .link-btn {
@@ -955,7 +1249,7 @@ button.chip:active,
   font-family: var(--sans);
   font-weight: 500;
   font-size: 13px;
-  color: var(--teal);
+  color: var(--futures-violet-label);
   text-decoration: underline;
   text-underline-position: from-font;
   cursor: pointer;
@@ -990,7 +1284,7 @@ button.chip:active,
   padding: 14px 18px;
   border: 1px solid var(--group-stroke);
   border-radius: 10px;
-  background: #fff;
+  background: var(--futures-paper);
   cursor: pointer;
 }
 
@@ -1006,9 +1300,9 @@ button.chip:active,
   flex: none;
   width: 18px;
   height: 18px;
-  border: 1.5px solid #9aa2ad;
+  border: 1.5px solid var(--futures-stone-stroke);
   border-radius: 50%;
-  background: #fff;
+  background: var(--futures-paper);
 }
 
 .opt__letter {
@@ -1024,20 +1318,20 @@ button.chip:active,
   min-width: 0;
   font-size: 17px;
   white-space: pre-wrap;
+  overflow-wrap: anywhere;
   color: var(--ink);
 }
 
-.opt:has(.opt__input:checked),
-.opt.is-checked {
+.opt:has(.opt__input:checked) {
   padding: 13.5px 17.5px;
-  border: 1.5px solid var(--teal);
-  background: var(--teal-tint-2);
+  border: 1.5px solid var(--futures-violet-stroke);
+  background: var(--futures-violet-wash);
 }
 
-.opt:has(.opt__input:checked) .opt__radio,
-.opt.is-checked .opt__radio {
-  border-color: var(--teal);
-  background: var(--teal);
+.opt:has(.opt__input:checked) .opt__radio {
+  border-color: var(--futures-violet-label);
+  background: var(--mg-lavender);
+  box-shadow: inset 0 0 0 3px var(--futures-violet-label);
 }
 
 .opt:has(.opt__input:focus-visible) {
@@ -1046,7 +1340,7 @@ button.chip:active,
 }
 
 @media (hover: hover) {
-  .opt:not(:has(:disabled)):hover {
+  .opt:not(:has(:disabled, :checked)):hover {
     border-color: var(--box-stroke);
   }
 }
@@ -1056,21 +1350,24 @@ button.chip:active,
 }
 
 .opt.is-dimmed {
-  opacity: 0.55;
+  background: var(--futures-stone-fill);
+}
+
+.opt.is-dimmed .opt__expr {
+  color: var(--futures-stone-label);
 }
 
 /* Inline note (wrong option) */
 .demo-note {
   padding: 12px 16px;
-  border-left: 3px solid var(--box-stroke);
   border-radius: 6px;
-  background: var(--box);
+  background: var(--futures-apricot-wash);
   font-size: 15px;
   line-height: 1.5;
-  color: var(--secondary);
+  color: var(--futures-apricot-label);
 }
 
-/* Step 3: the fraction with a real input as its denominator */
+/* Practice: the fraction with a real input as its denominator */
 .quotient {
   display: flex;
   flex-wrap: wrap;
@@ -1106,7 +1403,7 @@ button.chip:active,
   padding: 8px 16px;
   border: 1.5px solid var(--ink);
   border-radius: 8px;
-  background: #fff;
+  background: var(--futures-paper);
   font-family: var(--sans);
   font-weight: 500;
   font-size: 28px;
@@ -1117,7 +1414,7 @@ button.chip:active,
 
 .quotient__input::placeholder {
   font-weight: 400;
-  color: #9aa2ad;
+  color: var(--futures-stone-label);
 }
 
 .quotient__input:focus-visible {
@@ -1125,39 +1422,26 @@ button.chip:active,
 }
 
 .quotient__input.is-right {
-  border-color: var(--teal);
-  background: var(--teal-tint-2);
+  border-color: var(--futures-blue-stroke);
+  background: var(--futures-blue-wash);
 }
 
 .quotient__input.is-sent {
-  border-color: var(--box-stroke);
-  background: var(--box);
-}
-
-.demo-sample {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 6px 14px;
-  font-family: var(--mono);
-  font-size: 12px;
-  color: var(--muted);
+  border-color: var(--futures-apricot-stroke);
+  background: var(--futures-apricot-wash);
 }
 
 .feedback {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
   width: 100%;
   padding: 20px;
-  border-left: 4px solid var(--teal);
   border-radius: 10px;
-  background: var(--teal-tint-2);
+  background: var(--futures-blue-wash);
+  color: var(--futures-blue-deep);
 }
 
 .feedback--wrong {
-  border-left-color: var(--box-stroke);
-  background: var(--box);
+  background: var(--futures-apricot-wash);
+  color: var(--futures-apricot-deep);
 }
 
 .feedback__text {
@@ -1166,17 +1450,12 @@ button.chip:active,
   line-height: 1.5;
 }
 
-.feedback__meta {
-  font-family: var(--mono);
-  font-size: 12px;
-  color: var(--muted);
-}
-
 .confirm {
   width: 100%;
   padding: 18px;
   border-radius: 10px;
-  background: var(--teal-tint-2);
+  background: var(--futures-blue-wash);
+  color: var(--futures-blue-deep);
   font-weight: 500;
   font-size: 16px;
   line-height: 1.5;
@@ -1184,22 +1463,23 @@ button.chip:active,
 
 /* Concept and explanation screens */
 .formula {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 0.6em;
+  font-size: 24px;
   font-weight: 400;
   line-height: 1.3;
-  white-space: pre-wrap;
   color: var(--ink);
 }
 
-.formula--22 {
-  font-size: 22px;
+.formula .frac {
+  font-size: inherit;
+  gap: 4px;
 }
 
-.formula--24 {
-  font-size: 24px;
-}
-
-.formula--26 {
-  font-size: 26px;
+.formula .frac__top {
+  padding: 0 0.4em 4px;
 }
 
 .rule-card {
@@ -1243,6 +1523,34 @@ button.chip:active,
 /* Live graph (Figure 1 and the demo): the SVG plus a native range input */
 .graph--live {
   width: 100%;
+  container-type: inline-size;
+}
+
+/* Size labels to the graph, which is narrower in the walkthrough. */
+@container (width < 490px) {
+  .graph__svg text {
+    font-size: 17px;
+  }
+
+  .mg-bar__note {
+    display: none;
+  }
+}
+
+@container (width < 380px) {
+  .graph__svg text {
+    font-size: 20px;
+  }
+}
+
+@container (width < 300px) {
+  .graph__svg text {
+    font-size: 24px;
+  }
+
+  .mg-bar--solid {
+    transform: translateY(-3px);
+  }
 }
 
 .mg-live .mg-solid,
@@ -1265,18 +1573,18 @@ button.chip:active,
 
 .mg-strip__label {
   flex: none;
-  font-family: var(--mono);
-  font-size: 12px;
-  color: var(--muted);
+  font: 500 14px/1.4 var(--sans);
+  color: var(--ink);
 }
 
 .mg-strip__read {
   flex: none;
-  min-width: 7.5ch;
+  min-width: 8ch;
+  text-align: right;
   font-family: var(--mono);
   font-weight: 500;
   font-size: 13px;
-  color: var(--ink);
+  color: var(--futures-violet-label);
 }
 
 .mg-range {
@@ -1287,14 +1595,14 @@ button.chip:active,
   height: 28px;
 }
 
-/* Teal tick at x = 2: a quarter of the way along the 1.6–3.2 track. */
+/* The fixed point x = 2 is a quarter of the way along the 1.6–3.2 track. */
 .mg-range__tick {
   position: absolute;
   top: 8px;
   left: calc(9px + (100% - 18px) * 0.25 - 1px);
   width: 2px;
   height: 12px;
-  background: var(--teal);
+  background: var(--futures-blue-stroke);
   pointer-events: none;
 }
 
@@ -1313,13 +1621,13 @@ button.chip:active,
 .mg-range__input::-webkit-slider-runnable-track {
   height: 4px;
   border-radius: 2px;
-  background: #c5cad1;
+  background: var(--futures-stone-stroke);
 }
 
 .mg-range__input::-moz-range-track {
   height: 4px;
   border-radius: 2px;
-  background: #c5cad1;
+  background: var(--futures-stone-stroke);
 }
 
 .mg-range__input::-webkit-slider-thumb {
@@ -1327,18 +1635,18 @@ button.chip:active,
   width: 18px;
   height: 18px;
   margin-top: -7px;
-  border: 2.5px solid var(--ink);
+  border: 2.5px solid var(--futures-violet-label);
   border-radius: 50%;
-  background: #fff;
+  background: var(--mg-lavender);
 }
 
 .mg-range__input::-moz-range-thumb {
   box-sizing: border-box;
   width: 18px;
   height: 18px;
-  border: 2.5px solid var(--ink);
+  border: 2.5px solid var(--futures-violet-label);
   border-radius: 50%;
-  background: #fff;
+  background: var(--mg-lavender);
 }
 
 .mg-range__input:focus {
@@ -1391,17 +1699,21 @@ button.chip:active,
   }
 
   .demo__head {
+    gap: 10px;
     padding: 12px 20px;
   }
 
   .demo-steps {
     order: 3;
     width: 100%;
-    gap: 4px 16px;
   }
 
-  .demo__nojs {
-    margin: 16px 20px 0;
+  .demo-context {
+    order: 4;
+  }
+
+  .demo-main .graph {
+    margin-inline: auto;
   }
 
   .demo__foot {
@@ -1414,23 +1726,12 @@ button.chip:active,
     font-size: 19px;
   }
 
-  /* The graph shrinks to the phone's width, so its type is set larger to
-     stay readable. The bars themselves show solid and dashed. */
-  .graph--live .graph__svg text {
-    font-size: 20px;
-  }
-
-  .graph--live .mg-bar__note {
-    display: none;
-  }
-
   .opt {
     gap: 10px;
     padding: 12px 14px;
   }
 
-  .opt:has(.opt__input:checked),
-  .opt.is-checked {
+  .opt:has(.opt__input:checked) {
     padding: 11.5px 13.5px;
   }
 
@@ -1438,9 +1739,7 @@ button.chip:active,
     font-size: 16px;
   }
 
-  .formula--22,
-  .formula--24,
-  .formula--26 {
+  .formula {
     font-size: 19px;
   }
 
@@ -1459,8 +1758,9 @@ button.chip:active,
 
   .mg-strip {
     flex-wrap: wrap;
-    gap: 4px 12px;
-    padding: 10px 14px;
+    justify-content: space-between;
+    gap: 0 12px;
+    padding: 8px 14px 2px;
   }
 
   .mg-range {
@@ -1476,40 +1776,213 @@ button.chip:active,
   }
 }
 
-/* Figure 1 sits between the two rails, so it stacks by its own width,
-   not the window's. */
-@container (max-width: 779px) {
-  .fig1 {
-    flex-direction: column;
+/* Short laptops need space for the slider. Keep the reading type intact. */
+@media (min-width: 901px) and (max-height: 800px) {
+  .article {
+    padding-top: 20px;
   }
 
-  .fig1__problem,
-  .fig1__graph {
-    flex-basis: auto;
+  .lead--research {
+    gap: 18px;
+  }
+
+  .lead__head {
+    gap: 10px;
+  }
+
+  .lead__deck {
+    margin-top: 2px;
   }
 }
 
 @media (max-width: 900px) {
-  .fig1,
-  .panels {
+  .article {
+    padding-top: 24px;
+  }
+
+  .lead--research {
+    gap: 18px;
+  }
+
+  .lead__head {
+    gap: 10px;
+  }
+
+  .lead__deck {
+    margin-top: 2px;
+  }
+
+  .lead__role {
+    line-height: 1.45;
+  }
+
+  .fig1 {
+    display: flex;
     flex-direction: column;
+    border: 1px solid var(--group-stroke);
+    border-radius: 12px;
+    overflow: hidden;
   }
 
   .fig1__problem {
-    flex-basis: auto;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 14px;
+    align-items: start;
+    padding: 14px 16px;
+    border: 0;
+    border-bottom: 1px solid var(--rule);
+    border-radius: 0;
   }
 
-  .fig1__graph {
-    flex-basis: auto;
+  .fig1__task {
+    font-size: 16px;
+    line-height: 1.45;
+    text-wrap: pretty;
+  }
+
+  .fig1__block {
+    row-gap: 5px;
+  }
+
+  .fig1__block--choice {
+    justify-items: center;
+    letter-spacing: normal;
+  }
+
+  .fig1__block--choice .small-label {
+    letter-spacing: .045em;
+  }
+
+  .fig1 .frac {
+    justify-self: center;
+    font-size: 20px;
+    line-height: 1.15;
+    gap: 2px;
+  }
+
+  .fig1 .frac__top {
+    border-width: 1.5px;
+    padding: 0 12px 2px;
+  }
+
+  .fig1 .graph {
+    border: 0;
+    border-radius: 0;
+  }
+
+  .fig1 .graph__svg {
+    max-width: 544px;
+    margin-inline: auto;
+  }
+
+  .fig1 .mg-strip {
+    justify-content: center;
+  }
+
+  .fig1__say {
+    border: 0;
+    padding: 12px 16px;
+    min-height: 5em;
+    font-size: 15px;
+    line-height: 1.45;
+  }
+
+  .fig1__links {
+    margin: 0;
+  }
+}
+
+@media (max-width: 840px) {
+  .panels {
+    flex-direction: column;
   }
 }
 
 @media (max-width: 640px) {
-  .fig1__problem {
-    padding: 18px 20px;
+  .fig1 .mg-strip {
+    justify-content: space-between;
+  }
+
+  .panel {
+    padding: 16px;
+  }
+
+  .demo-switch button {
+    padding-inline: 10px;
   }
 
   .code {
     padding: 20px;
+  }
+
+  .code pre {
+    font-size: 12.5px;
+    line-height: 1.7;
+  }
+}
+
+@media (max-width: 369px) {
+  .article {
+    padding-top: 16px;
+  }
+
+  .lead--research {
+    gap: 14px;
+  }
+
+  .lead__head {
+    gap: 8px;
+  }
+
+  .lead--research .h1 {
+    font-size: clamp(28px, 9vw, 32px);
+  }
+
+  .lead__kind {
+    font-size: 12.5px;
+  }
+
+  .fig1__block--choice .small-label {
+    letter-spacing: normal;
+  }
+
+  .fig1__problem,
+  .demo__head {
+    padding: 12px 10px;
+    gap: 8px;
+  }
+
+  .demo-switch button {
+    padding-inline: 7px;
+  }
+
+  .demo__body {
+    padding: 20px 14px;
+  }
+
+  .demo-sample-answer,
+  .quotient {
+    gap: 8px;
+  }
+
+  .formula {
+    font-size: 17px;
+  }
+
+  .demo-sample-answer .frac__top {
+    padding-inline: 8px;
+  }
+
+  .quotient__bar {
+    width: 136px;
+  }
+
+  .demo .opt {
+    gap: 6px;
+    padding-inline: 8px;
+  }
+
+  .opt__expr {
+    font-size: 15px;
   }
 }

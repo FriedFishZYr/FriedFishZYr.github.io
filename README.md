@@ -67,7 +67,7 @@ favicon.svg, favicon-32.png, favicon.ico, apple-touch-icon.png
 .nojekyll                  Tells GitHub Pages to serve the files as-is
 ```
 
-The interface is ink and grey on white. The header avatar is a brown hourglass on a yellow disc, and the three verbs on Home borrow those two colours. Elsewhere colour belongs to the covers, screenshots and figures. In the Generation figures, teal is the correct distance and red the mistaken one. In the Pathway charts, red marks the 32 mismatch cases. In the MeArm diagnostics, amber is a caution and red a stop.
+Most pages use ink and grey on white. The header avatar is a brown hourglass on a yellow disc, and the three verbs on Home borrow those two colours. Elsewhere colour belongs to the covers, screenshots and figures. MuFIN Generation uses the warm paper and darker shades in `css/futures.css` with four sampled fills in `css/mufin-generation.css`. Lavender circles and sky blue squares mark the layered and non-layered groups. The retry chart uses sky blue for correct answers, gold for mistakes and warm grey for unobserved retries. The JSON and field notes share syntax colours. In the Pathway charts, red marks the 32 mismatch cases. In the MeArm diagnostics, amber is a caution and red a stop.
 
 The pieces under `work/` share one layout. Stylesheets stack in this order, and each page links only the ones it needs:
 
@@ -76,15 +76,15 @@ The pieces under `work/` share one layout. Stylesheets stack in this order, and 
 2. `article.css` controls the opening, reading column, contents, project details and captions on all pieces. The header and footer live in `shell.css`.
    - Below the title, `.lead__kind` uses the project, kind and selected facts from Home. Keep numbers in sync and avoid repeating a number already featured in the opening diagram.
    - Use the same short project title on Home, in the article and in `js/shell.js`. The introduction (`.lead__deck`) explains what the tool does or what the study examined in plain language. The author's contribution (`.lead__role`) and shortcuts (`.lead__links`) stay visible above the first visual.
-   - Product pieces open with the interface. MuFIN Pathway opens with a visual summary, and MuFIN Generation with a live Figure 1 (`initFigure1` in `js/mufin-generation.js`, which shares its graph with the walkthrough). Place `.lead__guide` immediately after that first visual. Its two native disclosures hold the contents and project or study details on every screen size.
+   - Product pieces open with the interface. MuFIN Pathway opens with a visual summary, and MuFIN Generation with a live Figure 1 (`initFigure1` in `js/mufin-generation.js`, which shares its graph with the walkthrough). Place `.lead__guide` after that first visual. MuFIN Generation also explains how the feedback was generated in a disclosure above the guide. Its two native disclosures hold the contents and project or study details on every screen size.
    - The pathway summary shows counts of observed retries after full credit. The SVG bands use one vertical unit per two retries. Figure 1 reports adjusted estimates across all scored retries, including other score groups.
-   - Figures sit straight on the white page. A figure's frame is its `.card` (white, hairline border); `.mat` is only the wrapper around a figure's cards and has no colour of its own.
+   - Figures sit directly on the page. The `.card` frame uses the page colour and a hairline border. The `.mat` wrapper has no colour of its own.
 3. `case-study.css` (the three case studies): the modules a case study is built from. Each section starts with its `<h2>`, then a slashed line (`<p class="sec__tag slashes">`) with the section number and its short name from the contents list. The text modules share one look (a rule on top, an 18px title, 16px text); the top of the file says which get an ink rule and which a grey one.
 4. The page's own file, only for what no other page has. KeyPalette needs none.
 
 Every page shares a header and footer in `shell.css` and `shell.js`. The 40px hourglass avatar and “Yinran Zhu” share one home link on the left. Each header carries the avatar as a small inline SVG (the same drawing as `assets/brand/yinran-hourglass.svg`), and CSS turns the hourglass over on hover. Keep the link’s accessible name “Yinran Zhu, home” when editing the artwork. The favicon and touch icon use the same hourglass.
 
-On scroll the white header gains a hairline and tightens on larger screens. The pieces use a 64px bar from the start (`article.css`) because the contents bar sits right under it. Each piece ends with a link to the next one.
+On scroll the header gains a hairline and tightens on larger screens. The pieces use a 64px bar from the start (`article.css`) because the contents bar sits right under it. Each piece ends with a link to the next one.
 
 From December 1 through January 6 in the visitor’s local time, snow falls automatically behind the introduction on Home. It collects on the line beside the piece count and can be brushed off. The snowflake beside the name turns the snow off and back on. Turning it back on briefly reveals a greeting and a Santa hat. With reduced motion, the button only shows the greeting and hat. The dates and animation live in `initHoliday` and `startSnow` in `js/home.js`.
 
@@ -103,7 +103,7 @@ Home has five conventions.
 All copy is in the HTML files. Open the page, find the sentence and change it. A few things to know:
 
 - **Small uppercase labels are typed in sentence case.** Labels like "SUMMARY" or "FIGURE 1" are written as `Summary` and `Figure 1` and uppercased by CSS (`text-transform`). Type them normally.
-- **The walkthrough on MuFIN Generation** sits at the end of section 05, where the two conditions it switches between have just been explained. Keep `id="demo"` so "Try the full walkthrough" under Figure 1 links to it.
+- **The walkthrough on MuFIN Generation** sits at the end of section 03. Its text and the two feedback paths are in `js/mufin-generation.js`. Keep `#demo` and `#s06` for links from Figure 1 and MuFIN Pathway to the walkthrough and study results. The contents numbers follow reading order, independent of the older section IDs.
 - **Special characters.** Write `&amp;` for &, and `&lt;` / `&gt;` for < and >. Curly quotes (“ ” ’), arrows (→) and dashes (—, –) can be typed directly.
 - **Double spaces around "·"** in labels like `KeyPalette  ·  Product design + engineering` are intentional. Those elements have `class="pre"`, which keeps the spacing.
 - **Contents list on the work pages.** Edit `.toc .toc__list` once per article. Use short labels such as "Method" and "Results" in section order. The contents bar under the header copies the same list.
@@ -137,7 +137,9 @@ PDF files in this folder are ignored by git (`.gitignore`), so a résumé kept h
 
 Vector art (keyboard, MuFIN charts and diagrams) is SVG. Export it from Figma as SVG with **Outline text** turned on, so it looks the same without web fonts. The text inside these SVGs is converted to shapes, so it can't be edited in the HTML. To change a chart label, edit it in Figma and re-export the SVG. Keep the file name the same and the page picks it up.
 
-The box-and-arrow diagrams on MuFIN Generation (Figures 2, 4, 5 and the top of 7) sit in a `class="stacks"` box and turn into a numbered list when there is no room for the arrows. Other wide charts and drawings on phones scroll sideways inside their own box (`class="scroll-x"`) instead of shrinking until the text is unreadable. The `--min` value on that box sets how wide the chart stays. Give each such box `tabindex="0" role="region" aria-label="…"` so it can be scrolled from the keyboard; `js/article.js` takes those off again on screens wide enough to show the whole chart, so there is no empty keyboard stop. While a box does scroll, the same script marks which sides have more to show (`data-more`), and `article.css` fades those sides out as the cue. The charts under `assets/mufin/` are exported from Figma with their text turned into outlines, so they cannot be re-flowed for phones in code; a phone-sized version of a chart has to be drawn and exported there.
+The box-and-arrow diagrams on MuFIN Generation (Figures 2, 4, 6 and the top of 7) sit in a `class="stacks"` box and turn into a numbered list when there is no room for the arrows. The plots in Figures 5 and 7 resize with the page. Update both the plot and its accessible data table when editing a value. Figure 5 (results) retains `#fig6` and Figure 6 (procedure) retains `#fig5` for incoming links.
+
+Other wide charts and drawings on phones scroll sideways inside their own box (`class="scroll-x"`) instead of shrinking until the text is unreadable. The `--min` value on that box sets how wide the chart stays. Give each such box `tabindex="0" role="region" aria-label="…"` so it can be scrolled from the keyboard; `js/article.js` takes those off again on screens wide enough to show the whole chart, so there is no empty keyboard stop. While a box does scroll, the same script marks which sides have more to show (`data-more`), and `article.css` fades those sides out as the cue. The charts under `assets/mufin/` are exported from Figma with their text turned into outlines, so they cannot be re-flowed for phones in code; a phone-sized version of a chart has to be drawn and exported there.
 
 ## Change a cover
 
@@ -149,7 +151,7 @@ The hover motion finds the moving parts by their Figma layer names, which the ex
 
 | Cover | Layers the motion uses |
 |---|---|
-| `mufin-generation.svg` | `right-point` (the solid coral point), `wrong-point` (the target ring) |
+| `mufin-generation.svg` | `right-point` (the solid gold point), `wrong-point` (the dashed amber ring) |
 | `mufin-pathway.svg` | `most-episodes` (the dark band), `the-32` (the red branch) |
 | `keypalette.svg` | `cream-key-body` (the first path is the keycap shape) |
 | `mearm.svg` | `arm` |

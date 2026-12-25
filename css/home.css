@@ -971,7 +971,7 @@ h2.work__count { font-weight: 400; }
    touch screens, where a tap would otherwise start it by accident. Each
    drawing plays at reading pace and returns a little faster. */
 
-/* How far along the curve the coral point sits, as the curve's own
+/* How far along the curve the gold point sits, as the curve's own
    parameter: 0.8191 is its drawn position, 0.1809 the dashed ring. */
 @property --curve-position {
   syntax: "<number>";

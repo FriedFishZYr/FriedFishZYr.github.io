@@ -1,0 +1,49 @@
+/* Futures | Adapted from https://www.anthropic.com/institute/econ-scenarios
+   Original = sampled hue. Use stroke on paper, label on wash and deep on fill. */
+:root {
+  --futures-body: #30302E;
+  --futures-blue-wash: #EAF1F8;
+  --futures-blue-fill: #A8C4DE; /* sampled */
+  --futures-blue-original: #6A9BCC; /* sampled */
+  --futures-blue-stroke: #477CB1; /* sampled */
+  --futures-blue-label: #305F8D;
+  --futures-blue-deep: #203C59;
+  --futures-sage-wash: #EDF1E7;
+  --futures-sage-fill: #B3C1A0; /* sampled */
+  --futures-sage-original: #8AA16D; /* sampled */
+  --futures-sage-stroke: #647A47; /* sampled */
+  --futures-sage-label: #506537;
+  --futures-sage-deep: #344327;
+  --futures-rose-wash: #F9EBEF;
+  --futures-rose-fill: #E2B6C4; /* sampled */
+  --futures-rose-original: #C46686; /* sampled */
+  --futures-rose-stroke: #AB4467; /* sampled */
+  --futures-rose-label: #913455;
+  --futures-rose-deep: #5B2439;
+  --futures-apricot-wash: #FCF1DF;
+  --futures-apricot-fill: #F7D39D;
+  --futures-apricot-original: #F0AC54; /* sampled */
+  --futures-apricot-stroke: #B6741B;
+  --futures-apricot-label: #89500C;
+  --futures-apricot-deep: #58340E;
+  --futures-violet-wash: #EFEDFA;
+  --futures-violet-fill: #C9C6EB;
+  --futures-violet-original: #918BD6; /* sampled */
+  --futures-violet-stroke: #736BB6;
+  --futures-violet-label: #574F92;
+  --futures-violet-deep: #383264;
+  --futures-brick-wash: #F9EAE6;
+  --futures-brick-fill: #E7B2AA;
+  --futures-brick-original: #B0403A; /* sampled */
+  --futures-brick-stroke: #A53933;
+  --futures-brick-label: #882F2A;
+  --futures-brick-deep: #56231F;
+  --futures-stone-wash: #FAF9F5; /* sampled */
+  --futures-stone-fill: #F5F4ED; /* sampled */
+  --futures-stone-original: #BDBAAE; /* sampled */
+  --futures-stone-stroke: #87867F; /* sampled */
+  --futures-stone-label: #5E5D59; /* sampled */
+  --futures-stone-deep: #141413; /* sampled */
+  --futures-paper: #FAF9F5;
+  --futures-ink: #141413;
+}

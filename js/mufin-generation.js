@@ -3,24 +3,15 @@
    MuFIN Generation article, loaded with `defer` by work/mufin-generation/index.html.
    No libraries, no network requests.
 
-   The demo lives behind initMufinDemo(root). Without JavaScript the page
-   shows step 1 of it, inert, plus a note. The section bar that both MuFIN
-   articles share is in js/article.js.
+   Only the example is interactive. All feedback and cues are scripted.
+   Without JavaScript the article shows a static explanation of both paths.
    ========================================================================== */
 
 (function () {
   "use strict";
 
-  /* ---------- Walkthrough demo ----------
-     One scripted example, two flows (Layered, Non-layered). State lives in
-     memory only; reloading resets it. No network requests, no model calls:
-     every "feedback" string below is authored copy from Figma (or, for the
-     three marked NEW, from the handoff). */
-
-  // On-screen copy, from the Figma Walkthrough page (frames 135:576–135:1145).
   var COPY = {
-    practice: "PRACTICE · DERIVATIVE AT A POINT",
-    q1: "Which difference quotient gives the slope of f(x) = x² at a = 2?",
+    q1: "Which difference quotient gives the slope of f(x) = x² at x = 2?",
     options: {
       A: "lim x→2  (x² − 4) / (x + 2)",
       B: "lim x→2  (x² − 2) / (x − 2)",
@@ -28,76 +19,53 @@
       D: "lim x→2  (x − 2) / (x² − 4)",
     },
     check: "Check answer",
-    scripted: "SCRIPTED STEP",
-    chooseA: "Choose option A",
-    chooseText: function (flow) {
-      return (
-        "It uses x + 2 as the bottom. Checking it opens the feedback for the " +
-        (flow === "layered" ? "layered" : "non-layered") +
-        " condition."
-      );
-    },
-    s1Label: "SECTION 1 · VISUAL DIAGNOSIS",
-    cap1: "Your top, x² − 4, measures how far the height moved from the point at 2. Your bottom, x + 2, measures from −2 instead. Compare the two bars.",
-    cap2: "Slide x closer to 2. The solid bar from 2 shrinks toward zero, just like the change in height. The dashed bar from −2 stays above 4.",
-    drag: "Drag x toward 2",
+    s1Label: "Visual diagnosis",
+    cap1: "The numerator measures the change in height from (2, 4). The dashed bar starts at −2. Compare it with the solid bar starting at 2.",
+    cap2: "As x approaches 2 from either side, the solid bar shrinks to zero. The dashed bar approaches 4.",
+    drag: "Move x toward 2",
     toQuestion: "Continue to the question",
     toRule: "Continue to the rule",
-    conceptLabel: "SECTION 2 · CONCEPT AND NEW EXAMPLE",
+    conceptLabel: "The rule",
     conceptQ: "Measure every change from one fixed point, a.",
-    rule: "f′(a) = lim x→a  ( f(x) − f(a) ) / ( x − a )",
     ruleText: "The bottom, x − a, is the horizontal step from the fixed point a to the moving input x.",
-    exLabel: "NEW EXAMPLE · f(x) = x³ AT a = 1",
-    exFormula: "f′(1) = lim x→1  (x³ − 1) / (x − 1)",
-    exText: "Top and bottom both measure change from 1.",
-    conceptCapLabel: "SECTION 2 · CONCEPT AND EXAMPLE",
-    conceptCap: "The rule fixes one point, a, and measures every change from it. In a new example with a = 1, the bottom becomes x − 1.",
-    turnLabel: function (flow) {
-      return flow === "layered" ? "SECTION 2 · YOUR TURN" : "SECTION 3 · YOUR TURN";
-    },
-    turnQ: "Keep the top. What should the bottom be so it measures from 2?",
-    sample: "Scripted example",
+    exLabel: "Worked example",
+    exText: "For f(x) = x³ at a = 1, both changes start at the point (1, 1).",
+    conceptCapLabel: "Before practice",
+    conceptCap: "The non-layered version gives you a worked example first. With layered feedback you would already be trying the denominator.",
+    turnQ: "Keep the numerator. What denominator measures the change from 2 to x?",
     useSample: "Use sample answer",
     submit: "Submit",
-    right: "Correct. x − 2 is the step from the fixed point 2 to x, the same starting point as the numerator.",
-    simulated: "Simulated runtime feedback · authored copy",
-    locked: "NEXT STEP LOCKED",
-    lockedText: "Submit an answer and read its feedback to continue. The answer does not have to be correct.",
-    unlocked: "NEXT STEP UNLOCKED",
-    unlockedText: function (flow) {
-      return flow === "layered"
-        ? "Go back to the original question and revise your answer."
-        : "The explanation of the original answer is now available.";
-    },
+    right: "Correct. Both changes now start at x = 2. The horizontal step is x − 2.",
+    reversed: "You measured from x back to 2. Start at 2 and subtract that starting value from the moving input.",
+    fromNegative: "Adding 2 measures from −2, just like the dashed bar. What would you subtract to start at 2?",
+    otherAnswer: "Try writing the horizontal change as x minus the starting value. The fixed point is (2, 4).",
     nextAfterAnswer: function (flow) {
       return flow === "layered" ? "Return to the original question" : "Show the answer explanation";
     },
     q4: "Back to the original question. Which quotient measures both changes from 2?",
-    revise: "REVISE",
-    dimmed: "Your first choice is dimmed",
-    pick: "Pick the quotient whose bottom starts at 2.",
-    confirm: "Correct. Top and bottom now both measure change from x = 2.",
-    endLabel: function (flow) {
-      return flow === "layered" ? "END OF LAYERED FLOW" : "END OF NON-LAYERED FLOW";
+    confirm: "Correct. Both changes start at x = 2. For x ≠ 2 the fraction simplifies to x + 2, so its limit is 4.",
+    retryTips: {
+      B: "The denominator starts at 2. Check the height in the numerator. What is f(2) when f(x) = x²?",
+      D: "The fraction puts the horizontal step on top. Slope is rise divided by run. Which expression represents the change in height?",
     },
-    endTitle: "Restart, or compare with the other condition",
-    restart: "Restart",
-    back: "Back to case study",
-    other: function (flow) {
-      return flow === "layered" ? "Try the non-layered flow" : "Try the layered flow";
-    },
-    explLabel: "SECTION 4 · ANSWER EXPLANATION",
-    explQ: "The correct choice is C.",
-    explFormula: "f′(2) = lim x→2  (x² − 4) / (x − 2)",
-    explText: "With a = 2, the denominator x − a becomes x − 2, so the top and the bottom both measure change from x = 2.",
-    // NEW: written for the handoff, not in Figma, not yet reviewed.
-    noteOnlyA: "This scripted example only includes the prepared feedback for option A.",
-    wrong: "Not quite. The bottom should be the step from the fixed point 2 to x, which is x − 2.",
-    noteRevisit: "In the study, another wrong answer repeats the diagnosis and question. This scripted example stops here, so pick again.",
+    explQ: "Why choice C gives the slope",
+    explText: "The height changes by x² − 4 and the horizontal step is x − 2. For x ≠ 2 the fraction simplifies to x + 2. As x approaches 2, this approaches 4.",
   };
 
-  var STEP_OF = { choose: 1, inspect: 2, concept: 2, answer: 3, revisit: 4, explain: 4 };
-  var STEP_NAMES = ["Choose", "Inspect", "Answer", "Revisit"];
+  // The diagnosis and practice answer are shared. Timing changes which
+  // screen leads into the question and what a submission unlocks.
+  var PATHS = {
+    layered: ["choose", "inspect", "answer", "revisit"],
+    nonlayered: ["choose", "inspect", "concept", "answer", "explain"],
+  };
+  var STEPS = {
+    choose: "Learner’s choice",
+    inspect: "Inspect the graph",
+    concept: "Worked example",
+    answer: "Practice",
+    revisit: "Retry the problem",
+    explain: "Answer explanation",
+  };
   var LINE_MS = 6000; // one narration line at 1.0×
   var SPEEDS = [1, 1.5, 0.75];
 
@@ -138,7 +106,6 @@
     return {
       x: minus(x.toFixed(prec)),
       d1: minus(d1s),
-      d1abs: trimZeros(Math.abs(d1).toFixed(prec)),
       d2: trimZeros(d2.toFixed(prec)),
       point: "(" + trimZeros(x.toFixed(2)) + ", " + trimZeros((x * x).toFixed(2)) + ")",
     };
@@ -164,10 +131,11 @@
     var pl = q('[data-g="ptlabel"]');
     pl.textContent = x === 2 ? "" : r.point; // (2, 4) is already labelled
     // Label below the curve on the right of the point, or above the curve
-    // on the left near the right edge. Measured, as phones use larger type.
-    var right = px + 14 + pl.getComputedTextLength() < 540;
+    // on the left near the right edge. Reserve room for phone-sized type
+    // so the text still fits after resizing or rotating the viewport.
+    var right = px + 14 + r.point.length * 14.5 < 540;
     pl.setAttribute("x", right ? px + 14 : px - 14);
-    pl.setAttribute("y", right ? py + 18 : Math.max(20, Math.min(122, py - 10))); // 122 clears "(2, 4)"
+    pl.setAttribute("y", right ? py + 18 : Math.max(28, Math.min(109, py - 10)));
     pl.setAttribute("text-anchor", right ? "start" : "end");
     // Left of 2 the solid bar grows toward its label, so the label moves over.
     q('[data-g="solidtext"]').setAttribute("x", Math.min(380, px - 12));
@@ -177,13 +145,13 @@
     svg.setAttribute(
       "aria-label",
       "Graph of f(x) = x² with the fixed point (2, 4) and the moving input at x = " + r.x +
-        ", point " + r.point + ". Solid teal bar from 2: x − 2 = " + r.d1 +
-        ". Dashed red bar from −2: x + 2 = " + r.d2 + "."
+        ", point " + r.point + ". Solid bar from the square at 2: x − 2 = " + r.d1 +
+        ". Dashed bar from the triangle at −2: x + 2 = " + r.d2 + "."
     );
     var range = q("[data-range]");
     range.setAttribute(
       "aria-valuetext",
-      "x is " + r.x + ". Distance from 2 is " + r.d1abs + ". Distance from −2 is " + r.d2 + "."
+      "x is " + r.x + ". Change from 2 is " + r.d1 + ". Change from −2 is " + r.d2 + "."
     );
   }
 
@@ -191,9 +159,9 @@
      Without JavaScript the figure stays at x = 3 and its slider is hidden. */
 
   var FIG1_SAY = {
-    start: "The top measures from 2, but the bottom measures from −2. Drag x toward 2 to see why that matters.",
-    near: "As x nears 2, the solid bar shrinks to zero, like the change in height. The dashed bar stays close to 4, so this fraction can’t give the slope.",
-    at: "At x = 2 the solid bar is gone, but the dashed bar still measures 4. The bottom should be x − 2.",
+    start: "The top measures from 2. The bottom measures from −2. Which bar shrinks to zero?",
+    near: COPY.cap2,
+    at: "At x = 2, the solid bar reaches zero and the dashed bar measures 4. We use nearby points to find the slope.",
   };
 
   function initFigure1(root) {
@@ -216,14 +184,14 @@
 
   function initMufinDemo(root) {
     if (!root) return;
+    document.querySelector('#fig1 a[href="#demo"]').textContent = "Try the walkthrough";
     var head = root.querySelector("[data-demo-head]");
     var body = root.querySelector("[data-demo-body]");
     var live = root.querySelector("[data-demo-live]");
-    var nojs = root.querySelector("[data-demo-nojs]");
     if (!head || !body) return;
-    if (nojs) nojs.parentNode.removeChild(nojs);
-    body.removeAttribute("inert");
-    body.classList.remove("is-inert");
+    var steps = head.querySelector("[data-steps]");
+    var context = head.querySelector("[data-context]");
+    head.hidden = false;
 
     var uid = "mgd";
     var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -236,13 +204,14 @@
       return {
         flow: flow,
         screen: "choose",
-        choice: "A",
+        finishedRule: false,
         x: 3,
         reached: false,
         bars: { dashed: false, solid: false },
         answer: "",
         submitted: false,
-        correct: false,
+        feedbackKey: "",
+        retryNote: "",
         pick: null,
         confirmed: false,
       };
@@ -250,10 +219,10 @@
 
     /* ----- small builders ----- */
 
-    function label(text, teal, tag, id) {
+    function label(text, accent, tag, id) {
       tag = tag || "p";
       return (
-        "<" + tag + ' class="demo-label' + (teal ? " demo-label--teal" : "") + '"' +
+        "<" + tag + ' class="demo-label' + (accent ? " demo-label--accent" : "") + '"' +
         (id ? ' id="' + id + '" tabindex="-1" data-focus' : "") +
         ">" + esc(text) + "</" + tag + ">"
       );
@@ -261,6 +230,14 @@
 
     function heading(text, cls) {
       return '<h3 class="' + (cls || "demo-q") + '" id="' + uid + '-h" tabindex="-1" data-focus>' + esc(text) + "</h3>";
+    }
+
+    function formula(a, numerator) {
+      return (
+        '<p class="formula"><span>f′(' + a + ') = lim x→' + a + '</span>' +
+        '<span class="frac"><span class="frac__top">' + numerator + '</span>' +
+        '<span class="visually-hidden"> over </span><span>x − ' + a + '</span></span></p>'
+      );
     }
 
     function noteCard(lab, title, text) {
@@ -273,14 +250,14 @@
       );
     }
 
-    function options(name, checked, dimA, disabledAll) {
+    function retryOptions() {
       var html = "";
       ["A", "B", "C", "D"].forEach(function (k) {
-        var dis = disabledAll || (dimA && k === "A");
+        var dis = S.confirmed || k === "A";
         html +=
-          '<label class="opt' + (dimA && k === "A" ? " is-dimmed" : "") + '">' +
-          '<input class="opt__input" type="radio" name="' + name + '" value="' + k + '"' +
-          (checked === k ? " checked" : "") + (dis ? " disabled" : "") + ">" +
+          '<label class="opt' + (k === "A" ? " is-dimmed" : "") + '">' +
+          '<input class="opt__input" type="radio" name="retry" value="' + k + '"' +
+          (S.pick === k ? " checked" : "") + (dis ? " disabled" : "") + ">" +
           '<span class="opt__radio" aria-hidden="true"></span>' +
           '<span class="opt__letter">' + k + "</span>" +
           '<span class="opt__expr">' + esc(COPY.options[k]) + "</span>" +
@@ -289,71 +266,59 @@
       return html;
     }
 
-    function chips(section) {
-      var motion = !reduce.matches;
+    function chips() {
+      if (reduce.matches) return "";
       return (
         '<div class="chips">' +
-        (motion
-          ? '<button class="chip chip--play" type="button" data-action="play">Pause</button>' +
-            '<button class="chip" type="button" data-action="speed" aria-label="Playback speed 1.0×">1.0×</button>'
-          : "") +
-        '<span class="chip chip--static">Captions on</span>' +
-        '<span class="chip chip--static">' + esc(section) + "</span>" +
+        '<button class="chip chip--play" type="button" data-action="play">Pause</button>' +
+        '<button class="chip" type="button" data-action="speed" aria-label="Caption speed 1.0×">1.0×</button>' +
         "</div>"
       );
     }
 
-    function captionPanel(lab, labIsHeading, caption, section) {
+    function captionPanel(lab, labIsHeading, caption) {
       return (
         '<div class="demo-card demo-card--caption">' +
         (labIsHeading ? label(lab, true, "h3", uid + "-h") : label(lab, true)) +
-        '<p class="demo-caption" data-caption>' + esc(caption) + "</p>" +
+        '<p class="demo-caption" id="mgd-caption" data-caption>' + esc(caption) + "</p>" +
         (reduce.matches ? "" : '<div class="demo-progress" aria-hidden="true"><span data-progress></span></div>') +
-        chips(section) +
+        chips() +
         "</div>"
       );
     }
 
     function endActions() {
+      var layered = S.flow === "layered";
       return (
-        noteCard(COPY.endLabel(S.flow), COPY.endTitle) +
-        '<div class="demo-actions">' +
-        '<button class="btn btn--secondary" type="button" data-action="restart" data-end-first>' + COPY.restart + "</button>" +
-        '<a class="btn" href="#top">' + COPY.back + "</a>" +
-        "</div>" +
-        '<div class="demo-actions">' +
-        '<button class="btn btn--secondary" type="button" data-action="other-flow">' + esc(COPY.other(S.flow)) + "</button>" +
-        "</div>"
+        noteCard("Compare the timing", null, layered
+          ? "You revised the problem before seeing the solution. Switch paths to see the explanation a learner would get instead."
+          : "You saw the solution after the practice question. Switch paths to try the original problem yourself.") +
+        '<div class="demo-actions"><button class="btn btn--secondary" type="button" data-action="other-flow" data-end-first>' +
+        (layered ? "Compare non-layered" : "Compare layered") +
+        '</button><a class="btn" href="#s06">See study results</a></div>'
       );
     }
 
+    // Clone the opening graph, including the accessible slider. Changing the
+    // value here must never change the visitor’s original experiment.
     function graphHTML() {
+      var graph = document.querySelector("[data-fig1] .graph").cloneNode(true);
       var id = uid + "-x";
-      return (
-        '<div class="graph graph--live">' +
-        '<svg class="graph__svg mg-live" viewBox="0 0 544 350" role="img" data-graph>' +
-        '<use href="#mg-base"/>' +
-        '<path data-g="drop" stroke="#6b7480" stroke-dasharray="3 4"/>' +
-        '<path class="mg-solid" data-g="solid" stroke="#0f766e" stroke-width="6"/>' +
-        '<path class="mg-dashed" data-g="dashed" stroke="#d9472f" stroke-width="4" stroke-dasharray="9 6"/>' +
-        '<circle data-g="pt" r="7" fill="#fff" stroke="#101418" stroke-width="2.5"/>' +
-        '<text class="mg-fn" x="62" y="34">f(x) = x²</text>' +
-        '<text class="mg-pt" x="376" y="146" text-anchor="end">(2, 4)</text>' +
-        '<text class="mg-pt" data-g="ptlabel"></text>' +
-        '<text class="mg-tick" x="97.2" y="215">−2</text>' +
-        '<text class="mg-tick" x="378.2" y="215">2</text>' +
-        '<text class="mg-tick" x="239.2" y="243">0</text>' +
-        '<text class="mg-bar mg-bar--solid mg-solid" x="380" y="272" text-anchor="end" data-g="solidtext"><tspan data-g="solidlabel"></tspan><tspan class="mg-bar__note">   solid · from 2</tspan></text>' +
-        '<text class="mg-bar mg-bar--dashed mg-dashed" x="126" y="294"><tspan data-g="dashedlabel"></tspan><tspan class="mg-bar__note">   dashed · from −2</tspan></text>' +
-        "</svg>" +
-        '<div class="mg-strip">' +
-        '<label class="mg-strip__label" for="' + id + '">moving input x</label>' +
-        '<span class="mg-range"><span class="mg-range__tick" aria-hidden="true"></span>' +
-        '<input class="mg-range__input" id="' + id + '" type="range" min="1.6" max="3.2" step="0.05" value="' + S.x + '" data-range></span>' +
-        '<output class="mg-strip__read" for="' + id + '" data-g="read"></output>' +
-        "</div>" +
-        "</div>"
-      );
+      var range = graph.querySelector("[data-range]");
+      range.id = id;
+      range.setAttribute("value", S.x);
+      range.setAttribute("aria-describedby", "mgd-caption");
+      graph.querySelector("label").htmlFor = id;
+      graph.querySelector("output").setAttribute("for", id);
+      graph.querySelector("[data-graph]").classList.add("mg-live");
+      ["solid", "dashed"].forEach(function (bar) {
+        // Keep the cloned bar's fill attached to its own moving path.
+        var path = graph.querySelector('[data-g="' + bar + '"]');
+        path.id = uid + "-" + bar;
+        graph.querySelector(".mg-" + bar + " use").setAttribute("href", "#" + path.id);
+        graph.querySelector('[data-g="' + bar + 'label"]').parentNode.classList.add("mg-" + bar);
+      });
+      return graph.outerHTML;
     }
 
     /* ----- screens: each returns [main, side] ----- */
@@ -361,25 +326,28 @@
     var screens = {
       choose: function () {
         return [
-          label(COPY.practice) +
-            heading(COPY.q1) +
-            '<form class="demo-form" data-form="choose">' +
-            '<fieldset class="opts" aria-labelledby="' + uid + '-h">' + options(uid + "-q1", S.choice) + "</fieldset>" +
-            '<div class="demo-actions"><button class="btn" type="submit">' + COPY.check + "</button></div>" +
-            '<p class="demo-note" data-note hidden></p>' +
-            "</form>",
-          noteCard(COPY.scripted, COPY.chooseA, COPY.chooseText(S.flow)),
+          heading(COPY.q1) +
+            '<div class="demo-sample-answer"><span>The learner chose A</span>' +
+            document.querySelector("[data-fig1] .frac").outerHTML + "</div>",
+          '<p class="demo-card__text">The learner used x + 2 in the denominator. Follow the feedback to see why that matters.</p>' +
+            '<p class="demo-card__text">' + (S.flow === "layered"
+              ? "With <strong>layered</strong> feedback, you’ll try again before seeing the full explanation."
+              : "With <strong>non-layered</strong> feedback, you’ll see a worked example before practice and the solution afterward.") +
+            '</p><button type="button" class="btn" data-action="next">Show feedback for A</button>',
         ];
       },
 
       inspect: function () {
-        var section = S.flow === "layered" ? "Section 1 of 2" : "Section 1 of 4";
+        var layered = S.flow === "layered";
         return [
           graphHTML(),
-          captionPanel(COPY.s1Label, true, S.reached ? COPY.cap2 : COPY.cap1, section) +
+          captionPanel(COPY.s1Label, true, S.reached ? COPY.cap2 : COPY.cap1) +
+            '<p class="demo-card__text">' + (layered
+              ? "Next, try the denominator yourself."
+              : "Next, see the rule and another example before you practice.") + "</p>" +
             '<div class="demo-actions"><button class="btn" type="button" data-action="' +
             (S.reached ? "next" : "drag") + '" data-inspect-btn>' +
-            esc(S.reached ? (S.flow === "layered" ? COPY.toQuestion : COPY.toRule) : COPY.drag) +
+            esc(S.reached ? (layered ? COPY.toQuestion : COPY.toRule) : COPY.drag) +
             "</button></div>",
         ];
       },
@@ -388,25 +356,25 @@
         return [
           label(COPY.conceptLabel, true) +
             heading(COPY.conceptQ) +
-            '<div class="rule-card"><p class="formula formula--24">' + esc(COPY.rule) + '</p><p class="rule-card__text">' + esc(COPY.ruleText) + "</p></div>" +
-            '<div class="example-card">' + label(COPY.exLabel) + '<p class="formula formula--22">' + esc(COPY.exFormula) + '</p><p class="example-card__text">' + esc(COPY.exText) + "</p></div>",
-          captionPanel(COPY.conceptCapLabel, false, COPY.conceptCap, "Section 2 of 4") +
+            '<div class="rule-card">' + formula("a", "f(x) − f(a)") + '<p class="rule-card__text">' + esc(COPY.ruleText) + "</p></div>" +
+            '<div class="example-card">' + label(COPY.exLabel) + formula("1", "x³ − 1") + '<p class="example-card__text">' + esc(COPY.exText) + "</p></div>",
+          captionPanel(COPY.conceptCapLabel, false, COPY.conceptCap) +
             '<div class="demo-actions"><button class="btn" type="button" data-action="next">' + COPY.toQuestion + "</button></div>",
         ];
       },
 
       answer: function () {
         var id = uid + "-ans";
+        var correct = S.feedbackKey === "right";
         var fb = "";
         if (S.submitted) {
           fb =
-            '<div class="feedback' + (S.correct ? "" : " feedback--wrong") + '">' +
-            '<p class="feedback__text">' + esc(S.correct ? COPY.right : COPY.wrong) + "</p>" +
-            '<p class="feedback__meta">' + esc(COPY.simulated) + "</p>" +
+            '<div class="feedback' + (correct ? "" : " feedback--wrong") + '">' +
+            '<p class="feedback__text">' + esc(COPY[S.feedbackKey]) + "</p>" +
             "</div>";
         }
         return [
-          label(COPY.turnLabel(S.flow), true) +
+          label("Your turn", true) +
             heading(COPY.turnQ) +
             '<form class="demo-form" data-form="answer">' +
             '<div class="quotient">' +
@@ -415,46 +383,46 @@
             '<span class="quotient__top">x² − 4</span>' +
             '<span class="quotient__bar" aria-hidden="true"></span>' +
             '<label class="visually-hidden" for="' + id + '">Denominator</label>' +
-            '<input class="quotient__input' + (S.submitted ? (S.correct ? " is-right" : " is-sent") : "") +
-            '" id="' + id + '" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="?" value="' +
+            '<input class="quotient__input' + (S.submitted ? (correct ? " is-right" : " is-sent") : "") +
+            '" id="' + id + '" type="text" maxlength="48" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="?" value="' +
             esc(S.answer) + '"' + (S.submitted ? " readonly" : "") + " data-answer>" +
             "</span></div>" +
             (S.submitted
-              ? ""
-              : '<p class="demo-sample"><span>' + esc(COPY.sample) + "</span>" +
-                '<button class="link-btn" type="button" data-action="sample">' + COPY.useSample + "</button></p>") +
-            (S.submitted
-              ? fb
-              : '<div class="demo-actions"><button class="btn" type="submit" data-submit' + (S.answer.trim() ? "" : " disabled") + ">" + COPY.submit + "</button></div>") +
+              ? fb + (correct ? "" : '<button class="link-btn" type="button" data-action="edit">Revise your answer</button>')
+              : '<div class="demo-actions"><button class="btn" type="submit" data-submit' + (S.answer.trim() ? "" : " disabled") + ">" + COPY.submit + "</button>" +
+                '<button class="link-btn" type="button" data-action="sample">' + COPY.useSample + "</button></div>") +
             "</form>",
-          (S.submitted
-            ? noteCard(COPY.unlocked, null, COPY.unlockedText(S.flow))
-            : noteCard(COPY.locked, null, COPY.lockedText)) +
-            '<div class="demo-actions"><button class="btn" type="button" data-action="next" data-next' +
-            (S.submitted ? "" : " disabled") + ">" + esc(COPY.nextAfterAnswer(S.flow)) + "</button></div>",
+          noteCard(S.flow === "layered" ? "Retry first" : "Explanation next", null,
+            S.flow === "layered"
+              ? "After you submit, you can revise the original problem before seeing the full solution."
+              : "After you submit, you can read the solution to the original problem.") +
+            (S.submitted
+              ? '<button class="btn" type="button" data-action="next" data-next>' + esc(COPY.nextAfterAnswer(S.flow)) + "</button>"
+              : '<p class="demo-card__text">Any submitted answer unlocks the next step.</p>') +
+            (S.flow === "nonlayered" ? '<button class="link-btn" type="button" data-action="rule">View the worked example</button>' : ""),
         ];
       },
 
       revisit: function () {
         return [
-          label(COPY.practice) +
+          label("Try again") +
             heading(COPY.q4) +
             '<form class="demo-form" data-form="revisit">' +
-            '<fieldset class="opts" aria-labelledby="' + uid + '-h">' + options(uid + "-q4", S.pick, true, S.confirmed) + "</fieldset>" +
+            '<fieldset class="opts" aria-labelledby="' + uid + '-h">' + retryOptions() + "</fieldset>" +
             (S.confirmed
               ? '<div class="confirm"><p>' + esc(COPY.confirm) + "</p></div>"
               : '<div class="demo-actions"><button class="btn" type="submit" data-check' + (S.pick ? "" : " disabled") + ">" + COPY.check + "</button></div>" +
-                '<p class="demo-note" data-note hidden></p>') +
+                '<p class="demo-note" data-note' + (S.retryNote ? "" : " hidden") + ">" + esc(S.retryNote) + "</p>") +
             "</form>",
-          S.confirmed ? endActions() : noteCard(COPY.revise, COPY.dimmed, COPY.pick),
+          S.confirmed ? endActions() : noteCard("Try again", "A was the first choice", "Look for the change in height divided by the horizontal step. Both must start at the point (2, 4)."),
         ];
       },
 
       explain: function () {
         return [
-          label(COPY.explLabel, true) +
+          label("Answer explanation", true) +
             heading(COPY.explQ) +
-            '<p class="formula formula--26">' + esc(COPY.explFormula) + "</p>" +
+            formula("2", "x² − 4") +
             '<p class="demo-expl">' + esc(COPY.explText) + "</p>",
           endActions(),
         ];
@@ -464,22 +432,12 @@
     /* ----- rendering ----- */
 
     function renderHead() {
-      var step = STEP_OF[S.screen];
-      var steps = STEP_NAMES.map(function (name, i) {
-        var n = i + 1;
-        return (
-          "<li" + (n === step ? ' aria-current="step"' : "") + '><span class="pre">' + n + "  " + name + "</span>" +
-          (n === step ? '<span class="visually-hidden"> (current step)</span>' : "") +
-          "</li>"
-        );
-      }).join("");
-      head.innerHTML =
-        '<div class="demo-switch" role="group" aria-label="Feedback condition">' +
-        '<button type="button" data-action="flow" data-flow="layered" aria-pressed="' + (S.flow === "layered") + '">Layered</button>' +
-        '<button type="button" data-action="flow" data-flow="nonlayered" aria-pressed="' + (S.flow !== "layered") + '">Non-layered</button>' +
-        "</div>" +
-        '<ol class="demo-steps" role="list" aria-label="Walkthrough steps">' + steps + "</ol>" +
-        '<button class="demo-restart" type="button" data-action="restart">Restart</button>';
+      var order = PATHS[S.flow];
+      steps.textContent = "Step " + (order.indexOf(S.screen) + 1) + " of " + order.length + " / " + STEPS[S.screen];
+      context.hidden = S.screen === "choose";
+      head.querySelectorAll("[data-flow]").forEach(function (button) {
+        button.setAttribute("aria-pressed", String(button.dataset.flow === S.flow));
+      });
     }
 
     function render() {
@@ -494,20 +452,18 @@
       syncTimeline();
     }
 
-    // Focus without scrolling, unless the element is off screen. Then prefer
-    // showing the top of the demo body (so on phones the graph above the
-    // caption stays in view), as long as the element still fits on screen.
-    // A new screen also scrolls when its top is behind the pinned bars.
+    // Keep the comparison switch and the problem in view when changing
+    // screens. On short screens, give the newly focused control priority.
     function focusEl(el, newScreen) {
       if (!el) return;
       el.focus({ preventScroll: true });
       var r = el.getBoundingClientRect();
-      var top = body.getBoundingClientRect().top;
+      var top = root.getBoundingClientRect().top;
       // The header and the contents bar are pinned; article.css keeps their
       // height, plus a gap, in scroll-padding-top.
       var topLimit = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
       var inView = r.top >= topLimit && r.bottom <= window.innerHeight;
-      if (inView && !(newScreen && top < topLimit)) return;
+      if (inView && (!newScreen || Math.abs(top - topLimit) < 2)) return;
       var behavior = reduce.matches ? "auto" : "smooth";
       var delta = top - topLimit;
       if (r.bottom - delta <= window.innerHeight && r.top - delta >= topLimit) {
@@ -517,10 +473,11 @@
       }
     }
 
+    var announcement;
     function announce(msg) {
-      if (!live) return;
+      clearTimeout(announcement);
       live.textContent = "";
-      window.setTimeout(function () {
+      announcement = window.setTimeout(function () {
         live.textContent = msg;
       }, 60);
     }
@@ -529,22 +486,8 @@
       stopTimeline();
       cancelDrag();
       S.screen = screen;
-      if (screen === "inspect") {
-        S.x = 3;
-        S.reached = false;
-        S.bars = { dashed: false, solid: false };
-      }
-      if (screen === "answer") {
-        S.answer = "";
-        S.submitted = false;
-        S.correct = false;
-      }
-      if (screen === "revisit") {
-        S.pick = null;
-        S.confirmed = false;
-      }
       render();
-      focusEl(body.querySelector("[data-focus]"), true);
+      focusEl(screen === "inspect" ? q("[data-range]") : q("[data-focus]"), true);
       if (screen === "inspect" || screen === "concept") startTimeline();
     }
 
@@ -557,11 +500,37 @@
     }
 
     function next() {
-      var order = S.flow === "layered"
-        ? ["choose", "inspect", "answer", "revisit"]
-        : ["choose", "inspect", "concept", "answer", "explain"];
+      if (S.screen === "concept") S.finishedRule = true;
+      var order = PATHS[S.flow];
       var i = order.indexOf(S.screen);
       if (i > -1 && i < order.length - 1) goTo(order[i + 1]);
+    }
+
+    // Compare the same attempt at the point where the paths diverge.
+    // Only Restart clears the graph, typed answer, feedback and retry.
+    function switchFlow(flow, fromEnd) {
+      if (flow === S.flow) return;
+      cancelDrag();
+      var layered = flow === "layered";
+      S.flow = flow;
+      var screen = S.screen;
+      if (screen === "revisit" || screen === "explain") {
+        screen = layered ? "revisit" : "explain";
+      } else if (screen === "concept") {
+        screen = "answer";
+      } else if (screen === "answer" && !layered && !S.finishedRule && !S.answer.trim()) {
+        screen = "concept";
+      }
+      if (screen !== S.screen) {
+        stopTimeline();
+        S.screen = screen;
+      }
+      render();
+      if (screen === "concept") startTimeline();
+      if (fromEnd) focusEl(body.querySelector("[data-focus]"), true);
+      announce(steps.textContent + ". " + (layered
+        ? "Retry before the explanation."
+        : "Worked example before practice, then the solution."));
     }
 
     /* ----- graph ----- */
@@ -628,7 +597,7 @@
         var v = from + (target - from) * e;
         if (t >= 1) v = target;
         range.value = v;
-        setX(v);
+        setX(parseFloat(range.value));
         dragAnim = t < 1 ? requestAnimationFrame(stepFn) : 0;
       }
       dragAnim = requestAnimationFrame(stepFn);
@@ -644,6 +613,10 @@
         applyBars();
         syncTimeline();
         return;
+      }
+      if (S.screen === "inspect" && !S.reached) {
+        S.bars = { dashed: false, solid: false };
+        applyBars();
       }
       tl.p = 0;
       tl.playing = true;
@@ -703,7 +676,7 @@
       if (speed) {
         var t = tl.speed.toFixed(tl.speed === 0.75 ? 2 : 1) + "×";
         speed.textContent = t;
-        speed.setAttribute("aria-label", "Playback speed " + t);
+        speed.setAttribute("aria-label", "Caption speed " + t);
       }
       var bar = q("[data-progress]");
       if (bar) bar.style.transform = "scaleX(" + tl.p + ")";
@@ -711,32 +684,39 @@
 
     /* ----- answers ----- */
 
-    function normalise(v) {
-      var s = String(v).toLowerCase().replace(/[−–—]/g, "-").replace(/\s+/g, "");
-      while (/^\(.*\)$/.test(s) && balanced(s.slice(1, -1))) s = s.slice(1, -1);
-      return s;
-    }
-
-    function balanced(s) {
-      var d = 0;
-      for (var i = 0; i < s.length; i++) {
-        if (s[i] === "(") d++;
-        else if (s[i] === ")" && --d < 0) return false;
-      }
-      return d === 0;
+    // The question asks for a signed horizontal step. Support common
+    // spellings, including x + (−2), without evaluating arbitrary input.
+    function feedbackFor(value) {
+      var s = value.toLowerCase().replace(/[−–—]/g, "-").replace(/\s+/g, "");
+      // Strip grouping only around a whole sum or an individual term.
+      // In x(-2) the parentheses imply multiplication and must stay.
+      var prev;
+      do {
+        prev = s;
+        s = s.replace(/^\(([^()]*)\)$/, "$1")
+          .replace(/(^|[+(-])\(([+-]?(?:x|2(?:\.0+)?))\)(?=$|[+)-])/g, "$1$2");
+      } while (s !== prev);
+      s = s.replace(/2\.0+(?![0-9.])/g, "2").replace(/\+-|-\+/g, "-").replace(/\+\+|--/g, "+").replace(/^\+/, "");
+      if (s === "x-2" || s === "-2+x") return "right";
+      if (s === "x+2" || s === "2+x") return "fromNegative";
+      if (s === "2-x" || s === "-x+2") return "reversed";
+      return "otherAnswer";
     }
 
     function showNote(text) {
       var note = q("[data-note]");
+      S.retryNote = text;
       if (note) {
         note.textContent = text;
         note.hidden = false;
+        note.scrollIntoView({ block: "nearest" });
       }
       announce(text);
     }
 
     function clearNote() {
       var note = q("[data-note]");
+      S.retryNote = "";
       if (note) {
         note.hidden = true;
         note.textContent = "";
@@ -750,14 +730,15 @@
       if (!t || !root.contains(t)) return;
       var act = t.getAttribute("data-action");
       if (act === "flow") {
-        var flow = t.getAttribute("data-flow");
-        start(flow, true);
+        switchFlow(t.dataset.flow, false);
       } else if (act === "restart") {
         start(S.flow, true);
       } else if (act === "other-flow") {
-        start(S.flow === "layered" ? "nonlayered" : "layered", true);
+        switchFlow(S.flow === "layered" ? "nonlayered" : "layered", true);
       } else if (act === "next") {
         next();
+      } else if (act === "rule") {
+        goTo("concept");
       } else if (act === "drag") {
         animateTo(2.2);
       } else if (act === "play") {
@@ -765,13 +746,17 @@
           stopTimeline();
           syncTimeline();
         } else {
-          if (tl.p >= 1) tl.p = 0;
+          if (tl.p >= 1) return startTimeline();
           tl.playing = true;
           runTimeline();
         }
       } else if (act === "speed") {
         tl.speed = SPEEDS[(SPEEDS.indexOf(tl.speed) + 1) % SPEEDS.length];
         syncTimeline();
+      } else if (act === "edit") {
+        S.submitted = false;
+        render();
+        focusEl(q("[data-answer]"));
       } else if (act === "sample") {
         var input = q("[data-answer]");
         input.value = "x − 2";
@@ -784,7 +769,6 @@
     root.addEventListener("change", function (e) {
       var t = e.target;
       if (t.type !== "radio") return;
-      if (S.screen === "choose") S.choice = t.value;
       if (S.screen === "revisit") {
         S.pick = t.value;
         var check = q("[data-check]");
@@ -809,15 +793,12 @@
     root.addEventListener("submit", function (e) {
       e.preventDefault();
       var form = e.target.getAttribute("data-form");
-      if (form === "choose") {
-        if (S.choice === "A") next();
-        else showNote(COPY.noteOnlyA);
-      } else if (form === "answer") {
+      if (form === "answer") {
         if (!S.answer.trim() || S.submitted) return;
         S.submitted = true;
-        S.correct = normalise(S.answer) === "x-2";
+        S.feedbackKey = feedbackFor(S.answer);
         render();
-        announce(S.correct ? COPY.right : COPY.wrong);
+        announce(COPY[S.feedbackKey]);
         focusEl(q("[data-next]"));
       } else if (form === "revisit") {
         if (!S.pick) return;
@@ -827,7 +808,7 @@
           announce(COPY.confirm);
           focusEl(q("[data-end-first]"));
         } else {
-          showNote(COPY.noteRevisit);
+          showNote(COPY.retryTips[S.pick]);
         }
       }
     });
@@ -841,10 +822,40 @@
     }
     if (reduce.addEventListener) reduce.addEventListener("change", onMotionChange);
 
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden && tl.playing) {
+        stopTimeline();
+        syncTimeline();
+      }
+    });
+
     start("layered", false);
   }
 
   function init() {
+    function revealDetail() {
+      var target = document.getElementById(location.hash.slice(1));
+      if (target && target.matches("details.mg-detail")) target.open = true;
+    }
+    revealDetail();
+    window.addEventListener("hashchange", revealDetail);
+    document.querySelectorAll(".mg-detail").forEach(function (detail) {
+      // As in the article guide, bring the text into view when only the
+      // summary fits above the fold. Leave fragment navigation alone.
+      detail.addEventListener("toggle", function () {
+        if (!detail.open || document.activeElement !== detail.querySelector("summary")) return;
+        var box = detail.getBoundingClientRect();
+        if (box.top > window.innerHeight / 2 && box.bottom > window.innerHeight) {
+          detail.scrollIntoView({ block: "start" });
+        }
+      });
+      detail.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && detail.open) {
+          detail.open = false;
+          detail.querySelector("summary").focus();
+        }
+      });
+    });
     initFigure1(document.querySelector("[data-fig1]"));
     initMufinDemo(document.querySelector("[data-demo]"));
   }
