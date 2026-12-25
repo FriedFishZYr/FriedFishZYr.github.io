@@ -1,6 +1,6 @@
 /* ==========================================================================
-   mufin-generation.js — the walkthrough demo on the MuFIN Generation
-   article, loaded with `defer` by work/mufin-generation/index.html.
+   mufin-generation.js — the live Figure 1 and the walkthrough demo on the
+   MuFIN Generation article, loaded with `defer` by work/mufin-generation/index.html.
    No libraries, no network requests.
 
    The demo lives behind initMufinDemo(root). Without JavaScript the page
@@ -56,7 +56,7 @@
       return flow === "layered" ? "SECTION 2 · YOUR TURN" : "SECTION 3 · YOUR TURN";
     },
     turnQ: "Keep the top. What should the bottom be so it measures from 2?",
-    sample: "Scripted sample input: x − 2",
+    sample: "Scripted example",
     useSample: "Use sample answer",
     submit: "Submit",
     right: "Correct. x − 2 is the step from the fixed point 2 to x, the same starting point as the numerator.",
@@ -126,9 +126,11 @@
     return s.replace(/^-/, "−");
   }
 
-  // Read-outs: one decimal, two when x is within 0.1 of 2.
+  // Read-outs: one decimal, two when x is within 0.1 of 2 or on a half step
+  // of the slider (2.25).
   function readouts(x) {
-    var prec = Math.abs(x - 2) < 0.1 - 1e-9 ? 2 : 1;
+    var half = Math.round(x * 20);
+    var prec = Math.abs(x - 2) < 0.1 - 1e-9 || (half % 2 && Math.abs(x * 20 - half) < 1e-6) ? 2 : 1;
     var d1 = x - 2;
     var d2 = x + 2;
     var d1s = trimZeros(d1.toFixed(prec));
@@ -140,6 +142,76 @@
       d2: trimZeros(d2.toFixed(prec)),
       point: "(" + trimZeros(x.toFixed(2)) + ", " + trimZeros((x * x).toFixed(2)) + ")",
     };
+  }
+
+  // Draws one state of the graph inside scope (Figure 1 or the demo).
+  function drawGraph(scope, x) {
+    function q(sel) {
+      return scope.querySelector(sel);
+    }
+    var svg = q("[data-graph]");
+    var r = readouts(x);
+    var px = gx(x);
+    var py = gy(x * x);
+    var a = gx(2);
+    var b = gx(-2);
+    q('[data-g="drop"]').setAttribute("d", "M" + px + " " + py + "V" + G.dashedY);
+    q('[data-g="solid"]').setAttribute("d", "M" + a + " " + G.solidY + "H" + px);
+    q('[data-g="dashed"]').setAttribute("d", "M" + b + " " + G.dashedY + "H" + px);
+    var pt = q('[data-g="pt"]');
+    pt.setAttribute("cx", px);
+    pt.setAttribute("cy", py);
+    var pl = q('[data-g="ptlabel"]');
+    pl.textContent = x === 2 ? "" : r.point; // (2, 4) is already labelled
+    // Label below the curve on the right of the point, or above the curve
+    // on the left near the right edge. Measured, as phones use larger type.
+    var right = px + 14 + pl.getComputedTextLength() < 540;
+    pl.setAttribute("x", right ? px + 14 : px - 14);
+    pl.setAttribute("y", right ? py + 18 : Math.max(20, Math.min(122, py - 10))); // 122 clears "(2, 4)"
+    pl.setAttribute("text-anchor", right ? "start" : "end");
+    // Left of 2 the solid bar grows toward its label, so the label moves over.
+    q('[data-g="solidtext"]').setAttribute("x", Math.min(380, px - 12));
+    q('[data-g="solidlabel"]').textContent = "x − 2 = " + r.d1;
+    q('[data-g="dashedlabel"]').textContent = "x + 2 = " + r.d2;
+    q('[data-g="read"]').textContent = "x = " + r.x;
+    svg.setAttribute(
+      "aria-label",
+      "Graph of f(x) = x² with the fixed point (2, 4) and the moving input at x = " + r.x +
+        ", point " + r.point + ". Solid teal bar from 2: x − 2 = " + r.d1 +
+        ". Dashed red bar from −2: x + 2 = " + r.d2 + "."
+    );
+    var range = q("[data-range]");
+    range.setAttribute(
+      "aria-valuetext",
+      "x is " + r.x + ". Distance from 2 is " + r.d1abs + ". Distance from −2 is " + r.d2 + "."
+    );
+  }
+
+  /* ---------- Figure 1: the live graph in the opening ----------
+     Without JavaScript the figure stays at x = 3 and its slider is hidden. */
+
+  var FIG1_SAY = {
+    start: "The top measures from 2, but the bottom measures from −2. Drag x toward 2 to see why that matters.",
+    near: "As x nears 2, the solid bar shrinks to zero, like the change in height. The dashed bar stays close to 4, so this fraction can’t give the slope.",
+    at: "At x = 2 the solid bar is gone, but the dashed bar still measures 4. The bottom should be x − 2.",
+  };
+
+  function initFigure1(root) {
+    if (!root) return;
+    var range = root.querySelector("[data-range]");
+    var say = root.querySelector("[data-fig1-say]");
+    var shown = "";
+    function update() {
+      var x = Math.round(parseFloat(range.value) * 100) / 100;
+      drawGraph(root, x);
+      // Change the note only when it says something new: it is a live region.
+      var key = x === 2 ? "at" : Math.abs(x - 2) <= 0.5 ? "near" : "start";
+      if (key === shown) return;
+      shown = key;
+      say.textContent = FIG1_SAY[key];
+    }
+    range.addEventListener("input", update);
+    update();
   }
 
   function initMufinDemo(root) {
@@ -266,13 +338,13 @@
         '<path class="mg-dashed" data-g="dashed" stroke="#d9472f" stroke-width="4" stroke-dasharray="9 6"/>' +
         '<circle data-g="pt" r="7" fill="#fff" stroke="#101418" stroke-width="2.5"/>' +
         '<text class="mg-fn" x="62" y="34">f(x) = x²</text>' +
-        '<text class="mg-pt" x="382" y="136" text-anchor="end">(2, 4)</text>' +
+        '<text class="mg-pt" x="376" y="146" text-anchor="end">(2, 4)</text>' +
         '<text class="mg-pt" data-g="ptlabel"></text>' +
         '<text class="mg-tick" x="97.2" y="215">−2</text>' +
         '<text class="mg-tick" x="378.2" y="215">2</text>' +
         '<text class="mg-tick" x="239.2" y="243">0</text>' +
-        '<text class="mg-bar mg-bar--solid mg-solid" x="380" y="272" text-anchor="end" data-g="solidlabel"></text>' +
-        '<text class="mg-bar mg-bar--dashed mg-dashed" x="126" y="294" data-g="dashedlabel"></text>' +
+        '<text class="mg-bar mg-bar--solid mg-solid" x="380" y="272" text-anchor="end" data-g="solidtext"><tspan data-g="solidlabel"></tspan><tspan class="mg-bar__note">   solid · from 2</tspan></text>' +
+        '<text class="mg-bar mg-bar--dashed mg-dashed" x="126" y="294"><tspan data-g="dashedlabel"></tspan><tspan class="mg-bar__note">   dashed · from −2</tspan></text>' +
         "</svg>" +
         '<div class="mg-strip">' +
         '<label class="mg-strip__label" for="' + id + '">moving input x</label>' +
@@ -344,12 +416,13 @@
             '<span class="quotient__bar" aria-hidden="true"></span>' +
             '<label class="visually-hidden" for="' + id + '">Denominator</label>' +
             '<input class="quotient__input' + (S.submitted ? (S.correct ? " is-right" : " is-sent") : "") +
-            '" id="' + id + '" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="x − 2" value="' +
+            '" id="' + id + '" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="?" value="' +
             esc(S.answer) + '"' + (S.submitted ? " readonly" : "") + " data-answer>" +
             "</span></div>" +
-            '<p class="demo-sample"><span>' + esc(COPY.sample) + "</span>" +
-            (S.submitted ? "" : '<button class="link-btn" type="button" data-action="sample">' + COPY.useSample + "</button>") +
-            "</p>" +
+            (S.submitted
+              ? ""
+              : '<p class="demo-sample"><span>' + esc(COPY.sample) + "</span>" +
+                '<button class="link-btn" type="button" data-action="sample">' + COPY.useSample + "</button></p>") +
             (S.submitted
               ? fb
               : '<div class="demo-actions"><button class="btn" type="submit" data-submit' + (S.answer.trim() ? "" : " disabled") + ">" + COPY.submit + "</button></div>") +
@@ -424,17 +497,22 @@
     // Focus without scrolling, unless the element is off screen. Then prefer
     // showing the top of the demo body (so on phones the graph above the
     // caption stays in view), as long as the element still fits on screen.
-    function focusEl(el) {
+    // A new screen also scrolls when its top is behind the pinned bars.
+    function focusEl(el, newScreen) {
       if (!el) return;
       el.focus({ preventScroll: true });
       var r = el.getBoundingClientRect();
-      var topLimit = 60; // keep clear of the fixed section bar
-      if (r.top >= topLimit && r.bottom <= window.innerHeight) return;
+      var top = body.getBoundingClientRect().top;
+      // The header and the contents bar are pinned; article.css keeps their
+      // height, plus a gap, in scroll-padding-top.
+      var topLimit = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+      var inView = r.top >= topLimit && r.bottom <= window.innerHeight;
+      if (inView && !(newScreen && top < topLimit)) return;
       var behavior = reduce.matches ? "auto" : "smooth";
-      var delta = body.getBoundingClientRect().top - topLimit;
+      var delta = top - topLimit;
       if (r.bottom - delta <= window.innerHeight && r.top - delta >= topLimit) {
         window.scrollBy({ top: delta, behavior: behavior });
-      } else {
+      } else if (!inView) {
         el.scrollIntoView({ block: "center", behavior: behavior });
       }
     }
@@ -466,7 +544,7 @@
         S.confirmed = false;
       }
       render();
-      focusEl(body.querySelector("[data-focus]"));
+      focusEl(body.querySelector("[data-focus]"), true);
       if (screen === "inspect" || screen === "concept") startTimeline();
     }
 
@@ -475,7 +553,7 @@
       cancelDrag();
       S = freshState(flow);
       render();
-      if (focus) focusEl(body.querySelector("[data-focus]"));
+      if (focus) focusEl(body.querySelector("[data-focus]"), true);
     }
 
     function next() {
@@ -493,41 +571,7 @@
     }
 
     function updateGraph() {
-      var svg = q("[data-graph]");
-      if (!svg) return;
-      var x = S.x;
-      var r = readouts(x);
-      var px = gx(x);
-      var py = gy(x * x);
-      var a = gx(2);
-      var b = gx(-2);
-      q('[data-g="drop"]').setAttribute("d", "M" + px + " " + py + "V" + G.dashedY);
-      q('[data-g="solid"]').setAttribute("d", "M" + a + " " + G.solidY + "H" + px);
-      q('[data-g="dashed"]').setAttribute("d", "M" + b + " " + G.dashedY + "H" + px);
-      var pt = q('[data-g="pt"]');
-      pt.setAttribute("cx", px);
-      pt.setAttribute("cy", py);
-      var pl = q('[data-g="ptlabel"]');
-      pl.textContent = r.point;
-      // Label to the right of the point, or to the left near the right edge.
-      var right = px + 12 + r.point.length * 7.9 < 540;
-      pl.setAttribute("x", right ? px + 12 : px - 12);
-      pl.setAttribute("y", py - 10 < 14 ? py + 22 : py - 10);
-      pl.setAttribute("text-anchor", right ? "start" : "end");
-      q('[data-g="solidlabel"]').textContent = "x − 2 = " + r.d1 + "   solid · from 2";
-      q('[data-g="dashedlabel"]').textContent = "x + 2 = " + r.d2 + "   dashed · from −2";
-      q('[data-g="read"]').textContent = "x = " + r.x;
-      svg.setAttribute(
-        "aria-label",
-        "Graph of f(x) = x² with the fixed point (2, 4) and the moving input at x = " + r.x +
-          ", point " + r.point + ". Solid teal bar from 2: x − 2 = " + r.d1 +
-          ". Dashed red bar from −2: x + 2 = " + r.d2 + "."
-      );
-      var range = q("[data-range]");
-      range.setAttribute(
-        "aria-valuetext",
-        "x is " + r.x + ". Distance from 2 is " + r.d1abs + ". Distance from −2 is " + r.d2 + "."
-      );
+      if (q("[data-graph]")) drawGraph(body, S.x);
     }
 
     function applyBars() {
@@ -801,6 +845,7 @@
   }
 
   function init() {
+    initFigure1(document.querySelector("[data-fig1]"));
     initMufinDemo(document.querySelector("[data-demo]"));
   }
 

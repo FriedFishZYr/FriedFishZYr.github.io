@@ -13,60 +13,7 @@
   position: relative;
 }
 
-/* The same illustrated explanation appears in the prepared set and
-   beside the selected answer. Captions carry the full meaning. */
-.feedback-timing {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 32px;
-}
-
-.feedback-timing__art {
-  width: min(100%, 264px);
-  margin: 0 auto 18px;
-}
-
-.feedback-timing__stage h3 {
-  margin-bottom: 4px;
-  font-size: 16px;
-  font-weight: 500;
-  color: var(--ink);
-}
-
-.feedback-timing__stage p {
-  font-size: 15px;
-  line-height: 1.5;
-  color: var(--secondary);
-  text-wrap: balance;
-}
-
-/* The short labels belong directly beneath their illustrations. */
-@container (width > 500px) {
-  .feedback-timing__stage {
-    text-align: center;
-  }
-
-  .feedback-timing__stage p {
-    max-width: 32ch;
-    margin-inline: auto;
-  }
-}
-
-@container (max-width: 500px) {
-  .feedback-timing {
-    gap: 16px;
-  }
-
-  .feedback-timing__art {
-    margin-bottom: 8px;
-  }
-
-  .feedback-timing__stage p {
-    font-size: 14px;
-  }
-}
-
-/* ---------- The f(x) = x² graph (Figures 1 and 4) ---------- */
+/* ---------- The f(x) = x² graph (Figure 1 and the demo) ---------- */
 
 .mg-defs {
   position: absolute;
@@ -109,9 +56,14 @@
   fill: var(--muted);
 }
 
+/* The white edge keeps the axis from running through the words. */
 .mg-bar {
   font-weight: 500;
   font-size: 13px;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 6px;
+  stroke-linejoin: round;
 }
 
 .mg-bar--solid {
@@ -186,12 +138,49 @@
   color: var(--red);
 }
 
-.fig1__readings {
-  display: grid;
-  row-gap: 10px;
-  font-size: 15px;
+/* The note changes as x moves. It keeps room for its longest wording, so
+   nothing shifts under the pointer during a drag. */
+.fig1__say {
+  min-height: 7.5em;
+  margin-top: auto;
+  font-size: 16px;
   line-height: 1.5;
-  color: var(--secondary);
+  color: var(--body);
+}
+
+.fig1 .mg-strip__label {
+  font-family: var(--sans);
+  font-weight: 500;
+  font-size: 14px;
+  color: var(--ink);
+}
+
+html:not(.js) .fig1 .mg-strip {
+  display: none;
+}
+
+/* The two links share the caption's line where there is room. */
+.fig1__links {
+  margin: -12px 0 -12px auto;
+}
+
+@media (max-width: 900px) {
+  .fig1__links {
+    margin: 0;
+  }
+}
+
+.lead--research {
+  gap: 28px;
+}
+
+.lead--research .lead__deck {
+  max-width: 74ch;
+  text-wrap: pretty;
+}
+
+.nb {
+  white-space: nowrap;
 }
 
 .fig1__graph {
@@ -199,33 +188,9 @@
   min-width: 0;
 }
 
-/* Figure 4 */
-.fig4 {
-  display: flex;
-  gap: 16px;
-}
-
-.fig4__state {
-  flex: 1 1 0;
-  min-width: 0;
-  display: grid;
-  row-gap: 10px;
-  padding-top: 2px;
-  align-content: start;
-}
-
-.state-label {
-  font-family: var(--mono);
-  font-weight: 500;
-  font-size: 12px;
-  line-height: normal;
-  letter-spacing: 0.08em;
-  color: var(--ink);
-}
-
-/* ---------- Diagrams (Figures 2, 5, 6 and the top of 8) ----------
-   Drawn at the Figma canvas size (848px wide). On narrow screens the
-   procedure stacks and the other diagrams scroll horizontally. */
+/* ---------- Diagrams (Figures 2, 4, 5 and the top of 7) ----------
+   Drawn at the Figma canvas size (848px wide). In a narrower space the
+   steps stack in reading order (.stacks, below). */
 
 .dg {
   position: relative;
@@ -330,15 +295,9 @@
   color: var(--dg-subtext);
 }
 
-/* Figure 5: narrower boxes */
+/* Figure 4: narrower boxes */
 .dg--compact .dg__box {
   padding-inline: 12px;
-}
-
-/* Figure 6 is a single sequence. Keep the same six steps in reading
-   order when there is too little space for the horizontal arrows. */
-.procedure {
-  container-type: inline-size;
 }
 
 .dg--small .dg__box {
@@ -350,8 +309,14 @@
   font-size: 14px;
 }
 
+/* When there is too little space for the arrows, each diagram becomes a
+   numbered list of the same steps. */
+.stacks {
+  container-type: inline-size;
+}
+
 @container (width < 848px) {
-  .dg--small {
+  .stacks .dg {
     display: grid;
     gap: 8px;
     width: 100%;
@@ -359,21 +324,32 @@
     counter-reset: step;
   }
 
-  .dg--small .dg__lines {
+  .stacks .dg__lines,
+  .stacks .dg__group {
     display: none;
   }
 
-  .dg--small .dg__box {
+  .stacks .dg__glabel,
+  .stacks .dg__row-label,
+  .stacks .dg__box {
     position: static;
     width: auto;
     height: auto;
+  }
+
+  .stacks .dg__glabel:not(:first-of-type) {
+    margin-top: 16px;
+  }
+
+  .stacks .dg__box {
     display: grid;
     grid-template-columns: 2em 1fr;
     justify-content: start;
+    align-content: center;
     font-size: 14px;
   }
 
-  .dg--small .dg__box::before {
+  .stacks .dg__box::before {
     counter-increment: step;
     content: counter(step, decimal-leading-zero);
     grid-row: span 2;
@@ -381,8 +357,31 @@
     color: var(--secondary);
   }
 
-  .dg--small .dg__sub {
+  .stacks .dg__title,
+  .stacks .dg__sub,
+  .stacks .dg__gnote {
     font-size: 14px;
+  }
+
+  /* Figure 4 compares two sequences: one column each, rows aligned. */
+  .stacks .dg--compact {
+    grid-template-rows: repeat(6, auto);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-flow: column;
+  }
+
+  .stacks .dg--compact .dg__row-label {
+    padding-block: 0 4px;
+    counter-set: step 0;
+  }
+
+  .stacks .dg--compact .dg__box {
+    padding-inline: 10px;
+  }
+
+  .stacks .dg--compact .dg__box--held::before {
+    counter-increment: none;
+    content: "–";
   }
 }
 
@@ -430,7 +429,7 @@
   user-select: none;
 }
 
-/* ---------- Chart panels (Figures 7 and 8) ---------- */
+/* ---------- Chart panels (Figures 6 and 7) ---------- */
 
 .panels {
   display: flex;
@@ -532,6 +531,15 @@
 .ch-legend {
   font-size: 12px;
   fill: var(--secondary);
+}
+
+/* A white edge, so the zero line and gridlines stop short of the numbers. */
+.ch-ci,
+.chart--forest .ch-seg {
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 6px;
+  stroke-linejoin: round;
 }
 
 .ch-tick,
@@ -1232,7 +1240,7 @@ button.chip:active,
   color: var(--secondary);
 }
 
-/* Live graph: same SVG as Figures 1 and 4, plus a native range input */
+/* Live graph (Figure 1 and the demo): the SVG plus a native range input */
 .graph--live {
   width: 100%;
 }
@@ -1345,6 +1353,18 @@ button.chip:active,
   box-shadow: 0 0 0 3px var(--card), 0 0 0 6px var(--focus-ring);
 }
 
+/* Touch-sized slider where the header has folded into a menu button. */
+@media (max-width: 820px) {
+  .mg-range,
+  .mg-range__input {
+    height: 44px;
+  }
+
+  .mg-range__tick {
+    top: 16px;
+  }
+}
+
 @media (max-width: 1100px) {
   .demo__body {
     gap: 32px;
@@ -1392,6 +1412,16 @@ button.chip:active,
 @media (max-width: 640px) {
   .demo-q {
     font-size: 19px;
+  }
+
+  /* The graph shrinks to the phone's width, so its type is set larger to
+     stay readable. The bars themselves show solid and dashed. */
+  .graph--live .graph__svg text {
+    font-size: 20px;
+  }
+
+  .graph--live .mg-bar__note {
+    display: none;
   }
 
   .opt {
@@ -1461,7 +1491,6 @@ button.chip:active,
 
 @media (max-width: 900px) {
   .fig1,
-  .fig4,
   .panels {
     flex-direction: column;
   }

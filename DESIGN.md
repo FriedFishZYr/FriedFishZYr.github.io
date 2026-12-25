@@ -225,6 +225,12 @@ Don't:
 A record of what the owner has decided, newest first. Quotes are the
 owner's; anything marked "reading" is the designer's interpretation.
 
+- **25 December 2026.** The owner approved a new opening for MuFIN
+  Generation from a working sketch ("Yes, build it"). The graph in Figure 1
+  can be dragged on the first screen, the study result joins the
+  introduction, and the two links share the caption's line. It replaced the
+  two small drawings of feedback before class and during practice, and the
+  old Figure 4, which showed the same graph in two states.
 - **21 December 2026, later.** The owner asked for more weight in *study,
   design, build*. It went from 400 to 600, the one heavier serif on Home, and
   its three drawn lines thickened with it.

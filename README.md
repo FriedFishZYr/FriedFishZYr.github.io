@@ -54,7 +54,7 @@ css/tidal-forecast-mission.css  Tidal Forecast Mission figures
 js/shell.js                Every page: header scroll state, Work and Contact menus, mobile menu, the footer's work list, the next-piece link. Holds the one list of pieces
 js/home.js                 Home only: featured slides and film, illustrated verbs, work filter and cover motion
 js/article.js              All pieces: overview controls and the contents bar that appears after the reader passes Contents
-js/mufin-generation.js     MuFIN Generation only: the scripted walkthrough demo
+js/mufin-generation.js     MuFIN Generation only: the live Figure 1 and the scripted walkthrough demo
 js/constellation-unfold.js  Orion viewer, Cassiopeia parallax experiment and demo tabs
 assets/constellation-unfold/  Illustrations, Mansalva font and license, captures, catalog credits and standalone atlas.html
 assets/brand/              The hourglass avatar (yinran-hourglass.svg) and earlier marks
@@ -76,7 +76,7 @@ The pieces under `work/` share one layout. Stylesheets stack in this order, and 
 2. `article.css` controls the opening, reading column, contents, project details and captions on all pieces. The header and footer live in `shell.css`.
    - Below the title, `.lead__kind` uses the project, kind and selected facts from Home. Keep numbers in sync and avoid repeating a number already featured in the opening diagram.
    - Use the same short project title on Home, in the article and in `js/shell.js`. The introduction (`.lead__deck`) explains what the tool does or what the study examined in plain language. The author's contribution (`.lead__role`) and shortcuts (`.lead__links`) stay visible above the first visual.
-   - Product pieces open with the interface. Both MuFIN pages open with a visual summary. Place `.lead__guide` immediately after that first visual. Its two native disclosures hold the contents and project or study details on every screen size.
+   - Product pieces open with the interface. MuFIN Pathway opens with a visual summary, and MuFIN Generation with a live Figure 1 (`initFigure1` in `js/mufin-generation.js`, which shares its graph with the walkthrough). Place `.lead__guide` immediately after that first visual. Its two native disclosures hold the contents and project or study details on every screen size.
    - The pathway summary shows counts of observed retries after full credit. The SVG bands use one vertical unit per two retries. Figure 1 reports adjusted estimates across all scored retries, including other score groups.
    - Figures sit straight on the white page. A figure's frame is its `.card` (white, hairline border); `.mat` is only the wrapper around a figure's cards and has no colour of its own.
 3. `case-study.css` (the three case studies): the modules a case study is built from. Each section starts with its `<h2>`, then a slashed line (`<p class="sec__tag slashes">`) with the section number and its short name from the contents list. The text modules share one look (a rule on top, an 18px title, 16px text); the top of the file says which get an ink rule and which a grey one.
@@ -103,7 +103,7 @@ Home has five conventions.
 All copy is in the HTML files. Open the page, find the sentence and change it. A few things to know:
 
 - **Small uppercase labels are typed in sentence case.** Labels like "SUMMARY" or "FIGURE 1" are written as `Summary` and `Figure 1` and uppercased by CSS (`text-transform`). Type them normally.
-- **The walkthrough on MuFIN Generation** sits at the end of section 05, where the two conditions it switches between have just been explained. Keep `id="demo"` so "Try the walkthrough" in the introduction links to it.
+- **The walkthrough on MuFIN Generation** sits at the end of section 05, where the two conditions it switches between have just been explained. Keep `id="demo"` so "Try the full walkthrough" under Figure 1 links to it.
 - **Special characters.** Write `&amp;` for &, and `&lt;` / `&gt;` for < and >. Curly quotes (“ ” ’), arrows (→) and dashes (—, –) can be typed directly.
 - **Double spaces around "·"** in labels like `KeyPalette  ·  Product design + engineering` are intentional. Those elements have `class="pre"`, which keeps the spacing.
 - **Contents list on the work pages.** Edit `.toc .toc__list` once per article. Use short labels such as "Method" and "Results" in section order. The contents bar under the header copies the same list.
@@ -137,7 +137,7 @@ PDF files in this folder are ignored by git (`.gitignore`), so a résumé kept h
 
 Vector art (keyboard, MuFIN charts and diagrams) is SVG. Export it from Figma as SVG with **Outline text** turned on, so it looks the same without web fonts. The text inside these SVGs is converted to shapes, so it can't be edited in the HTML. To change a chart label, edit it in Figma and re-export the SVG. Keep the file name the same and the page picks it up.
 
-On phones, wide charts and drawings scroll sideways inside their own box (`class="scroll-x"`) instead of shrinking until the text is unreadable. The `--min` value on that box sets how wide the chart stays. Give each such box `tabindex="0" role="region" aria-label="…"` so it can be scrolled from the keyboard; `js/article.js` takes those off again on screens wide enough to show the whole chart, so there is no empty keyboard stop. While a box does scroll, the same script marks which sides have more to show (`data-more`), and `article.css` fades those sides out as the cue. The charts under `assets/mufin/` are exported from Figma with their text turned into outlines, so they cannot be re-flowed for phones in code; a phone-sized version of a chart has to be drawn and exported there.
+The box-and-arrow diagrams on MuFIN Generation (Figures 2, 4, 5 and the top of 7) sit in a `class="stacks"` box and turn into a numbered list when there is no room for the arrows. Other wide charts and drawings on phones scroll sideways inside their own box (`class="scroll-x"`) instead of shrinking until the text is unreadable. The `--min` value on that box sets how wide the chart stays. Give each such box `tabindex="0" role="region" aria-label="…"` so it can be scrolled from the keyboard; `js/article.js` takes those off again on screens wide enough to show the whole chart, so there is no empty keyboard stop. While a box does scroll, the same script marks which sides have more to show (`data-more`), and `article.css` fades those sides out as the cue. The charts under `assets/mufin/` are exported from Figma with their text turned into outlines, so they cannot be re-flowed for phones in code; a phone-sized version of a chart has to be drawn and exported there.
 
 ## Change a cover
 
